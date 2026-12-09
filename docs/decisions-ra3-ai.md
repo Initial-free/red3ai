@@ -161,6 +161,15 @@
 - 结论：首版以 `BasicAIModv1.1` 的原始 XML 工程为可维护基线，在授权和技术验证允许的前提下吸收 Superior AI 与 Advanced AI 的成熟行为。
 - 理由：`BasicAIModv1.1` 是三个包中唯一提供原始 XML 的包，具备长期维护所需的可编辑定义；Superior AI 与 Advanced AI 在当前仅有 BIG，不能直接合并其内部定义，必须先通过兼容测试或取得源码。
 
+### D-032：采用源码优先的分层 XML Mod 架构
+
+- 结论：采用 `$architect` 方案 A。以 XML/INI 为唯一事实源，使用游戏 `1.12`、RA3 Mod SDK/BinaryAssetBuilder、`Skudef`、BIG 和 Git；通过可重复的 Windows/PowerShell 构建脚本生成、校验和打包 Mod。
+- 架构边界：按 Personality、Strategic State、Build State、Opening Move、Micro Manager、Target Heuristic 和阵营资源分层组织；原版和增强 Personality 并存；第三方原始 ZIP 保持原样，BIG 不充当可编辑源码或默认合并来源。
+- 交付方式：首发生成单个独立主 Mod 包，通过相同 BIG/`Skudef` 文件手工分发和联机验证；构建产物与源码分离，发布版本记录源码提交、SDK 版本、哈希和已验证环境。
+- 理由：该方案同时支持可追溯修改、原版回滚、三阵营差异管理和长期维护，并且不需要云端服务、账号系统或持续基础设施。它也为未来增加多配置实验构建保留边界，但不在可行性尚未证明时提前引入方案 C 的复杂度。
+- 已验证关闭的选型问题：用户选择该方案；用户愿意在独立测试环境中安装可信来源的 RA3 Mod SDK；首个平台测试先使用 RA3BattleNet `1.5.5.1`，再单独验证升级到 `1.5.5.2`。
+- 实施前硬闸门：必须确认可信 SDK 来源、许可证和实际 BIG 构建能力；必须完成原版、单机 Mod 和双机联机基线测试；若 SDK 不能构建游戏可加载的产物，该架构不得继续实施。
+
 ## 待定问题
 
 - 固定测试场景、行为指标和对局统计的具体验收阈值。
