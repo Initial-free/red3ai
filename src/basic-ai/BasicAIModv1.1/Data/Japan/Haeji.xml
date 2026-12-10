@@ -1,0 +1,507 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Tags></Tags>
+  <Includes></Includes>
+  
+  <AIPersonalityDefinition
+		id="BasePersonality"
+    PersonalityType="BasePersonality"
+    SkirmishPersonality="false"
+    SecondsTillTargetsExpire="5"
+		DesiredExcessPowerBuffer="100"
+		BaseCompactness="0.75"
+    UnitBuilderOverallDefensivePreference="25%"
+    UnitBuilderEnemyNearbyDistance="800.0"
+    UnitBuilderEnemyNearbyMultiplier="4"
+    ResourceNodeSearchRadius="700"
+    ResourceNodeValueRemainingForExpansion="22000"
+		RefineryPlacementStartDistanceDelta="-30.0"
+		RefineryPlacementIncreaseTickAmount="30.0"
+		RefineryPlacementNumberOfIncreaseTicksBeforeGivingUp="15"
+    ReactiveDefenseRadius="750"
+    RepairBuildingsAtDifficulty="MEDIUM HARD BRUTAL"
+    ConyardInDangerEmergencyUnderAttackTime="5s"
+    ConyardInDangerEmergencyHealthPercent="70%"
+    ConyardInDangerEmergencyEngineerDistance="175.0"
+    CleanupRefineries="true"
+    BuildTechEfficiencyThreshold="0.5"
+    BuildTechMinPowerAdvantage="1.25"
+	  DefaultThreatFindRadius="300.0"
+		EnemySortingBrutalDifficulty="Flat"
+		EnemySortingHardDifficulty="NearestFirst_BreakTies" 
+		EnemySortingMediumDifficulty="Flat"
+		EnemySortingEasyDifficulty="StrongestFirst_AllowTies"
+		EnemyResortingTime="15s"
+		MaxWallDestroyTimeToCountAsGoThroughWalls="10s"
+		>
+		  
+		<!-- Handles Fighter Aircraft that havne't been picked up for an offensive team -->
+		<StrategicState id="ScoutAircraft" State="ScoutAircraft" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <!-- Grabs idle engineers and sends them back to base.  This only happens in a few situations such as a tech building was destroyed
+         while an engineer was on its way to capture it. -->
+    <StrategicState id="EngineerIdle" State="EngineerIdle" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <!-- All sides need this in case they capture a Japanese ConYard. Also, this unpacks the MCVs for every side
+			   for times when the Emergency Manager needs to build a new ConYard. -->
+		<StrategicState id="JapanEggUnpacker" State="JapanEggUnpacker" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+		<!-- Manages harvesters for all sides -->
+		<StrategicState id="HarvesterController" State="HarvesterController" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+		<!-- Manages base defenses for all sides (for now, anyways) -->
+		<StrategicState id="BaseDefenseController" State="BaseDefenseController" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+		<BudgetState id="OpeningMoveBudget" State="OpeningMoveBudget" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+		<!-- By default, which base does a EndBehavior="RETURN_HOME_AND_DISBAND" tactic go home to? -->
+		<DefaultTacticHomeBaseCriteria PreferredNotBaseTypes="CAPTURED" SortOrder="PREFER_CLOSEST" />
+    
+		<!-- As far as the Japanese are concerned, building an egg is the same as building a structure, in terms of priority -->
+		<CountAsStructureForBuildPurposesFilter
+				Rule="ANY"
+				Include="STRUCTURE UNPACKS_INTO_BUILDING" >
+			  <!-- But expansion tactics don't get priority over other needed builds, even if though it happens that
+					   these units are unpacks-into-building types -->
+				<ExcludeThing>AlliedMiner</ExcludeThing>
+				<ExcludeThing>SovietSurveyor</ExcludeThing>
+			  <!-- The refinery egg is a little tricky, since sometimes it's part of an expansion tactic, and other times
+					   we're just trying to get a refinery up. But let's leave it as a unit for now, to avoid problems with the
+						 expansion tactic. Hacky, but what can you do? -->
+				<ExcludeThing>JapanRefineryEgg</ExcludeThing>
+		</CountAsStructureForBuildPurposesFilter>
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition
+		id="CoopBasePersonality"
+    PersonalityType="CoopBasePersonality"
+    inheritFrom="BasePersonality"
+    AssaultBeaconRadius="250.0"
+    HoldObjectBeaconRadius="250.0"
+    HoldPositionBeaconRadius="250.0"
+    EmergencyManagerHandleNoIncomeAtDifficulty="EASY MEDIUM HARD BRUTAL"
+    EmergencyManagerHandleNoConyardAtDifficulty="EASY MEDIUM HARD BRUTAL"
+    EmergencyManagerHandleUnderAttackAtDifficulty="EASY MEDIUM HARD BRUTAL"
+		SkirmishTimeTillGreeting="1.5s"
+    CoopPersonality="true"
+		>
+
+    <ResourceMultiplierCheat Percentage="100%" Difficulty="EASY"/>
+    <ResourceMultiplierCheat Percentage="150%" Difficulty="MEDIUM"/>
+    <ResourceMultiplierCheat Percentage="400%" Difficulty="HARD"/>
+    <ResourceMultiplierCheat Percentage="1000%" Difficulty="BRUTAL"/>
+
+		<BudgetState id="CoopBudget" State="CoopBudget" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <BudgetState id="DefenseBudget" State="DefenseBudget" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <BudgetState id="HeavyDefenseBudget" State="HeavyDefenseBudget" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <!-- Command Behavior -->
+
+    <StrategicState id="CommandAssault_Gather_Land" State="CommandAssault_Gather_Land" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="CommandAssault_Gather_Water" State="CommandAssault_Gather_Water" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="CommandAssault_Land" State="CommandAssault_Land" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="CommandAssault_Water" State="CommandAssault_Water" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+		<StrategicState id="CommandAssault_FighterAircraft" State="CommandAssault_FighterAircraft" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="CommandAssault_BomberAircraft" State="CommandAssault_BomberAircraft" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+		<StrategicState id="CommandHold_Land" State="CommandHold_Land" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+		<StrategicState id="CommandHold_Water" State="CommandHold_Water" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="CommandHold_BomberAircraft" State="CommandHold_BomberAircraft" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="CommandHold_FighterAircraft" State="CommandHold_FighterAircraft" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <StrategicState id="Command_StrikeTarget_Land" State="Command_StrikeTarget_Land" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="Command_StrikeTarget_Water" State="Command_StrikeTarget_Water" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="Command_StrikeTarget_BomberAircraft" State="Command_StrikeTarget_BomberAircraft" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <!-- Miscellaneous Behaviors -->
+    
+    <StrategicState id="CaptureLandHusks" State="CaptureLandHusks" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="AttachedBurstDroneRemoval" State="AttachedBurstDroneRemoval" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <!-- StrategicDirective Feedback-->
+	  
+    <!-- Assault Feedback -->
+	  <StrategicDirectiveFeedback
+			StrategicDirective="Assault"
+			Event="Begin" 
+			FeedbackKey="PlanAttackBeaconPlaced"/>
+	  <StrategicDirectiveFeedback
+			StrategicDirective="Assault"
+			Event="Complete"
+			FeedbackKey="PlanAttackOrderComplete"/>
+	  <StrategicDirectiveFeedback
+			StrategicDirective="Assault"
+			Event="Cancel"
+			FeedbackKey="OrderCanceled"/>
+	  
+    <!-- TakePosition Feedback -->
+	  <StrategicDirectiveFeedback
+	    StrategicDirective="HoldPosition"
+	    Event="Begin"
+	    FeedbackKey="TakePositionBeaconPlaced"/>
+	  <StrategicDirectiveFeedback
+			StrategicDirective="HoldPosition"
+			Event="Complete"
+			FeedbackKey="TakePositionOrderComplete"/>
+	  <StrategicDirectiveFeedback
+			StrategicDirective="HoldPosition"
+			Event="Cancel"
+			FeedbackKey="OrderCanceled"/>
+	  
+    <!-- StrikeTarget Feedback -->
+	  <StrategicDirectiveFeedback
+			StrategicDirective="HoldObject"
+			Event="Begin"
+			FeedbackKey="StrikeTargetBeaconPlaced"/>
+	  <StrategicDirectiveFeedback
+		   StrategicDirective="HoldObject"
+		   Event="Complete"
+		   FeedbackKey="StrikeTargetOrderComplete"/>
+	  <StrategicDirectiveFeedback
+		   StrategicDirective="HoldObject"
+		   Event="Cancel"
+		   FeedbackKey="OrderCanceled"/>
+	  
+    <!-- There is no Feedback for Normal -->
+	  
+		<!-- Feedback for Skirmish / MP Game Events -->
+		<!-- For now, this is mostly just a way of translating enum values into StringHashs. Doesn't really 
+			   add much but makes the code easier. :-P -->
+		<SkirmishGameEventFeedback
+				Event="StartGame"
+				FeedbackKey="StartGame" />
+		<SkirmishGameEventFeedback
+				Event="InTrouble"
+				FeedbackKey="InTrouble" />
+		<SkirmishGameEventFeedback
+				Event="FirstSeen"
+				FeedbackKey="FirstSeen" />
+		<SkirmishGameEventFeedback
+				Event="DefeatedLocalPlayer"
+				FeedbackKey="DefeatedLocalPlayer" />
+		<SkirmishGameEventFeedback
+				Event="DefeatedByLocalPlayer"
+				FeedbackKey="DefeatedByLocalPlayer" />
+		<SkirmishGameEventFeedback
+				Event="Lost"
+				FeedbackKey="Lost" />
+		
+		<!-- Control when the InTrouble event is triggered -->
+		<InTroubleSkirmishFeedbackControl
+			OnlyIfLocalPlayerIs="ALLIES"
+			TimeoutAfterPlaying="600s"
+		  TimeBetweenScans="5s"
+		  TimeThatConditionsMustBeMet="10s"
+		  NumberOfObjectsRecentlyLost="3"
+		  TimeForNumberOfObjectLost="120s"
+			ObjectLostFilter="SkirmishAIInTroubleObjectList_ImportantStrctures" 
+		  MinPowerAdvantageEnemiesInMyBaseVsAllMyUnits="1.2" />
+
+<!--
+	moved to specific Commander xml's
+
+	<FeedbackEntry
+		FeedbackKey="PlanAttackBeaconPlaced"
+		EvaEvent="AlliedCoopGilesPlanAttack"
+		FeedbackTo="ALLIES"/>
+	<FeedbackEntry
+		FeedbackKey="PlanAttackOrderComplete"
+		EvaEvent="AlliedCoopGilesPlanAttackDone"
+		FeedbackTo="ALLIES"/>
+	<FeedbackEntry
+		FeedbackKey="TakePositionBeaconPlaced"
+		EvaEvent="AlliedCoopGilesTakePos"
+		FeedbackTo="ALLIES"/>
+	<FeedbackEntry
+		FeedbackKey="TakePositionOrderComplete"
+		EvaEvent="AlliedCoopGilesTakePosDone"
+		FeedbackTo="ALLIES"/>
+	<FeedbackEntry
+		FeedbackKey="StrikeTargetBeaconPlaced"
+		EvaEvent="AlliedCoopGilesStrikeThis"
+		FeedbackTo="ALLIES"/>
+	<FeedbackEntry
+		FeedbackKey="StrikeTargetOrderComplete"
+		EvaEvent="AlliedCoopGilesStrikeThisDone"
+		FeedbackTo="ALLIES"/>
+	<FeedbackEntry
+		FeedbackKey="OrderCanceled"
+		EvaEvent="AlliedCoopGilesAutoPilot"
+		FeedbackTo="ALLIES"/>
+-->
+
+<!--
+
+	OLD ENTRIES for X-Slice demo
+		
+	<FeedbackEntry
+				FeedbackKey="AssaultBeaconPlaced"
+				EvaEvent="AlliedCoopAssaultBeaconPlaced"
+				Text="AlliedCoopAssaultBeaconPlaced"
+				FeedbackTo="ALLIES"/>
+    <FeedbackEntry
+				FeedbackKey="DefendBeaconPlaced"
+				EvaEvent="AlliedCoopDefendBeaconPlaced"
+				Text="AlliedCoopDefendBeaconPlaced"
+				FeedbackTo="ALLIES"/>
+	  <FeedbackEntry
+				FeedbackKey="OrderAssaultComplete"
+				EvaEvent="AlliedCoopCompleteAssault"
+				FeedbackTo="ALLIES"/>
+	  <FeedbackEntry
+				FeedbackKey="OrderCanceled"
+				EvaEvent="AlliedCoopOrderCanceled"
+				FeedbackTo="ALLIES"/>
+	  <FeedbackEntry
+				FeedbackKey="OrderHoldComplete"
+				EvaEvent="AlliedCoopCompleteHold"
+				FeedbackTo="ALLIES"/>
+-->
+    
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition
+    id="JapanCoopBasePersonality"
+    PersonalityType="JapanCoopBasePersonality"
+    inheritFrom="CoopBasePersonality"
+    BaseCompactness="1.0"
+	>
+
+    <Side>Japan</Side>
+
+    <StrategicState id="JapanExpansion"             State="JapanExpansion"                  Difficulty="MEDIUM HARD BRUTAL"/>
+    <StrategicState id="JapanCaptureTech"           State="JapanCaptureTech"                Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="JapanCaptureWaterHusks"     State="JapanCaptureWaterHusks"          Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <BuildState id="JapanDefenseBuildState"         State="JapanDefenseBuildState"          Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <BuildState id="JapanNeededUnits"               State="JapanNeededUnits"                Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <UnitModifier Unit="JapanScoutInfantry" OffensiveModifier="0.5" DefensiveModifier="0.5"/>
+    <UnitModifier Unit="JapanAntiInfantryInfantry" OffensiveModifier="1.0" DefensiveModifier="0.2"/>
+    <UnitModifier Unit="JapanAntiVehicleInfantry" OffensiveModifier="1.0" DefensiveModifier="0.2"/>
+    <UnitModifier Unit="JapanAntiVehicleInfantryTech3" OffensiveModifier="1.0" DefensiveModifier="1.0"/>
+    <UnitModifier Unit="JapanCommandoTech1" OffensiveModifier="5.0" DefensiveModifier="5.0"/> <!-- Commandos are good.  You pretty much always want them. -->
+
+    <UnitModifier Unit="JapanAntiInfantryVehicle" OffensiveModifier="1.0" DefensiveModifier="1.0"/>
+    <UnitModifier Unit="JapanAntiAirVehicleTech1" OffensiveModifier="1.0" DefensiveModifier="1.0"/>
+    <UnitModifier Unit="JapanAntiVehicleVehicleTech1" OffensiveModifier="6.0" DefensiveModifier="2.0"/> <!-- Tanks can crush, reverse move, are robust, and generally very good -->
+    <UnitModifier Unit="JapanAntiVehicleVehicleTech3" OffensiveModifier="6.0" DefensiveModifier="2.0"/> <!-- Tanks can crush, reverse move, are robust, and generally very good -->
+    <UnitModifier Unit="JapanAntiStructureVehicle" OffensiveModifier="3.0" DefensiveModifier="1.0"/> <!-- Extreme range makes artillery much more powerful -->
+
+    <!-- There is never a reason to have more than 1 of these -->
+    <SpecificUnitCap Unit="JapanTechStructureEgg" Cap="1" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <SpecificUnitCap Unit="JapanRefineryEgg" Cap="1" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    
+    <!-- Don't go too crazy with base defenses.  This isn't a cap on how many defenses it can build, only a cap on how many it can try simulaneously.  This prevents the AI
+         from over-responding to minor threats. -->
+    <SpecificUnitCap Unit="JapanBaseDefenseEgg" Cap="3" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <SpecificUnitCap Unit="JapanBaseDefenseAdvancedEgg" Cap="2" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <!-- Player Tech -->
+
+    <!-- Tier 1 -->
+    <PowerChoice PlayerPower="PlayerTech_Japan_NavalPower" Weight="100%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_EnhancedKamikaze" Weight="100%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_AdvancedMissilePacks" Weight="100%"/>
+
+    <!-- Tier 2 -->
+    <PowerChoice PlayerPower="PlayerTech_Japan_PointDefenseDrones" Weight="200%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_EmperorsRage_Rank1" Weight="200%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_Ambush" Weight="200%"/>
+
+    <!-- Tier 3 -->
+    <PowerChoice PlayerPower="PlayerTech_Japan_FinalSquadron_Rank1" Weight="300%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_EmperorsRage_Rank2" Weight="300%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_BalloonAttack_Rank1" Weight="300%"/>
+
+    <!-- Tier 4 -->
+    <PowerChoice PlayerPower="PlayerTech_Japan_FinalSquadron_Rank2" Weight="400%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_EmperorsRage_Rank3" Weight="400%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_BalloonAttack_Rank2" Weight="400%"/>
+
+    <!-- Tier 5 -->
+    <PowerChoice PlayerPower="PlayerTech_Japan_FinalSquadron_Rank3" Weight="500%"/>
+    <PowerChoice PlayerPower="PlayerTech_ProductionBonus_Japan" Weight="500%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_BalloonAttack_Rank3" Weight="500%"/>
+
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition
+		id="JapanCoopBaseSkirmishPersonality"
+    PersonalityType="JapanCoopBaseSkirmishPersonality"
+    inheritFrom="JapanCoopBasePersonality"
+		EmergencyManagerHandleConyardInDangerAtDifficulty="MEDIUM HARD BRUTAL"
+		>
+
+    <!-- Defense States -->
+
+    <StrategicState id="LandDefense" State="LandDefense" Difficulty="HARD BRUTAL"/>
+    <StrategicState id="WaterDefense" State="WaterDefense" Difficulty="HARD BRUTAL"/>
+    <StrategicState id="LandDefense_MEDIUM" State="LandDefense_MEDIUM" Difficulty="MEDIUM"/>
+    <StrategicState id="WaterDefense_MEDIUM" State="WaterDefense_MEDIUM" Difficulty="MEDIUM"/>
+    <StrategicState id="LandDefense_EASY" State="LandDefense_EASY" Difficulty="EASY"/>
+    <StrategicState id="WaterDefense_EASY" State="WaterDefense_EASY" Difficulty="EASY"/>
+
+    <StrategicState id="LandEmergencyDefense" State="LandEmergencyDefense" Difficulty="HARD BRUTAL"/>
+    <StrategicState id="WaterEmergencyDefense" State="WaterEmergencyDefense" Difficulty="HARD BRUTAL"/>
+    <StrategicState id="LandEmergencyDefense_MEDIUM" State="LandEmergencyDefense_MEDIUM" Difficulty="MEDIUM"/>
+    <StrategicState id="WaterEmergencyDefense_MEDIUM" State="WaterEmergencyDefense_MEDIUM" Difficulty="MEDIUM"/>
+    <StrategicState id="LandEmergencyDefense_EASY" State="LandEmergencyDefense_EASY" Difficulty="EASY"/>
+    <StrategicState id="WaterEmergencyDefense_EASY" State="WaterEmergencyDefense_EASY" Difficulty="EASY"/>
+
+    <!-- General Skirmish States -->
+
+    <StrategicState id="Cleanup" State="Cleanup" Difficulty="EASY MEDIUM HARD"/>
+    <StrategicState id="Cleanup_BRUTAL" State="Cleanup_BRUTAL" Difficulty="BRUTAL"/>
+
+    <StrategicState id="RetreatMCVToLand" State="RetreatMCVToLand" Difficulty="MEDIUM HARD BRUTAL"/>
+    <StrategicState id="RetreatMCVToWater" State="RetreatMCVToWater" Difficulty="MEDIUM HARD BRUTAL"/>
+    <StrategicState id="EscortMCV" State="EscortMCV" Difficulty="MEDIUM HARD BRUTAL"/>
+
+
+    <StrategicState id="BombardmentShipAttack" State="BombardmentShipAttack" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="CommandoController" State="CommandoController" Difficulty="MEDIUM HARD BRUTAL"/>
+
+    <StrategicState id="JapanStealthDetector" State="JapanStealthDetector" Difficulty="MEDIUM HARD BRUTAL"/>
+
+    <StrategicState id="CratePickup" State="CratePickup" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <!-- Island States -->
+    <StrategicState id="JapanTransportAttack" State="JapanTransportAttack" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <!-- Removed Strategic States-->
+    <StrategicState id="JapanExpansion" xai:joinAction="Remove" xmlns:xai="uri:ea.com:eala:asset:instance"/>
+    <StrategicState id="JapanCaptureTech" xai:joinAction="Remove" xmlns:xai="uri:ea.com:eala:asset:instance"/>
+
+    <StrategicState id="JapanExpansion_MEDIUM" State="JapanExpansion_MEDIUM" Difficulty="MEDIUM"/>
+    <StrategicState id="JapanExpansion_HARD" State="JapanExpansion_HARD" Difficulty="HARD"/>
+    <StrategicState id="JapanExpansion_BRUTAL" State="JapanExpansion_BRUTAL" Difficulty="BRUTAL"/>
+
+    <StrategicState id="JapanCaptureTech_EASY" State="JapanCaptureTech_EASY" Difficulty="EASY"/>
+    <StrategicState id="JapanCaptureTech_MEDIUM" State="JapanCaptureTech_MEDIUM" Difficulty="MEDIUM"/>
+
+    <StrategicState id="JapanCapturePriorityTech_HARD" State="JapanCapturePriorityTech_HARD" Difficulty="HARD"/>
+    <StrategicState id="JapanCaptureNonPriorityTech_HARD" State="JapanCaptureNonPriorityTech_HARD" Difficulty="HARD"/>
+
+    <StrategicState id="JapanCapturePriorityTech_BRUTAL" State="JapanCapturePriorityTech_BRUTAL" Difficulty="BRUTAL"/>
+    <StrategicState id="JapanCaptureNonPriorityTech_BRUTAL" State="JapanCaptureNonPriorityTech_BRUTAL" Difficulty="BRUTAL"/>
+
+    <StrategicState id="JapanCaptureVehicleHealTech" State="JapanCaptureVehicleHealTech" Difficulty="HARD BRUTAL"/>
+
+    <!-- Build States -->
+    <BuildState id="JapanNonPathDependentStructureBuildState" State="JapanNonPathDependentStructureBuildState" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <BuildState id="JapanTechBuildState" State="JapanTechBuildState" Difficulty="MEDIUM HARD BRUTAL"/>
+    <BuildState id="JapanTechBuildState_EASY" State="JapanTechBuildState_EASY" Difficulty="EASY"/>
+    
+    <BuildState id="JapanLandUnitBuildState" State="JapanLandUnitBuildState" Difficulty="MEDIUM HARD BRUTAL"/>
+    <BuildState id="JapanWaterUnitBuildState" State="JapanWaterUnitBuildState" Difficulty="MEDIUM HARD BRUTAL"/>
+    <BuildState id="JapanAmphibiousUnitBuildState" State="JapanAmphibiousUnitBuildState" Difficulty="MEDIUM HARD BRUTAL"/>   
+
+    <BuildState id="JapanBarracksBuildState_RANDOM" State="JapanBarracksBuildState_RANDOM" Difficulty="EASY"/>
+    <BuildState id="JapanWarFactoryBuildState_RANDOM" State="JapanWarFactoryBuildState_RANDOM" Difficulty="EASY"/>
+    <BuildState id="JapanNavalYardBuildState_RANDOM" State="JapanNavalYardBuildState_RANDOM" Difficulty="EASY"/>
+
+    <!-- Caps for difficulty -->
+    <SpecificUnitCap Unit="JapanAntiStructureShip" Cap="1" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanInfiltrationInfantry" Cap="0" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanCommandoTech1" Cap="0" Difficulty="EASY"/>
+
+    <!-- At a certain point, we just don't need any more of these since they can't double-up on targets-->
+    <SpecificUnitCap Unit="JapanScoutInfantry" Cap="8" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <SpecificUnitCap Unit="JapanInfiltrationInfantry" Cap="8" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    
+    <SpecificUnitCap Unit="JapanLightTransportVehicle" Cap="2" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <!-- We need caps for all land-only and water-only units to protect against situations where those units can no longer path to the enemy.
+         We try to protect against that as much as possible but this is the safety-net.  At a certain point, the AI should just spam amphibious
+         or air units which are always a safe bet. -->
+    <SpecificUnitCap Unit="JapanAntiInfantryInfantry" Cap="20" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <SpecificUnitCap Unit="JapanAntiVehicleInfantry" Cap="20" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <SpecificUnitCap Unit="JapanAntiVehicleVehicleTech3" Cap="20" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <SpecificUnitCap Unit="JapanAntiStructureVehicle" Cap="20" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <SpecificUnitCap Unit="JapanNavyScoutShip" Cap="20" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <SpecificUnitCap Unit="JapanAntiVehicleShip" Cap="15" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition
+		id="3JapanFocused"
+		PersonalityType="3JapanFocused"
+		inheritFrom="JapanCoopBaseSkirmishPersonality"
+		SkirmishPersonality="true"
+		PersonalityUIName="Personality:Haeji"
+		CommanderPortrait=""
+		>
+
+    <OpeningMove Name="HaejiLand_EASY" Weight="100%" Difficulty="EASY">
+      <Heuristic>
+        <PathToTargetHeuristic PathExists="true" ObjectTypeToUseForTest="SovietAntiInfantryInfantry" LocomotorConditionToUseForTest="NORMAL" />
+      </Heuristic>
+    </OpeningMove>
+
+    <OpeningMove Name="HaejiLand" Weight="100%" Difficulty="MEDIUM HARD">
+      <Heuristic>
+        <PathToTargetHeuristic PathExists="true" ObjectTypeToUseForTest="SovietAntiInfantryInfantry" LocomotorConditionToUseForTest="NORMAL" />
+      </Heuristic>
+    </OpeningMove>
+
+    <OpeningMove Name="HaejiLand_BRUTAL" Weight="100%" Difficulty="BRUTAL">
+      <Heuristic>
+        <PathToTargetHeuristic PathExists="true" ObjectTypeToUseForTest="SovietAntiInfantryInfantry" LocomotorConditionToUseForTest="NORMAL" />
+      </Heuristic>
+    </OpeningMove>
+
+    <OpeningMove Name="HaejiIsland_EASY" Weight="100%" Difficulty="EASY">
+      <Heuristic>
+        <PathToTargetHeuristic PathExists="false" ObjectTypeToUseForTest="SovietAntiInfantryInfantry" LocomotorConditionToUseForTest="NORMAL" />
+      </Heuristic>
+    </OpeningMove>
+
+    <OpeningMove Name="HaejiIsland" Weight="100%" Difficulty="MEDIUM HARD">
+      <Heuristic>
+        <PathToTargetHeuristic PathExists="false" ObjectTypeToUseForTest="SovietAntiInfantryInfantry" LocomotorConditionToUseForTest="NORMAL" />
+      </Heuristic>
+    </OpeningMove>
+
+    <OpeningMove Name="HaejiIsland_BRUTAL" Weight="100%" Difficulty="BRUTAL">
+      <Heuristic>
+        <PathToTargetHeuristic PathExists="false" ObjectTypeToUseForTest="SovietAntiInfantryInfantry" LocomotorConditionToUseForTest="NORMAL" />
+      </Heuristic>
+    </OpeningMove>
+
+    <!-- Main Offensive States -->
+
+    <StrategicState id="BalancedDefense" State="BalancedDefense" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <!-- Main Offensive States - EASY -->
+		<StrategicState id="myAIAttackGround" State="myAIAttackGround" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+		<StrategicState id="myAiAttackWater" State="myAIAttackWater" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+		<StrategicState id="myAIAttackOverwhelm" State="myAIAttackOverwhelm" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <StrategicState id="Defense_IMPORTANT" State="Defense_IMPORTANT" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="GroundSupport" State="GroundSupport" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="NavalEscort" State="NavalEscort" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="EscortOwnEngineer" State="EscortOwnEngineer" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+    <StrategicState id="AirKiller" State="AirKiller" Difficulty="EASY MEDIUM HARD BRUTAL"/>
+
+    <UnitModifier Unit="JapanAntiVehicleInfantryTech3" OffensiveModifier="2.0" DefensiveModifier="2.0"/>
+
+    <UnitModifier Unit="JapanNavyScout" OffensiveModifier="2.0" DefensiveModifier="2.0"/>
+    <UnitModifier Unit="JapanAntiAirShip" OffensiveModifier="2.0" DefensiveModifier="2.0"/>
+    <UnitModifier Unit="JapanAntiVehicleShip" OffensiveModifier="3.0" DefensiveModifier="3.0"/>
+    <UnitModifier Unit="JapanAntiStructureShip" OffensiveModifier="5.0" DefensiveModifier="5.0"/>
+
+    <!-- Player Power Preferences -->
+    <PowerChoice PlayerPower="PlayerTech_Japan_FinalSquadron_Rank1" Weight="300%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_FinalSquadron_Rank2" Weight="300%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_FinalSquadron_Rank3" Weight="300%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_NavalPower" Weight="300%"/>
+    <PowerChoice PlayerPower="PlayerTech_Japan_EnhancedKamikaze" Weight="300%"/>
+
+  </AIPersonalityDefinition>
+
+</AssetDeclaration>

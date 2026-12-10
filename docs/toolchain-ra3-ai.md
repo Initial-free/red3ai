@@ -51,7 +51,7 @@ SDK 文档要求 .NET Framework 2.0 和 Visual C++ 2005 SP1。当前机器：
 
 ## 已完成的构建探针
 
-构建输入：`BasicAIModv1.1.zip` 中的原始 XML。  
+构建输入：`src/basic-ai/BasicAIModv1.1` 中的受 Git 维护 XML。该目录初始内容来自 `BasicAIModv1.1.zip`。  
 构建位置：`build/sdk-probe`
 
 - `BinaryAssetBuilder` 退出码：0。
@@ -60,8 +60,11 @@ SDK 文档要求 .NET Framework 2.0 和 Visual C++ 2005 SP1。当前机器：
 - 日志记录了 152 个缺失引用错误，包括缺失的 Audio 明细、部分地图 AI 和资源文件；这些引用被构建器按空资源处理。
 - `MakeBig.exe` 退出码：0。
 - BIG4 容器已生成，头部声明大小与文件大小一致。
+- BAB 还生成了 `mo.version`；构建脚本为兼容现有 Mod 命名补出 `data\mod.version`。
 
 当前探针证明“XML 可被 BAB 解析、AI 定义可被编译、编译结果可被 MakeBig 打包”，不证明该包能在游戏中加载，也不证明缺失引用不会导致运行错误。
+
+连续使用相同源码、相同 SDK 和 BAB `/StableSort` 选项构建时，BIG 哈希仍然变化。因此当前只保证“单一成品可做完整性校验”，尚不保证独立构建结果逐字节一致。联机测试必须使用同一份 BIG，而不是双方各自构建。
 
 ## 复现方式
 
@@ -93,3 +96,4 @@ build/sdk-probe/
 - 缺失引用是否会造成 AI、地图或音频运行错误。
 - CLR4 兼容模式与原文档 .NET 2.0 环境是否产生完全相同的构建结果。
 - SDK 内社区工具及其附件的来源、许可证和安全性。
+- 相同源码重复构建产生不同 BIG 哈希的具体原因。

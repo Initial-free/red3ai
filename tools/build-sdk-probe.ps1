@@ -9,6 +9,7 @@ Set-StrictMode -Version Latest
 $projectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $buildRoot = [System.IO.Path]::GetFullPath((Join-Path $projectRoot 'build\sdk-probe'))
 $sourceZip = Join-Path $projectRoot 'BasicAIModv1.1.zip'
+$sourceRoot = Join-Path $projectRoot 'src\basic-ai\BasicAIModv1.1'
 
 if (-not $buildRoot.StartsWith($projectRoot + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
     throw "Unsafe build root: $buildRoot"
@@ -18,6 +19,9 @@ if (-not (Test-Path -LiteralPath $SdkRoot -PathType Container)) {
 }
 if (-not (Test-Path -LiteralPath $sourceZip -PathType Leaf)) {
     throw "Source archive not found: $sourceZip"
+}
+if (-not (Test-Path -LiteralPath $sourceRoot -PathType Container)) {
+    throw "Maintainable source tree not found: $sourceRoot"
 }
 
 $expectedHashes = @{
@@ -38,12 +42,11 @@ foreach ($relativePath in $expectedHashes.Keys) {
 }
 
 New-Item -ItemType Directory -Path $buildRoot -Force | Out-Null
-$workRoot = Join-Path $buildRoot 'work'
 $outputRoot = Join-Path $buildRoot 'out'
 $cacheRoot = Join-Path $buildRoot 'cache'
 $distRoot = Join-Path $buildRoot 'dist'
 
-foreach ($generatedPath in @($workRoot, $outputRoot, $cacheRoot)) {
+foreach ($generatedPath in @($outputRoot, $cacheRoot)) {
     $resolvedGeneratedPath = [System.IO.Path]::GetFullPath($generatedPath)
     if (-not $resolvedGeneratedPath.StartsWith($buildRoot + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
         throw "Unsafe generated path: $resolvedGeneratedPath"
@@ -53,27 +56,20 @@ foreach ($generatedPath in @($workRoot, $outputRoot, $cacheRoot)) {
     }
 }
 
-New-Item -ItemType Directory -Path $workRoot | Out-Null
 New-Item -ItemType Directory -Path $outputRoot | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $cacheRoot 'session') | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $cacheRoot 'build') | Out-Null
 New-Item -ItemType Directory -Path $distRoot -Force | Out-Null
 
-$importRoot = Join-Path $workRoot 'import'
-Expand-Archive -LiteralPath $sourceZip -DestinationPath $importRoot
-$modsRoot = Join-Path $workRoot 'Mods'
-New-Item -ItemType Directory -Path $modsRoot | Out-Null
-Copy-Item -LiteralPath (Join-Path $importRoot 'BasicAIModv1.1') -Destination $modsRoot -Recurse
-
-$modXml = Join-Path $modsRoot 'BasicAIModv1.1\Data\Mod.xml'
+$modXml = Join-Path $sourceRoot 'Data\Mod.xml'
 if (-not (Test-Path -LiteralPath $modXml -PathType Leaf)) {
-    throw "Mod XML not found after extraction: $modXml"
+    throw "Mod XML not found in source tree: $modXml"
 }
 
 $bab = Join-Path $SdkRoot 'tools\BinaryAssetBuilder.exe'
 $makeBig = Join-Path $SdkRoot 'tools\MakeBig.exe'
 $logPath = Join-Path $buildRoot 'bab-build.log'
-$dataPaths = $modsRoot + ';' + (Join-Path $SdkRoot 'SageXml')
+$dataPaths = (Split-Path -Parent $sourceRoot) + ';' + (Join-Path $SdkRoot 'SageXml')
 $artPaths = Join-Path $SdkRoot 'Art'
 $audioPaths = Join-Path $SdkRoot 'SageXml\Sounds'
 
@@ -93,6 +89,7 @@ try {
         $modXml,
         '/sf',
         '/vf',
+        '/ss',
         "/od:$outputRoot",
         "/scd:$(Join-Path $cacheRoot 'session')",
         "/bcd:$(Join-Path $cacheRoot 'build')",
@@ -127,6 +124,12 @@ if ($criticalCount -ne 0) {
 }
 if (-not (Test-Path -LiteralPath $modManifest -PathType Leaf) -or $modAssetCount -eq 0) {
     throw "Expected Mod output was not generated. See $logPath"
+}
+
+$generatedVersion = Join-Path $modOutputRoot 'data\mo.version'
+$expectedVersion = Join-Path $modOutputRoot 'data\mod.version'
+if ((Test-Path -LiteralPath $generatedVersion -PathType Leaf) -and -not (Test-Path -LiteralPath $expectedVersion)) {
+    Copy-Item -LiteralPath $generatedVersion -Destination $expectedVersion
 }
 
 $bigPath = Join-Path $distRoot 'BasicAIModProbe.big'
@@ -167,6 +170,7 @@ $summary = [ordered]@{
     sdkRoot = $SdkRoot
     runtimeMode = $runtimeMode
     sourceArchiveSha256 = (Get-FileHash -LiteralPath $sourceZip -Algorithm SHA256).Hash
+    sourceRoot = $sourceRoot
     binaryAssetBuilderSha256 = $expectedHashes['tools\BinaryAssetBuilder.exe']
     makeBigSha256 = $expectedHashes['tools\MakeBig.exe']
     babExitCode = $babExitCode

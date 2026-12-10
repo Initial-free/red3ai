@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Tags></Tags>
+  <Includes>
+
+		<Include type="all" source="DATA:BasicAIModv1.1/Data/Soviet/Vasoka.xml"/>
+
+		<Include type="all" source="DATA:BasicAIModv1.1/Data/Allied/Callum.xml"/>
+
+		<Include type="all" source="DATA:BasicAIModv1.1/Data/Japan/Haeji.xml"/>
+
+		<Include type="all" source="DATA:BasicAIModv1.1/Data/NewMicroManagers.xml"/>
+
+		<Include type="all" source="DATA:BasicAIModv1.1/Data/NewTargetHeuristics.xml"/>
+
+		<Include type="all" source="DATA:BasicAIModv1.1/Data/NewStates.xml"/>
+
+		<Include type="all" source="DATA:BasicAIModv1.1/Data/ArmyDefines.xml"/>
+
+		<Include type="all" source="DATA:BasicAIModv1.1/Data/NewOpeningMoves.xml"/>
+
+		<Include type="all" source="DATA:BasicAIModv1.1/Data/OldMicroManagerLibrary.xml"/>
+
+		<Include type="all" source="DATA:BasicAIModv1.1/Data/OldTargetHeuristicLibrary.xml"/>
+
+		<Include type="all" source="DATA:BasicAIModv1.1/Data/OldStates.xml"/>
+
+</Includes>
+</AssetDeclaration>
