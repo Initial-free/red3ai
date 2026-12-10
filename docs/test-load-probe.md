@@ -19,21 +19,9 @@ BIG SHA-256：
 
 ## 打开游戏
 
-RA3BattleNet 启动 Remix 的成功命令同时包含基础配置和 Mod 配置。只使用 `-ui` 会选择 Mod，但不会正确挂载基础 1.12 配置。
+本机已经验证：直接启动 `RA3_1.12.game` 即使补上 `-config` 和 `-modConfig` 也会失败。RA3BattleNet 成功启动 Remix 时，游戏进程除了两个配置参数，还加载了平台注入的 `NativeDll.dll`。
 
-先关闭正在运行的 Remix/红警3，然后在项目根目录运行：
-
-```powershell
-powershell -NoProfile -File .\tools\launch-sdk-probe.ps1
-```
-
-该脚本等价于：
-
-```text
-RA3_1.12.game -xres 1920 -yres 1080 -ui
-  -modConfig "C:\Users\20305\Documents\Red Alert 3\Mods\RA3HumanLikeAIProbe\BasicAIModProbe.skudef"
-  -config "F:\software\red\playtwo\Red Alert 3\RA3_chinese_t_1.12.SkuDef"
-```
+因此当前本地探针必须通过 RA3BattleNet 的启动链测试。可直接使用的游戏 Mod 列表只包含平台已登记的 Mod；本项目尚未登记。不得在未确认的情况下覆盖或替换 Remix。
 
 ## 最低通过标准
 
@@ -56,9 +44,9 @@ RA3_1.12.game -xres 1920 -yres 1080 -ui
 
 - 原版游戏不带 Mod 可以正常启动。
 - 通过 RA3BattleNet 正常启动 Remix 时，实际命令同时传入 `-modConfig` 和基础 `-config`。
-- 此前单独使用 `-ui` 或只传 `-modConfig`，都会因缺少基础 1.12 配置而失败。
+- 直接执行完全相同的命令仍然失败，因为平台注入的 `NativeDll.dll` 不在脚本启动链中。
 - 错误文本曾明确显示缺少 `data\mapmetadata.manifest`；补齐地图元数据后故障签名仍未变化。
-- 因此当前应先使用包含两项配置参数的标准启动命令，不应继续修改 AI 决策 XML 来尝试修复。
+- 因此当前必须先解决“如何让 RA3BattleNet 启动这个本地 Mod”的登记/启动槽问题，不应继续修改 AI 决策 XML。
 
 ## 本次不评价
 
