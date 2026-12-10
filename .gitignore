@@ -1,0 +1,7 @@
+# Generated SDK probe inputs and intermediates
+/build/sdk-probe/work/
+/build/sdk-probe/out/
+/build/sdk-probe/cache/
+/build/sdk-probe/*.log
+/build/sdk-probe/build-summary.json
+

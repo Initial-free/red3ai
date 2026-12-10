@@ -170,6 +170,18 @@
 - 已验证关闭的选型问题：用户选择该方案；用户愿意在独立测试环境中安装可信来源的 RA3 Mod SDK；首个平台测试先使用 RA3BattleNet `1.5.5.1`，再单独验证升级到 `1.5.5.2`。
 - 实施前硬闸门：必须确认可信 SDK 来源、许可证和实际 BIG 构建能力；必须完成原版、单机 Mod 和双机联机基线测试；若 SDK 不能构建游戏可加载的产物，该架构不得继续实施。
 
+### D-033：RA3 MODSDK-X 可用于实验性 XML/BIG 构建
+
+- 结论：接受本机 `F:\software\red\SDK\RA3 MODSDK-X` 作为实验构建工具链。`BinaryAssetBuilder.exe` 与 `MakeBig.exe` 已成功完成一次 XML 编译和 BIG 打包，退出码均为 0，未出现 Critical 错误。
+- 实际结果：Basic AI Mod 生成 743 个 Mod 资产，打包得到 417,286 字节的 BIG4 容器；构建证据详见 `docs/toolchain-ra3-ai.md`。
+- 运行方式：当前系统未安装 SDK 文档要求的 .NET 2.0/3.5，本次使用 `COMPLUS_OnlyUseLatestCLR=1` 的 CLR4 兼容模式。该方式可以构建，但不等于官方支持环境；正式构建前应使用 SDK 内 Microsoft 签名安装包补齐运行时并做产物对比。
+- 限制：构建日志仍有 152 个缺失引用错误，涉及音频明细、部分地图 AI 和资源。它们会使相关引用按空资源编译，因此当前 BIG 只能作为构建探针，不能直接认定为可游玩包。
+
+### D-034：SDK 保持外置，构建产物写入项目
+
+- 结论：SDK 本体继续位于 `F:\software\red\SDK\RA3 MODSDK-X`，不复制进项目、不提交 Git；项目内只保留构建脚本、摘要和最终探针产物，中间文件统一写入 `build/sdk-probe`。
+- 理由：EA Tools & Materials EULA 限制复制和再分发 SDK。将 SDK 外置可避免把工具误纳入 Mod 仓库，同时满足当前项目对构建可追溯性的需要。
+
 ## 待定问题
 
 - 固定测试场景、行为指标和对局统计的具体验收阈值。
