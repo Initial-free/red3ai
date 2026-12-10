@@ -1,6 +1,7 @@
 # 首次游戏加载测试
 
 测试日期：2026-12-10  
+状态：通过  
 目的：只验证构建产物能被游戏识别和加载，不评价 AI 决策质量
 
 ## 已安装位置
@@ -47,6 +48,15 @@ BIG SHA-256：
 - 直接执行完全相同的命令仍然失败，因为平台注入的 `NativeDll.dll` 不在脚本启动链中。
 - 错误文本曾明确显示缺少 `data\mapmetadata.manifest`；补齐地图元数据后故障签名仍未变化。
 - 因此当前必须先解决“如何让 RA3BattleNet 启动这个本地 Mod”的登记/启动槽问题，不应继续修改 AI 决策 XML。
+
+## 最终加载结果
+
+在用户确认后，临时备份 Remix 的两个文件，并用 `BasicAIModProbe` 的 BIG 和 `Skudef` 占用 Remix 启动槽。通过 RA3BattleNet 正常启动后，游戏能够正常运行，加载验证通过。
+
+测试结束后已恢复原始 Remix：
+
+- `Remix_0.3.7.big`：`26BC2E301298586B8A3C59AB8D2E9365F477AE47A195F1CE58AEBB8AF003938C`
+- `Remix_0.3.7.skudef`：`9A6C39FDF8FE1FDA3996B72B912EA5FB7609D65A798A51572DA8E0AE18BDCD22`
 
 ## 本次不评价
 
