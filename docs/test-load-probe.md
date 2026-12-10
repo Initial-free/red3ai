@@ -19,12 +19,21 @@ BIG SHA-256：
 
 ## 打开游戏
 
-1. 确认红警3和 RA3BattleNet 均未运行。
-2. 启动红警3的 Mod UI。Steam 版可临时在启动参数中加入 `-ui`；当前本地版本也可使用同等的 1.12 Mod 浏览器入口。
-3. 进入 `Game Browser` 或中文“游戏浏览器”。
-4. 打开 `Mods` 页签。
-5. 确认列表中出现 `BasicAIModProbe`。
-6. 选择该 Mod，点击 `Launch Game` 或“启动游戏”。
+RA3BattleNet 启动 Remix 的成功命令同时包含基础配置和 Mod 配置。只使用 `-ui` 会选择 Mod，但不会正确挂载基础 1.12 配置。
+
+先关闭正在运行的 Remix/红警3，然后在项目根目录运行：
+
+```powershell
+powershell -NoProfile -File .\tools\launch-sdk-probe.ps1
+```
+
+该脚本等价于：
+
+```text
+RA3_1.12.game -xres 1920 -yres 1080 -ui
+  -modConfig "C:\Users\20305\Documents\Red Alert 3\Mods\RA3HumanLikeAIProbe\BasicAIModProbe.skudef"
+  -config "F:\software\red\playtwo\Red Alert 3\RA3_chinese_t_1.12.SkuDef"
+```
 
 ## 最低通过标准
 
@@ -46,9 +55,10 @@ BIG SHA-256：
 ## 当前对照结论
 
 - 原版游戏不带 Mod 可以正常启动。
-- `BasicAIModProbe`、`AdvancedAITest` 和已安装的 `Remix` 都从本地 Mod 启动链退出。
+- 通过 RA3BattleNet 正常启动 Remix 时，实际命令同时传入 `-modConfig` 和基础 `-config`。
+- 此前单独使用 `-ui` 或只传 `-modConfig`，都会因缺少基础 1.12 配置而失败。
 - 错误文本曾明确显示缺少 `data\mapmetadata.manifest`；补齐地图元数据后故障签名仍未变化。
-- 因此当前阻塞是整体 Mod 启动环境，不应继续修改 AI 决策 XML 来尝试修复。
+- 因此当前应先使用包含两项配置参数的标准启动命令，不应继续修改 AI 决策 XML 来尝试修复。
 
 ## 本次不评价
 

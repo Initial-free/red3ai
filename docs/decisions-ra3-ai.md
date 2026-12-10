@@ -193,6 +193,12 @@
 - 证据：游戏会显示 `Game crash` 或直接返回 `-ui` Mod 界面；错误文本指向 `Can't open stream data\mapmetadata.manifest`。修复标准 AI 流格式并加入基础/附加地图元数据后，故障仍未改变。
 - 影响：当前不能把失败归因于本项目 AI XML；在至少一个已知可加载的独立 Mod 能稳定启动前，不继续新增或调整 AI 决策。
 
+### D-037：Mod 启动必须同时传入基础与 Mod 配置
+
+- 结论：从游戏可执行文件启动 Mod 时，必须同时传入 `-modConfig <Mod.skudef>` 和 `-config <RA3_chinese_t_1.12.SkuDef>`。
+- 证据：RA3BattleNet 成功启动 Remix 的实际进程命令包含这两个参数；只有 `-ui` 或只有 `-modConfig` 时会因基础资源链未挂载而出现 `mapmetadata.manifest` 错误。
+- 实施：使用 `tools/launch-sdk-probe.ps1` 启动测试 Mod，真实参数与成功的 Remix 启动方式保持一致。
+
 ## 待定问题
 
 - 固定测试场景、行为指标和对局统计的具体验收阈值。
