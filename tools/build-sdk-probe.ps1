@@ -10,6 +10,7 @@ $projectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $buildRoot = [System.IO.Path]::GetFullPath((Join-Path $projectRoot 'build\sdk-probe'))
 $sourceZip = Join-Path $projectRoot 'BasicAIModv1.1.zip'
 $sourceRoot = Join-Path $projectRoot 'src\basic-ai\BasicAIModv1.1'
+$compatRoot = Join-Path $projectRoot 'src\basic-ai\compat'
 
 if (-not $buildRoot.StartsWith($projectRoot + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
     throw "Unsafe build root: $buildRoot"
@@ -22,6 +23,9 @@ if (-not (Test-Path -LiteralPath $sourceZip -PathType Leaf)) {
 }
 if (-not (Test-Path -LiteralPath $sourceRoot -PathType Container)) {
     throw "Maintainable source tree not found: $sourceRoot"
+}
+if (-not (Test-Path -LiteralPath $compatRoot -PathType Container)) {
+    throw "Compatibility asset tree not found: $compatRoot"
 }
 
 $expectedHashes = @{
@@ -43,10 +47,12 @@ foreach ($relativePath in $expectedHashes.Keys) {
 
 New-Item -ItemType Directory -Path $buildRoot -Force | Out-Null
 $outputRoot = Join-Path $buildRoot 'out'
+$mapMetaOutput = Join-Path $buildRoot 'out-mapmeta'
 $cacheRoot = Join-Path $buildRoot 'cache'
 $distRoot = Join-Path $buildRoot 'dist'
+$packageRoot = Join-Path $buildRoot 'package'
 
-foreach ($generatedPath in @($outputRoot, $cacheRoot)) {
+foreach ($generatedPath in @($outputRoot, $mapMetaOutput, $cacheRoot, $packageRoot)) {
     $resolvedGeneratedPath = [System.IO.Path]::GetFullPath($generatedPath)
     if (-not $resolvedGeneratedPath.StartsWith($buildRoot + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
         throw "Unsafe generated path: $resolvedGeneratedPath"
@@ -57,6 +63,7 @@ foreach ($generatedPath in @($outputRoot, $cacheRoot)) {
 }
 
 New-Item -ItemType Directory -Path $outputRoot | Out-Null
+New-Item -ItemType Directory -Path $mapMetaOutput | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $cacheRoot 'session') | Out-Null
 New-Item -ItemType Directory -Path (Join-Path $cacheRoot 'build') | Out-Null
 New-Item -ItemType Directory -Path $distRoot -Force | Out-Null
@@ -68,10 +75,38 @@ if (-not (Test-Path -LiteralPath $modXml -PathType Leaf)) {
 
 $bab = Join-Path $SdkRoot 'tools\BinaryAssetBuilder.exe'
 $makeBig = Join-Path $SdkRoot 'tools\MakeBig.exe'
+$mergeTool = Join-Path $projectRoot 'tools\merge-sage-assets.ps1'
+$projectFile = Join-Path $buildRoot 'BasicAIModProbe.babproj'
+$mapMetaProjectFile = Join-Path $buildRoot 'MapMetaData.babproj'
 $logPath = Join-Path $buildRoot 'bab-build.log'
+$mapMetaLogPath = Join-Path $buildRoot 'mapmeta-build.log'
 $dataPaths = (Split-Path -Parent $sourceRoot) + ';' + (Join-Path $SdkRoot 'SageXml')
 $artPaths = Join-Path $SdkRoot 'Art'
 $audioPaths = Join-Path $SdkRoot 'SageXml\Sounds'
+
+$projectXml = @"
+<?xml version="1.0"?>
+<BinaryAssetBuilderProject xmlns="urn:xmlns:ea.com:babproject">
+  <Stream Source="$modXml">
+    <Configuration Name="" Default="true">
+      <StreamReference ReferenceName="audio.xml" ReferenceManifest="$(Join-Path $SdkRoot 'builtmods\sagexml\audio.manifest')" ReferenceConfiguration="" />
+      <StreamReference ReferenceName="global.xml" ReferenceManifest="$(Join-Path $SdkRoot 'builtmods\sagexml\global.manifest')" ReferenceConfiguration="" />
+      <StreamReference ReferenceName="static.xml" ReferenceManifest="$(Join-Path $SdkRoot 'builtmods\sagexml\static.manifest')" ReferenceConfiguration="" />
+    </Configuration>
+  </Stream>
+</BinaryAssetBuilderProject>
+"@
+$projectXml | Set-Content -LiteralPath $projectFile -Encoding utf8
+
+$mapMetaProjectXml = @"
+<?xml version="1.0"?>
+<BinaryAssetBuilderProject xmlns="urn:xmlns:ea.com:babproject">
+  <Stream Source="$(Join-Path $SdkRoot 'SageXml\MapMetaData.xml')">
+    <Configuration Name="" Default="true" />
+  </Stream>
+</BinaryAssetBuilderProject>
+"@
+$mapMetaProjectXml | Set-Content -LiteralPath $mapMetaProjectFile -Encoding utf8
 
 $previousClrMode = [Environment]::GetEnvironmentVariable('COMPLUS_OnlyUseLatestCLR', 'Process')
 try {
@@ -86,8 +121,7 @@ try {
     }
 
     $babArgs = @(
-        $modXml,
-        '/sf',
+        $projectFile,
         '/vf',
         '/ss',
         "/od:$outputRoot",
@@ -100,6 +134,21 @@ try {
     )
     & $bab @babArgs *> $logPath
     $babExitCode = $LASTEXITCODE
+
+    $mapMetaArgs = @(
+        $mapMetaProjectFile,
+        '/vf',
+        '/ss',
+        "/od:$mapMetaOutput",
+        "/scd:$(Join-Path $cacheRoot 'mapmeta-session')",
+        "/bcd:$(Join-Path $cacheRoot 'mapmeta-build')",
+        "/data:$(Join-Path $SdkRoot 'SageXml')",
+        "/art:$artPaths",
+        "/audio:$audioPaths",
+        '/tl:1'
+    )
+    & $bab @mapMetaArgs *> $mapMetaLogPath
+    $mapMetaExitCode = $LASTEXITCODE
 }
 finally {
     if ($null -eq $previousClrMode) {
@@ -126,11 +175,44 @@ if (-not (Test-Path -LiteralPath $modManifest -PathType Leaf) -or $modAssetCount
     throw "Expected Mod output was not generated. See $logPath"
 }
 
-$generatedVersion = Join-Path $modOutputRoot 'data\mo.version'
-$expectedVersion = Join-Path $modOutputRoot 'data\mod.version'
-if ((Test-Path -LiteralPath $generatedVersion -PathType Leaf) -and -not (Test-Path -LiteralPath $expectedVersion)) {
-    Copy-Item -LiteralPath $generatedVersion -Destination $expectedVersion
+$mapMetaManifest = Join-Path $mapMetaOutput 'mapmetadata.manifest'
+$mapMetaErrorCount = @(Select-String -LiteralPath $mapMetaLogPath -Pattern 'Error:' -SimpleMatch).Count
+$mapMetaCriticalCount = @(Select-String -LiteralPath $mapMetaLogPath -Pattern 'Critical:' -SimpleMatch).Count
+if ($mapMetaExitCode -ne 0 -or $mapMetaCriticalCount -ne 0 -or $mapMetaErrorCount -ne 0) {
+    throw "Map metadata build failed. See $mapMetaLogPath"
 }
+if (-not (Test-Path -LiteralPath $mapMetaManifest -PathType Leaf)) {
+    throw "Map metadata manifest was not generated: $mapMetaManifest"
+}
+
+$packageData = Join-Path $packageRoot 'data'
+New-Item -ItemType Directory -Path $packageData -Force | Out-Null
+$packageManifest = Join-Path $packageData 'mod.manifest'
+Copy-Item -LiteralPath $modManifest -Destination $packageManifest
+
+& $mergeTool `
+    -ManifestPath $packageManifest `
+    -AssetDirectory (Join-Path $modOutputRoot 'data\mod\assets') `
+    -Force | Out-Null
+
+Copy-Item -LiteralPath (Join-Path $sourceRoot 'Data\mod.str') -Destination (Join-Path $packageData 'mod.str')
+$generatedVersion = Join-Path $modOutputRoot 'data\mo.version'
+if (Test-Path -LiteralPath $generatedVersion -PathType Leaf) {
+    Copy-Item -LiteralPath $generatedVersion -Destination (Join-Path $packageData 'mod.version')
+}
+Copy-Item `
+    -LiteralPath (Join-Path $compatRoot 'advanced-ai\additionalmaps') `
+    -Destination (Join-Path $packageData 'additionalmaps') `
+    -Recurse
+
+Copy-Item -LiteralPath $mapMetaManifest -Destination (Join-Path $packageData 'mapmetadata.manifest')
+& $mergeTool `
+    -ManifestPath (Join-Path $packageData 'mapmetadata.manifest') `
+    -AssetDirectory (Join-Path $mapMetaOutput 'mapmetadata\assets') `
+    -Force | Out-Null
+Copy-Item `
+    -LiteralPath (Join-Path $mapMetaOutput 'mapmetadat.version') `
+    -Destination (Join-Path $packageData 'mapmetadata.version')
 
 $bigPath = Join-Path $distRoot 'BasicAIModProbe.big'
 if (Test-Path -LiteralPath $bigPath) {
@@ -141,7 +223,7 @@ try {
     if (-not $dotNet35Installed) {
         $env:COMPLUS_OnlyUseLatestCLR = '1'
     }
-    & $makeBig $modOutputRoot '-q' "-o:$bigPath"
+    & $makeBig $packageRoot '-q' "-o:$bigPath"
     $makeBigExitCode = $LASTEXITCODE
 }
 finally {
@@ -177,6 +259,10 @@ $summary = [ordered]@{
     babErrorCount = $errorCount
     babCriticalCount = $criticalCount
     modAssetCount = $modAssetCount
+    mapMetaExitCode = $mapMetaExitCode
+    mapMetaErrorCount = $mapMetaErrorCount
+    mapMetaCriticalCount = $mapMetaCriticalCount
+    packageRoot = $packageRoot
     bigPath = $bigPath
     bigBytes = (Get-Item -LiteralPath $bigPath).Length
     bigSha256 = $bigHash

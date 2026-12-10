@@ -15,7 +15,7 @@
 
 BIG SHA-256：
 
-`3E2692007EF54441B8D0F567E3BE08BC02B0A183E2E8BBBE763EB4073288D80E`
+`C2DC0470ECE8519AD8D871DAA0712C82AE9AB650C5A2CC2726A552D65FE2673A`
 
 ## 打开游戏
 
@@ -42,6 +42,13 @@ BIG SHA-256：
 - 完整错误提示或截图。
 - `RA3BattleNet\logs` 或游戏日志中最新错误。
 - 先不要删除测试文件或改游戏目录，以便定位。
+
+## 当前对照结论
+
+- 原版游戏不带 Mod 可以正常启动。
+- `BasicAIModProbe`、`AdvancedAITest` 和已安装的 `Remix` 都从本地 Mod 启动链退出。
+- 错误文本曾明确显示缺少 `data\mapmetadata.manifest`；补齐地图元数据后故障签名仍未变化。
+- 因此当前阻塞是整体 Mod 启动环境，不应继续修改 AI 决策 XML 来尝试修复。
 
 ## 本次不评价
 

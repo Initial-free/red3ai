@@ -2,6 +2,13 @@
 /build/sdk-probe/work/
 /build/sdk-probe/out/
 /build/sdk-probe/cache/
+/build/sdk-probe/package/
+/build/sdk-probe/out-project/
+/build/sdk-probe/merge-*/
+/build/sdk-probe/out-mapmeta/
+/build/sdk-probe/vendor/
+/build/sdk-probe/BasicAIModProbe.babproj
+/build/sdk-probe/MapMetaData.babproj
 /build/sdk-probe/*.log
 /build/sdk-probe/build-summary.json
 
