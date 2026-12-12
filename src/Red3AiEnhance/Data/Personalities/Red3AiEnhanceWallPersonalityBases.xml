@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Tags />
+  <Includes>
+    <Include type="instance" source="Red3AiEnhanceFairCoop.xml" />
+  </Includes>
+
+  <!-- Shared inheritance templates. Only the playable personalities are exported. -->
+  <AIPersonalityDefinition id="Red3AiEnhanceSovietWallSkirmishBase" PersonalityType="Red3AiEnhanceSovietWallSkirmishBase" inheritFrom="Red3AiEnhanceSovietFairCoopBase" EmergencyManagerHandleConyardInDangerAtDifficulty="MEDIUM HARD BRUTAL">
+    <!-- Split the SDK include so the new expansion keeps the original state order. -->
+    <xi:include href="DATA:SkirmishAI/Personalities/SovietCoopBaseSkirmishPersonality.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='SovietExpansion_BRUTAL']])" />
+    <StrategicState id="Red3AiEnhance_SovietSkirmishExpansion_BRUTAL" State="Red3AiEnhance_SovietSkirmishExpansion_BRUTAL" Difficulty="BRUTAL" />
+    <StrategicState id="Red3AiEnhance_SovietSkirmishScout_BRUTAL" State="Red3AiEnhance_SovietSkirmishScout_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/SovietCoopBaseSkirmishPersonality.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='SovietExpansion_BRUTAL']])" />
+    <BuildState id="Red3AiEnhance_SovietAirResponse" State="Red3AiEnhance_SovietAirResponse" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_SovietArmorResponse" State="Red3AiEnhance_SovietArmorResponse" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_SovietInfantryResponse" State="Red3AiEnhance_SovietInfantryResponse" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceAlliedFairCoopBase" PersonalityType="Red3AiEnhanceAlliedFairCoopBase" inheritFrom="Red3AiEnhanceFairCoopBase" BaseCompactness="0.5">
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedCoopBasePersonality.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)])" />
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceAlliedWallSkirmishBase" PersonalityType="Red3AiEnhanceAlliedWallSkirmishBase" inheritFrom="Red3AiEnhanceAlliedFairCoopBase" EmergencyManagerHandleConyardInDangerAtDifficulty="MEDIUM HARD BRUTAL">
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedCoopBaseSkirmishPersonality.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='AlliedExpansion_BRUTAL']])" />
+    <StrategicState id="Red3AiEnhance_AlliedSkirmishExpansion_BRUTAL" State="Red3AiEnhance_AlliedSkirmishExpansion_BRUTAL" Difficulty="BRUTAL" />
+    <StrategicState id="Red3AiEnhance_AlliedSkirmishScout_BRUTAL" State="Red3AiEnhance_AlliedSkirmishScout_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedCoopBaseSkirmishPersonality.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='AlliedExpansion_BRUTAL']])" />
+    <BuildState id="Red3AiEnhance_AlliedAirResponse" State="Red3AiEnhance_AlliedAirResponse" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedArmorResponse" State="Red3AiEnhance_AlliedArmorResponse" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedInfantryResponse" State="Red3AiEnhance_AlliedInfantryResponse" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceJapanFairCoopBase" PersonalityType="Red3AiEnhanceJapanFairCoopBase" inheritFrom="Red3AiEnhanceFairCoopBase" BaseCompactness="1.0">
+    <xi:include href="DATA:SkirmishAI/Personalities/JapanCoopBasePersonality.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)])" />
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceJapanWallSkirmishBase" PersonalityType="Red3AiEnhanceJapanWallSkirmishBase" inheritFrom="Red3AiEnhanceJapanFairCoopBase" EmergencyManagerHandleConyardInDangerAtDifficulty="MEDIUM HARD BRUTAL">
+    <xi:include href="DATA:SkirmishAI/Personalities/JapanCoopBaseSkirmishPersonality.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='JapanExpansion_BRUTAL']])" />
+    <StrategicState id="Red3AiEnhance_JapanSkirmishExpansion_BRUTAL" State="Red3AiEnhance_JapanSkirmishExpansion_BRUTAL" Difficulty="BRUTAL" />
+    <StrategicState id="Red3AiEnhance_JapanSkirmishScout_BRUTAL" State="Red3AiEnhance_JapanSkirmishScout_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/JapanCoopBaseSkirmishPersonality.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='JapanExpansion_BRUTAL']])" />
+    <BuildState id="Red3AiEnhance_JapanAirResponse" State="Red3AiEnhance_JapanAirResponse" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_JapanArmorResponse" State="Red3AiEnhance_JapanArmorResponse" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_JapanInfantryResponse" State="Red3AiEnhance_JapanInfantryResponse" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+</AssetDeclaration>

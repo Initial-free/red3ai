@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Tags></Tags>
+
+  <!-- Oleg-only structure choices. -->
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietStructureBuildState">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+    </Heuristic>
+    <BuildEntry Build="SovietPowerPlant" Heuristic="POWER" />
+    <BuildEntry Build="SovietBarracks" Heuristic="FACTORY" />
+    <BuildEntry Build="SovietWarFactory" Heuristic="FACTORY" />
+    <BuildEntry Build="SovietNavalYard" Heuristic="FACTORY" />
+    <BuildEntry Build="SovietAirfield" Heuristic="FACTORY" />
+  </AIBuildStateDefinition>
+
+  <!--
+    BRUTAL-only strategy probe: after the opening and a 45-second expansion
+    cooldown, expand while income advantage meets the configured 1.0
+    threshold, nearby nodes are occupied, the base perimeter is clear, and no
+    technology/factory/superweapon construction is underway. The 600-unit
+    enemy check is the same perimeter threshold used by the stock Soviet state.
+
+    Uses the official 1.12 ExpansionHeuristic and ExpansionMicroManager. It
+    changes decisions only: no extra resources, vision, production speed, or
+    combat bonuses.
+  -->
+  <AIStrategicStateDefinition
+    id="Red3AiEnhance_SovietExpansion_BRUTAL"
+    MaxRunningCopies="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+      <TimeSinceLastExpansionHeuristic Time="45s" />
+      <IncomeAdvantageHeuristic Value="1.0" Above="true" />
+      <IsBuildingHeuristic KindOf="FS_TECHNOLOGY FS_FACTORY SUPER_WEAPON" PassIfBuilding="false" />
+      <EnemyNearbyHeuristic Distance="600.0" EnemyNearby="false" />
+      <AllNearbyNodesFullHeuristic />
+      <ResourceNodeShareHeuristic PercentOfFairShare="100%" Above="false" />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ExpansionHeuristic" />
+    <Tactic id="Expand" Tactic="SimpleExpansion" Distance="140">
+      <TeamTemplate
+        MinUnits="1"
+        MaxUnits="8"
+        MinPowerAdvantage="1.0"
+        RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS"
+        IncludeKindOf="CAN_ATTACK"
+        ExcludeKindOf="AIRCRAFT SIEGE_WEAPON IGNORES_SELECT_ALL HARVESTER"
+        Priority="STANDARD"
+        ReleaseType="NEVER_RELEASE"
+        AlwaysRecruit="false"
+        MicroManager="ExpansionMicroManager">
+        <CreateUnits UnitName="SovietSurveyor" MinUnits="1" MaxUnits="1" />
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <!--
+    BRUTAL-only opportunistic Terror Drone harassment. Reuses the official
+    1.12 target ranking and micro manager: prefer exposed Surveyors, then
+    Harvesters, then other vehicles. Only task a Drone the AI already built;
+    do not create bonus units. Hold the raid while an enemy is within the
+    stock 600-unit perimeter threshold so nearby threats take priority.
+  -->
+  <AIStrategicStateDefinition
+    id="Red3AiEnhance_SovietTerrorDroneHarassment_BRUTAL"
+    MaxTargets="2">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="600.0" EnemyNearby="false" />
+      <ObjectOfTypeExistsHeuristic PassIfExists="true">
+        <ObjectFilter Relationship="SAME_PLAYER" Rule="ANY">
+          <IncludeThing>SovietScoutVehicle</IncludeThing>
+        </ObjectFilter>
+      </ObjectOfTypeExistsHeuristic>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToSurfaceSurveyorHeuristic" Priority="30" />
+    <TargetHeuristic TargetHeuristic="SafestToSurfaceHarvesterHeuristic" Priority="20" />
+    <TargetHeuristic TargetHeuristic="SafestToSurfaceVehicleHeuristic" Priority="10" />
+    <Tactic id="Harass" Tactic="DefenseAvoidanceAttack" EndBehavior="DISBAND"
+            DisbandAfterRetreatTeamSize="999" UseAestheticsManager="false">
+      <TeamTemplate MinUnits="1" MaxUnits="1" MinPowerAdvantage="2.0"
+                    RegisteredObjectSet="INFANTRY"
+                    Priority="HIGH" ReleaseType="RELEASE_TO_PRIORITY"
+                    AlwaysRecruit="false" MicroManager="TerrorDroneMicroManager">
+        <ObjectFilter Rule="ANY">
+          <IncludeThing>SovietScoutVehicle</IncludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietRefineryBuildState">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+    </Heuristic>
+    <BuildEntry Build="SovietRefinery" Heuristic="REFINERY" />
+  </AIBuildStateDefinition>
+
+  <!--
+    BRUTAL land-map opening: queue 15 War Bears from the normal production
+    account, then release the group against the safest reachable enemy
+    structure. No production deposit is granted by this opening.
+  -->
+  <SkirmishOpeningMove id="Red3AiEnhance_SovietBearRushOpening_BRUTAL" Side="PlayerTemplate:Soviet">
+    <Order Build="SovietPowerPlant" />
+    <Order Build="SovietRefinery" />
+    <Order Build="SovietBarracks" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietScoutInfantry" />
+    <Order Build="SovietRefinery" />
+    <Order Build="SovietPowerPlant" />
+    <Order Build="SovietRefinery" />
+    <Order Build="SovietWarFactory" />
+    <Order Time="105s" />
+  </SkirmishOpeningMove>
+
+  <AIStrategicStateDefinition
+    id="Red3AiEnhance_SovietBearRush_BRUTAL"
+    MaxTargets="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+      <PathToTargetHeuristic PathExists="true" ObjectTypeToUseForTest="SovietScoutInfantry" LocomotorConditionToUseForTest="NORMAL" />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic" Priority="20" />
+    <TargetHeuristic TargetHeuristic="ClosestGroundStructureHeuristic" Priority="10" />
+    <Tactic id="BearRush" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="3">
+      <TeamTemplate MinUnits="15" MaxUnits="15"
+                    RegisteredObjectSet="INFANTRY"
+                    IncludeKindOf="CAN_ATTACK INFANTRY"
+                    ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER"
+                    AllowedLocomotorTypes="LAND AMPHIBIOUS"
+                    Priority="HIGH" ReleaseType="NEVER_RELEASE"
+                    AlwaysRecruit="false" SortByDistance="true"
+                    MicroManager="FearlessMicroManager">
+        <ObjectFilter Rule="ANY">
+          <IncludeThing>SovietScoutInfantry</IncludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+</AssetDeclaration>
+
+

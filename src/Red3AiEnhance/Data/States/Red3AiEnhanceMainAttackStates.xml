@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+  <Tags />
+
+  <!-- SDK StandardMicroManager and GrowingAttacksMicroManager differ only in the retreat fields below. -->
+  <AIMicroManagerData id="Red3AiEnhanceMainAttackMicroManager"
+    UpdateTime="0.5s" MaxTeamIdleTime="15s" MaxTeamIdleDistanceChange="50.0"
+    MaxUnitIdleTime="10s" MaxUnitIdleDistanceChange="30.0" EnemySearchDistanceVisionMultiplier="1.8"
+    MinTimeToKeepTempVisionRangeBonus="10s" SiegeWeaponBuffer="1.5" DodgeThreatsReactionTimeMin="0.5s"
+    DodgeThreatsReactionTimeMax="0.5s" GatherTempVisionRangeBonus="1.5" RetreatTempVisionRangeBonus="1.5"
+    MaxSecondaryDamageFraction="1.3" EngageHostileTargets="true" EngagePassiveTargets="true"
+    EngageTacticalTarget="true" RetreatPowerAdvantage="0.65" RetreatMinDistanceFromBase="650.0"
+    RetreatMinDistanceToFallback="350.0" AlphaStrikeTargetHealthPct="0.5" AlphaStrikeTargetTimeToKill="4.0"
+    Crush="true" EnterGarrisons="true" EnterGarrisonableStructureDistance="150"
+    EnterBaseDefensesWhenIdle="false" PullbackInjured="true" PullbackInjuredHealthPct="0.35"
+    ReverseMove="true" DodgeThreats="true" UseSpecialPowers="true">
+    <RetreatBaseCriteria PreferredNotBaseTypes="CAPTURED" SortOrder="PREFER_CLOSEST" />
+    <IgnoreTargets Rule="ANY" Include="TIME_BOMB" />
+  </AIMicroManagerData>
+  <!-- SDK ShockSpecialistMicroManager with the main attack retreat settings. -->
+  <AIMicroManagerData id="Red3AiEnhanceShockAttackMicroManager"
+    UpdateTime="0.5s" MaxTeamIdleTime="15s" MaxTeamIdleDistanceChange="50.0"
+    MaxUnitIdleTime="10s" MaxUnitIdleDistanceChange="30.0" EnemySearchDistanceVisionMultiplier="1.8"
+    MinTimeToKeepTempVisionRangeBonus="10s" SiegeWeaponBuffer="1.5" DodgeThreatsReactionTimeMin="0.5s"
+    DodgeThreatsReactionTimeMax="0.5s" GatherTempVisionRangeBonus="1.5" RetreatTempVisionRangeBonus="1.5"
+    MaxSecondaryDamageFraction="1.3" EngageHostileTargets="true" EngagePassiveTargets="true"
+    EngageTacticalTarget="true" RetreatPowerAdvantage="1.0" RetreatMinDistanceFromBase="650.0"
+    RetreatMinDistanceToFallback="350.0" AlphaStrikeTargetHealthPct="0.75" AlphaStrikeTargetTimeToKill="10"
+    Crush="true" EnterGarrisons="true" EnterGarrisonableStructureDistance="150"
+    EnterBaseDefensesWhenIdle="false" PullbackInjured="true" PullbackInjuredHealthPct="0.35"
+    ReverseMove="true" DodgeThreats="true" UseSpecialPowers="true"
+    CrushPreference="0.25">
+    <RetreatBaseCriteria PreferredNotBaseTypes="CAPTURED" SortOrder="PREFER_CLOSEST" />
+    <IgnoreTargets Rule="ANY" Include="TIME_BOMB" />
+  </AIMicroManagerData>
+  <!-- SDK SpecialForcesMicroManager with the main attack retreat settings. -->
+  <AIMicroManagerData id="Red3AiEnhanceSpecialForcesAttackMicroManager"
+    UpdateTime="0.5s" MaxTeamIdleTime="15s" MaxTeamIdleDistanceChange="50.0"
+    MaxUnitIdleTime="10s" MaxUnitIdleDistanceChange="30.0" EnemySearchDistanceVisionMultiplier="2.5"
+    MinTimeToKeepTempVisionRangeBonus="10s" SiegeWeaponBuffer="1.5" DodgeThreatsReactionTimeMin="0.5s"
+    DodgeThreatsReactionTimeMax="0.5s" GatherTempVisionRangeBonus="1.5" RetreatTempVisionRangeBonus="1.5"
+    MaxSecondaryDamageFraction="1.3" EngageHostileTargets="true" EngagePassiveTargets="true"
+    EngageTacticalTarget="true" RetreatPowerAdvantage="0.65" RetreatMinDistanceFromBase="650.0"
+    RetreatMinDistanceToFallback="350.0" AlphaStrikeTargetHealthPct="0.5" AlphaStrikeTargetTimeToKill="4.0"
+    Crush="true" EnterGarrisons="true" EnterGarrisonableStructureDistance="150"
+    EnterBaseDefensesWhenIdle="false" PullbackInjured="true" PullbackInjuredHealthPct="0.35"
+    ReverseMove="true" DodgeThreats="true" UseSpecialPowers="true"
+    CrushPreference="0.25">
+    <RetreatBaseCriteria PreferredNotBaseTypes="CAPTURED" SortOrder="PREFER_CLOSEST" />
+    <IgnoreTargets Rule="ANY" Include="TIME_BOMB" />
+  </AIMicroManagerData>
+  <!-- SDK FleetCommandMicroManager with the main attack retreat settings. -->
+  <AIMicroManagerData id="Red3AiEnhanceFleetAttackMicroManager"
+    UpdateTime="0.5s" MaxTeamIdleTime="15s" MaxTeamIdleDistanceChange="50.0"
+    MaxUnitIdleTime="10s" MaxUnitIdleDistanceChange="30.0" EnemySearchDistanceVisionMultiplier="1.8"
+    MinTimeToKeepTempVisionRangeBonus="10s" SiegeWeaponBuffer="1.5" DodgeThreatsReactionTimeMin="0.5s"
+    DodgeThreatsReactionTimeMax="0.5s" GatherTempVisionRangeBonus="1.5" RetreatTempVisionRangeBonus="1.5"
+    MaxSecondaryDamageFraction="1.3" EngageHostileTargets="true" EngagePassiveTargets="true"
+    EngageTacticalTarget="true" RetreatPowerAdvantage="0.65" RetreatMinDistanceFromBase="650.0"
+    RetreatMinDistanceToFallback="350.0" AlphaStrikeTargetHealthPct="0.5" AlphaStrikeTargetTimeToKill="4.0"
+    Crush="true" EnterGarrisons="false" EnterGarrisonableStructureDistance="150"
+    EnterBaseDefensesWhenIdle="false" PullbackInjured="false" PullbackInjuredHealthPct="0.35"
+    ReverseMove="false" DodgeThreats="true" UseSpecialPowers="true"
+    CrushPreference="2.0">
+    <RetreatBaseCriteria PreferredNotBaseTypes="CAPTURED" SortOrder="PREFER_CLOSEST" />
+    <IgnoreTargets Rule="ANY" Include="TIME_BOMB" />
+  </AIMicroManagerData>
+
+  <!-- BRUTAL copies use the stock targets, team composition and activation conditions. -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_GrowingAttacks_Land_BRUTAL" MaxTargets="2">
+    <Heuristic>
+      <ConstantHeuristic />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ClosestLandSurfaceUnitHeuristic" Priority="20" />
+    <TargetHeuristic TargetHeuristic="ClosestGroundStructureHeuristic" Priority="10" />
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="14" MaxUnits="24" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS"
+                    IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS AIR"
+                    Priority="STANDARD" AlwaysRecruit="true" SortByDistance="false"
+                    MinPowerAdvantage="1.15" MicroManager="Red3AiEnhanceMainAttackMicroManager">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_GrowingAttacks_Water_BRUTAL" MaxTargets="2">
+    <Heuristic>
+      <ConstantHeuristic />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ClosestWaterSurfaceUnitHeuristic" Priority="20" />
+    <TargetHeuristic TargetHeuristic="ClosestWaterStructureHeuristic" Priority="10" />
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="8" MaxUnits="16" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS"
+                    IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="WATER AMPHIBIOUS AIR"
+                    Priority="STANDARD" AlwaysRecruit="true" SortByDistance="false"
+                    MinPowerAdvantage="1.15" MicroManager="Red3AiEnhanceMainAttackMicroManager">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTAL" MaxTargets="5">
+    <Heuristic>
+      <ConstantHeuristic />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic" Priority="10" />
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" EndBehavior="RAMPAGE" UseAestheticsManager="false" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="4" MaxUnits="8" IncludeKindOf="CAN_ATTACK"
+                    ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS" Priority="STANDARD"
+                    AlwaysRecruit="false" MicroManager="Red3AiEnhanceShockAttackMicroManager" MinPowerAdvantage="1.05" />
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTAL" MaxTargets="5">
+    <Heuristic>
+      <ConstantHeuristic />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToWaterStructureHeuristic" Priority="10" />
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" EndBehavior="RAMPAGE" UseAestheticsManager="false" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="4" MaxUnits="8" IncludeKindOf="CAN_ATTACK"
+                    ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="WATER AMPHIBIOUS" Priority="STANDARD"
+                    AlwaysRecruit="false" MicroManager="Red3AiEnhanceShockAttackMicroManager" MinPowerAdvantage="1.05" />
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic" Priority="20" />
+    <TargetHeuristic TargetHeuristic="ClosestGroundStructureHeuristic_NonUnique" Priority="10" />
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="14" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS"
+                    IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS AIR"
+                    Priority="LOW" AlwaysRecruit="false" MicroManager="Red3AiEnhanceMainAttackMicroManager"
+                    MinPowerAdvantage="1.15">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToWaterStructureHeuristic" Priority="20" />
+    <TargetHeuristic TargetHeuristic="ClosestWaterStructureHeuristic_NonUnique" Priority="10" />
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="14" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS"
+                    IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="WATER AMPHIBIOUS AIR"
+                    Priority="LOW" AlwaysRecruit="false" MicroManager="Red3AiEnhanceMainAttackMicroManager"
+                    MinPowerAdvantage="1.15">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_BalancedAttackGround_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <ConstantHeuristic />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundHarvesterHeuristic" Priority="10" />
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic" Priority="10" />
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="20" MinPowerAdvantage="1.15"
+                    RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER"
+                    AllowedLocomotorTypes="LAND AMPHIBIOUS AIR" Priority="STANDARD" ReleaseType="RELEASE_TO_PRIORITY"
+                    AlwaysRecruit="false" SortByDistance="false" MicroManager="Red3AiEnhanceMainAttackMicroManager">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_BalancedAttackWater_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <ConstantHeuristic />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToWaterHarvesterHeuristic" Priority="10" />
+    <TargetHeuristic TargetHeuristic="SafestToWaterStructureHeuristic" Priority="10" />
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="5" MaxUnits="20" MinPowerAdvantage="1.15"
+                    RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER"
+                    AllowedLocomotorTypes="WATER AMPHIBIOUS AIR" Priority="STANDARD" ReleaseType="RELEASE_TO_PRIORITY"
+                    AlwaysRecruit="false" SortByDistance="false" MicroManager="Red3AiEnhanceMainAttackMicroManager">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL" MaxTargets="2">
+    <Heuristic>
+      <ConstantHeuristic />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ClosestStructureHeuristic" />
+    <Tactic id="Attack" Tactic="SimpleAttack" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="20" MaxUnits="30" MinPowerAdvantage="1.15"
+                    RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER"
+                    AllowedLocomotorTypes="LAND AMPHIBIOUS AIR" Priority="STANDARD" ReleaseType="RELEASE_TO_PRIORITY"
+                    AlwaysRecruit="false" SortByDistance="false" MicroManager="Red3AiEnhanceMainAttackMicroManager">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_SquardonLeader_Attack_Land_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic" Priority="20" />
+    <TargetHeuristic TargetHeuristic="ClosestGroundStructureHeuristic_NonUnique" Priority="10" />
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="14" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS"
+                    IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS AIR"
+                    Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceMainAttackMicroManager"
+                    MinPowerAdvantage="1.15">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_SquardonLeader_Attack_Water_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToWaterStructureHeuristic" Priority="20" />
+    <TargetHeuristic TargetHeuristic="ClosestWaterStructureHeuristic_NonUnique" Priority="10" />
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="14" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS"
+                    IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="WATER AMPHIBIOUS AIR"
+                    Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceMainAttackMicroManager"
+                    MinPowerAdvantage="1.15">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_SpecialForces_MainAttack_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <ConstantHeuristic />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic" />
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="12" MaxUnits="24" MinPowerAdvantage="1.15"
+                    IncludeKindOf="CAN_ATTACK" ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS"
+                    Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceSpecialForcesAttackMicroManager" />
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <ConstantHeuristic />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToWaterUnitHeuristic" Priority="20" />
+    <TargetHeuristic TargetHeuristic="SafestToWaterStructureHeuristic" Priority="10" />
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" EndBehavior="DISBAND" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="20" MinPowerAdvantage="1.15"
+                    IncludeKindOf="CAN_ATTACK" ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="AMPHIBIOUS WATER"
+                    Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceSpecialForcesAttackMicroManager" />
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_FleetCommand_NavyAttack_BRUTAL" MaxTargets="3">
+    <Heuristic>
+      <ConstantHeuristic />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ClosestWaterStructureHeuristic" Priority="20" />
+    <TargetHeuristic TargetHeuristic="CloseToShoreStructureHeuristic" Priority="10" />
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="8" MaxUnits="24" IncludeKindOf="CAN_ATTACK VEHICLE"
+                    ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="WATER AMPHIBIOUS" Priority="STANDARD"
+                    AlwaysRecruit="false" MicroManager="Red3AiEnhanceFleetAttackMicroManager" MinPowerAdvantage="1.15">
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_FleetCommand_LandAttack_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <ConstantHeuristic />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ClosestGroundStructureHeuristic" />
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="16" MaxUnits="22" IncludeKindOf="CAN_ATTACK"
+                    ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS AIR" Priority="STANDARD"
+                    AlwaysRecruit="false" MicroManager="Red3AiEnhanceFleetAttackMicroManager" MinPowerAdvantage="1.15">
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateName id="Red3AiEnhance_GrowingAttacks_Land_BRUTALName"
+    State="Red3AiEnhance_GrowingAttacks_Land_BRUTAL" Name="Red3AiEnhance_GrowingAttacks_Land_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_GrowingAttacks_Water_BRUTALName"
+    State="Red3AiEnhance_GrowingAttacks_Water_BRUTAL" Name="Red3AiEnhance_GrowingAttacks_Water_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTALName"
+    State="Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTAL" Name="Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTALName"
+    State="Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTAL" Name="Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_AirMarshall_Attack_Land_BRUTALName"
+    State="Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL" Name="Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_AirMarshall_Attack_Water_BRUTALName"
+    State="Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL" Name="Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_BalancedAttackGround_BRUTALName"
+    State="Red3AiEnhance_BalancedAttackGround_BRUTAL" Name="Red3AiEnhance_BalancedAttackGround_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_BalancedAttackWater_BRUTALName"
+    State="Red3AiEnhance_BalancedAttackWater_BRUTAL" Name="Red3AiEnhance_BalancedAttackWater_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_BalancedAttackOverwhelm_BRUTALName"
+    State="Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL" Name="Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_SquardonLeader_Attack_Land_BRUTALName"
+    State="Red3AiEnhance_SquardonLeader_Attack_Land_BRUTAL" Name="Red3AiEnhance_SquardonLeader_Attack_Land_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_SquardonLeader_Attack_Water_BRUTALName"
+    State="Red3AiEnhance_SquardonLeader_Attack_Water_BRUTAL" Name="Red3AiEnhance_SquardonLeader_Attack_Water_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_SpecialForces_MainAttack_BRUTALName"
+    State="Red3AiEnhance_SpecialForces_MainAttack_BRUTAL" Name="Red3AiEnhance_SpecialForces_MainAttack_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTALName"
+    State="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL" Name="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_FleetCommand_NavyAttack_BRUTALName"
+    State="Red3AiEnhance_FleetCommand_NavyAttack_BRUTAL" Name="Red3AiEnhance_FleetCommand_NavyAttack_BRUTAL" />
+  <AIStrategicStateName id="Red3AiEnhance_FleetCommand_LandAttack_BRUTALName"
+    State="Red3AiEnhance_FleetCommand_LandAttack_BRUTAL" Name="Red3AiEnhance_FleetCommand_LandAttack_BRUTAL" />
+</AssetDeclaration>

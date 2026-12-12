@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Tags></Tags>
+  <Includes>
+    <Include type="all" source="States/Red3AiEnhanceWallStates.xml" />
+    <Include type="all" source="States/Red3AiEnhanceExpansionStates.xml" />
+    <Include type="all" source="States/Red3AiEnhanceScoutStates.xml" />
+    <Include type="all" source="States/Red3AiEnhanceMainAttackStates.xml" />
+    <Include type="all" source="Personalities/Red3AiEnhanceWallPersonalities.xml" />
+    <Include type="all" source="States/Red3AiEnhanceSovietStates.xml" />
+    <Include type="all" source="States/Red3AiEnhanceSovietProduction.xml" />
+    <Include type="all" source="States/Red3AiEnhanceAlliedJapanProduction.xml" />
+    <Include type="all" source="Personalities/Red3AiEnhanceSovietExpansion.xml" />
+  </Includes>
+</AssetDeclaration>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+  <Tags></Tags>
+
+  <!-- Start after the stock early-scout window and keep one low-priority scout active at a time. -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_SovietSkirmishScout_BRUTAL"
+    MaxTargets="1" MaxRunningCopies="1" CannotAttackTargetReaction="Ignore">
+    <Heuristic>
+      <TimerHeuristic StartTime="90s" EndTime="240s" />
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="500.0" EnemyNearby="false" />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestStructureHeuristic" />
+    <Tactic id="Scout" Tactic="DefenseAvoidanceAttack" EndBehavior="DISBAND" UseAestheticsManager="false">
+      <TeamTemplate MinUnits="1" MaxUnits="1" RegisteredObjectSet="UNITS"
+                    AllowedLocomotorTypes="AMPHIBIOUS" Priority="LOW" ReleaseType="NEVER_RELEASE"
+                    AlwaysRecruit="false" SortByDistance="false" MicroManager="ScoutMicroManager">
+        <CreateUnits UnitName="SovietScoutInfantry" MinUnits="1" MaxUnits="1" />
+        <ObjectFilter Rule="NONE">
+          <IncludeThing>SovietScoutInfantry</IncludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_AlliedSkirmishScout_BRUTAL"
+    MaxTargets="1" MaxRunningCopies="1" CannotAttackTargetReaction="Ignore">
+    <Heuristic>
+      <TimerHeuristic StartTime="90s" EndTime="240s" />
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="500.0" EnemyNearby="false" />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestStructureHeuristic" />
+    <Tactic id="Scout" Tactic="DefenseAvoidanceAttack" EndBehavior="DISBAND" UseAestheticsManager="false">
+      <TeamTemplate MinUnits="1" MaxUnits="1" RegisteredObjectSet="UNITS"
+                    AllowedLocomotorTypes="AMPHIBIOUS" Priority="LOW" ReleaseType="NEVER_RELEASE"
+                    AlwaysRecruit="false" SortByDistance="false" MicroManager="ScoutMicroManager">
+        <CreateUnits UnitName="AlliedScoutInfantry" MinUnits="1" MaxUnits="1" />
+        <ObjectFilter Rule="NONE">
+          <IncludeThing>AlliedScoutInfantry</IncludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+
+  <AIStrategicStateDefinition id="Red3AiEnhance_JapanSkirmishScout_BRUTAL"
+    MaxTargets="1" MaxRunningCopies="1" CannotAttackTargetReaction="Ignore">
+    <Heuristic>
+      <TimerHeuristic StartTime="90s" EndTime="240s" />
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="500.0" EnemyNearby="false" />
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToSurfaceHarvesterHeuristic" Priority="20" />
+    <TargetHeuristic TargetHeuristic="SafestStructureHeuristic" Priority="10" />
+    <Tactic id="Scout" Tactic="DefenseAvoidanceAttack" EndBehavior="DISBAND" UseAestheticsManager="false">
+      <TeamTemplate MinUnits="1" MaxUnits="1" RegisteredObjectSet="UNITS"
+                    AllowedLocomotorTypes="AIR" Priority="LOW" ReleaseType="NEVER_RELEASE"
+                    AlwaysRecruit="false" SortByDistance="false" MicroManager="BurstDroneHarassmentMicroManager">
+        <CreateUnits UnitName="JapanScoutInfantry" MinUnits="1" MaxUnits="1" />
+        <ObjectFilter Rule="NONE">
+          <IncludeThing>JapanScoutInfantry</IncludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+</AssetDeclaration>

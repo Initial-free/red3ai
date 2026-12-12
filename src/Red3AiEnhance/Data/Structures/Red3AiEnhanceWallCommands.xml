@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Tags />
+  <UpgradeTemplate id="Red3AiEnhanceSovietRefineryReady" Type="OBJECT" />
+  <UpgradeTemplate id="Red3AiEnhanceSovietPlaceWall" Type="OBJECT" />
+  <UpgradeTemplate id="Red3AiEnhanceSovietDeployWallWings" Type="OBJECT" />
+  <UpgradeTemplate id="Red3AiEnhanceSovietBuildPerimeter" Type="OBJECT" BuildCost="280" BuildTime="8s"
+                   DisplayName="Name:SovietWallPiece" IconImage="Button_SovietWall_small">
+    <GameDependency ForbiddenModelConditions="STRUCTURE_UNPACKING OVER_WATER">
+      <NeededUpgrade>Red3AiEnhanceSovietRefineryReady</NeededUpgrade>
+    </GameDependency>
+  </UpgradeTemplate>
+  <LogicCommand id="Red3AiEnhanceSovietBuildPerimeterCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceSovietBuildPerimeter</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+
+  <LogicCommandSet id="SovietRefineryCommandSet">
+    <xi:include href="DATA:GlobalData/LogicCommandSet.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:LogicCommandSet[@id='SovietRefineryCommandSet']/e:Cmd)" />
+    <Cmd>Red3AiEnhanceSovietBuildPerimeterCommand</Cmd>
+  </LogicCommandSet>
+
+  <LogicCommandSet id="SovietConstructionYardCommandSet">
+    <xi:include href="DATA:GlobalData/LogicCommandSet.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:LogicCommandSet[@id='SovietConstructionYardCommandSet']/e:Cmd)" />
+    <Cmd>Red3AiEnhanceSovietMainFrontWallCommand</Cmd>
+    <Cmd>Red3AiEnhanceSovietExpansionFrontWallCommand</Cmd>
+  </LogicCommandSet>
+
+  <LogicCommandSet id="SovietCraneCommandSet">
+    <xi:include href="DATA:GlobalData/LogicCommandSet.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:LogicCommandSet[@id='SovietCraneCommandSet']/e:Cmd)" />
+    <Cmd>Red3AiEnhanceSovietMainFrontWallCommand</Cmd>
+    <Cmd>Red3AiEnhanceSovietExpansionFrontWallCommand</Cmd>
+  </LogicCommandSet>
+
+  <UpgradeTemplate id="Red3AiEnhanceSovietRepairSegmentWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:SovietWallPiece" IconImage="Button_SovietWall_small" />
+  <LogicCommand id="Red3AiEnhanceSovietRepairSegmentWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceSovietRepairSegmentWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceSovietSegmentWallGapCommands"><Cmd>Red3AiEnhanceSovietRepairSegmentWallCommand</Cmd></LogicCommandSet>
+
+  <UpgradeTemplate id="Red3AiEnhanceSovietRepairCornerWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:SovietWallPiece" IconImage="Button_SovietWall_small" />
+  <LogicCommand id="Red3AiEnhanceSovietRepairCornerWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceSovietRepairCornerWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceSovietCornerWallGapCommands"><Cmd>Red3AiEnhanceSovietRepairCornerWallCommand</Cmd></LogicCommandSet>
+
+  <UpgradeTemplate id="Red3AiEnhanceSovietRepairMainFrontWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:SovietWallPiece" IconImage="Button_SovietWall_small" />
+  <LogicCommand id="Red3AiEnhanceSovietRepairMainFrontWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceSovietRepairMainFrontWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceSovietMainFrontWallGapCommands"><Cmd>Red3AiEnhanceSovietRepairMainFrontWallCommand</Cmd></LogicCommandSet>
+
+  <LogicCommand id="Red3AiEnhanceSovietMainFrontWallCommand" Type="CONSTRUCTION_YARD_CONSTRUCT">
+    <Object>Red3AiEnhanceSovietMainFrontWallConstruction</Object>
+  </LogicCommand>
+
+  <UpgradeTemplate id="Red3AiEnhanceSovietRepairExpansionFrontWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:SovietWallPiece" IconImage="Button_SovietWall_small" />
+  <LogicCommand id="Red3AiEnhanceSovietRepairExpansionFrontWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceSovietRepairExpansionFrontWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceSovietExpansionFrontWallGapCommands"><Cmd>Red3AiEnhanceSovietRepairExpansionFrontWallCommand</Cmd></LogicCommandSet>
+
+  <LogicCommand id="Red3AiEnhanceSovietExpansionFrontWallCommand" Type="CONSTRUCTION_YARD_CONSTRUCT">
+    <Object>Red3AiEnhanceSovietExpansionFrontWallConstruction</Object>
+  </LogicCommand>
+
+  <UpgradeTemplate id="Red3AiEnhanceAlliedRefineryReady" Type="OBJECT" />
+  <UpgradeTemplate id="Red3AiEnhanceAlliedPlaceWall" Type="OBJECT" />
+  <UpgradeTemplate id="Red3AiEnhanceAlliedDeployWallWings" Type="OBJECT" />
+  <UpgradeTemplate id="Red3AiEnhanceAlliedBuildPerimeter" Type="OBJECT" BuildCost="280" BuildTime="8s"
+                   DisplayName="Name:AlliedWallPiece" IconImage="Button_AlliedWallPiece_on">
+    <GameDependency ForbiddenModelConditions="STRUCTURE_UNPACKING OVER_WATER">
+      <NeededUpgrade>Red3AiEnhanceAlliedRefineryReady</NeededUpgrade>
+    </GameDependency>
+  </UpgradeTemplate>
+  <LogicCommand id="Red3AiEnhanceAlliedBuildPerimeterCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceAlliedBuildPerimeter</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+
+  <LogicCommandSet id="AlliedRefineryCommandSet">
+    <xi:include href="DATA:GlobalData/LogicCommandSet.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:LogicCommandSet[@id='AlliedRefineryCommandSet']/e:Cmd)" />
+    <Cmd>Red3AiEnhanceAlliedBuildPerimeterCommand</Cmd>
+  </LogicCommandSet>
+
+  <LogicCommandSet id="AlliedConstructionYardCommandSetBase">
+    <xi:include href="DATA:GlobalData/LogicCommandSet.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:LogicCommandSet[@id='AlliedConstructionYardCommandSetBase']/e:Cmd)" />
+    <Cmd>Red3AiEnhanceAlliedMainFrontWallCommand</Cmd>
+    <Cmd>Red3AiEnhanceAlliedExpansionFrontWallCommand</Cmd>
+  </LogicCommandSet>
+
+  <LogicCommandSet id="AlliedCraneCommandSet">
+    <xi:include href="DATA:GlobalData/LogicCommandSet.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:LogicCommandSet[@id='AlliedCraneCommandSet']/e:Cmd)" />
+    <Cmd>Red3AiEnhanceAlliedMainFrontWallCommand</Cmd>
+    <Cmd>Red3AiEnhanceAlliedExpansionFrontWallCommand</Cmd>
+  </LogicCommandSet>
+
+  <UpgradeTemplate id="Red3AiEnhanceAlliedRepairSegmentWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:AlliedWallPiece" IconImage="Button_AlliedWallPiece_on" />
+  <LogicCommand id="Red3AiEnhanceAlliedRepairSegmentWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceAlliedRepairSegmentWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceAlliedSegmentWallGapCommands"><Cmd>Red3AiEnhanceAlliedRepairSegmentWallCommand</Cmd></LogicCommandSet>
+
+  <UpgradeTemplate id="Red3AiEnhanceAlliedRepairCornerWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:AlliedWallPiece" IconImage="Button_AlliedWallPiece_on" />
+  <LogicCommand id="Red3AiEnhanceAlliedRepairCornerWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceAlliedRepairCornerWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceAlliedCornerWallGapCommands"><Cmd>Red3AiEnhanceAlliedRepairCornerWallCommand</Cmd></LogicCommandSet>
+
+  <UpgradeTemplate id="Red3AiEnhanceAlliedRepairMainFrontWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:AlliedWallPiece" IconImage="Button_AlliedWallPiece_on" />
+  <LogicCommand id="Red3AiEnhanceAlliedRepairMainFrontWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceAlliedRepairMainFrontWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceAlliedMainFrontWallGapCommands"><Cmd>Red3AiEnhanceAlliedRepairMainFrontWallCommand</Cmd></LogicCommandSet>
+
+  <LogicCommand id="Red3AiEnhanceAlliedMainFrontWallCommand" Type="CONSTRUCTION_YARD_CONSTRUCT">
+    <Object>Red3AiEnhanceAlliedMainFrontWallConstruction</Object>
+  </LogicCommand>
+
+  <UpgradeTemplate id="Red3AiEnhanceAlliedRepairExpansionFrontWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:AlliedWallPiece" IconImage="Button_AlliedWallPiece_on" />
+  <LogicCommand id="Red3AiEnhanceAlliedRepairExpansionFrontWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceAlliedRepairExpansionFrontWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceAlliedExpansionFrontWallGapCommands"><Cmd>Red3AiEnhanceAlliedRepairExpansionFrontWallCommand</Cmd></LogicCommandSet>
+
+  <LogicCommand id="Red3AiEnhanceAlliedExpansionFrontWallCommand" Type="CONSTRUCTION_YARD_CONSTRUCT">
+    <Object>Red3AiEnhanceAlliedExpansionFrontWallConstruction</Object>
+  </LogicCommand>
+
+  <UpgradeTemplate id="Red3AiEnhanceJapanRefineryReady" Type="OBJECT" />
+  <UpgradeTemplate id="Red3AiEnhanceJapanPlaceWall" Type="OBJECT" />
+  <UpgradeTemplate id="Red3AiEnhanceJapanDeployWallWings" Type="OBJECT" />
+  <UpgradeTemplate id="Red3AiEnhanceJapanBuildPerimeter" Type="OBJECT" BuildCost="280" BuildTime="8s"
+                   DisplayName="Name:JapanWallPiece" IconImage="Button_JapanWall">
+    <GameDependency ForbiddenModelConditions="STRUCTURE_UNPACKING OVER_WATER">
+      <NeededUpgrade>Red3AiEnhanceJapanRefineryReady</NeededUpgrade>
+    </GameDependency>
+  </UpgradeTemplate>
+  <LogicCommand id="Red3AiEnhanceJapanBuildPerimeterCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceJapanBuildPerimeter</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+
+  <LogicCommandSet id="JapanRefineryCommandSet">
+    <xi:include href="DATA:GlobalData/LogicCommandSet.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:LogicCommandSet[@id='JapanRefineryCommandSet']/e:Cmd)" />
+    <Cmd>Red3AiEnhanceJapanBuildPerimeterCommand</Cmd>
+  </LogicCommandSet>
+
+  <LogicCommandSet id="JapanConstructionYardCommandSet">
+    <xi:include href="DATA:GlobalData/LogicCommandSet.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:LogicCommandSet[@id='JapanConstructionYardCommandSet']/e:Cmd)" />
+    <Cmd>Red3AiEnhanceJapanMainFrontWallCommand</Cmd>
+    <Cmd>Red3AiEnhanceJapanExpansionFrontWallCommand</Cmd>
+  </LogicCommandSet>
+
+  <UpgradeTemplate id="Red3AiEnhanceJapanRepairSegmentWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:JapanWallPiece" IconImage="Button_JapanWall" />
+  <LogicCommand id="Red3AiEnhanceJapanRepairSegmentWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceJapanRepairSegmentWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceJapanSegmentWallGapCommands"><Cmd>Red3AiEnhanceJapanRepairSegmentWallCommand</Cmd></LogicCommandSet>
+
+  <UpgradeTemplate id="Red3AiEnhanceJapanRepairCornerWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:JapanWallPiece" IconImage="Button_JapanWall" />
+  <LogicCommand id="Red3AiEnhanceJapanRepairCornerWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceJapanRepairCornerWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceJapanCornerWallGapCommands"><Cmd>Red3AiEnhanceJapanRepairCornerWallCommand</Cmd></LogicCommandSet>
+
+  <UpgradeTemplate id="Red3AiEnhanceJapanRepairMainFrontWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:JapanWallPiece" IconImage="Button_JapanWall" />
+  <LogicCommand id="Red3AiEnhanceJapanRepairMainFrontWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceJapanRepairMainFrontWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceJapanMainFrontWallGapCommands"><Cmd>Red3AiEnhanceJapanRepairMainFrontWallCommand</Cmd></LogicCommandSet>
+
+  <LogicCommand id="Red3AiEnhanceJapanMainFrontWallCommand" Type="CONSTRUCTION_YARD_CONSTRUCT">
+    <Object>Red3AiEnhanceJapanMainFrontWallConstruction</Object>
+  </LogicCommand>
+
+  <UpgradeTemplate id="Red3AiEnhanceJapanRepairExpansionFrontWall" Type="OBJECT" BuildCost="10" BuildTime="8s"
+                   DisplayName="Name:JapanWallPiece" IconImage="Button_JapanWall" />
+  <LogicCommand id="Red3AiEnhanceJapanRepairExpansionFrontWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceJapanRepairExpansionFrontWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER" />
+  </LogicCommand>
+  <LogicCommandSet id="Red3AiEnhanceJapanExpansionFrontWallGapCommands"><Cmd>Red3AiEnhanceJapanRepairExpansionFrontWallCommand</Cmd></LogicCommandSet>
+
+  <LogicCommand id="Red3AiEnhanceJapanExpansionFrontWallCommand" Type="CONSTRUCTION_YARD_CONSTRUCT">
+    <Object>Red3AiEnhanceJapanExpansionFrontWallConstruction</Object>
+  </LogicCommand>
+</AssetDeclaration>

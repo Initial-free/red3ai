@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Tags></Tags>
+  <Includes>
+    <!-- Red3AiEnhance is an independent Mod stream. It does not replace or depend on Remix. -->
+    <Include type="reference" source="DATA:static.xml" />
+    <Include type="reference" source="DATA:global.xml" />
+    <Include type="reference" source="DATA:audio.xml" />
+    <Include type="all" source="SkirmishAIIncludes.xml" />
+    <Include type="all" source="Structures/Red3AiEnhanceWallCommands.xml" />
+    <Include type="all" source="Structures/Red3AiEnhanceRefineries.xml" />
+    <Include type="all" source="Structures/Red3AiEnhanceSovietWallPolicy.xml" />
+    <Include type="all" source="Structures/Red3AiEnhanceAlliedWallPolicy.xml" />
+    <Include type="all" source="Structures/Red3AiEnhanceJapanWallPolicy.xml" />
+  </Includes>
+</AssetDeclaration>

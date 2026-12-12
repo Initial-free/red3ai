@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Tags />
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietMinePerimeterBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="600" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="19s" ActiveTime="2s" CountFrom="AI_START" />
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceSovietBuildPerimeter" Heuristic="UPGRADE_TECH" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietMainFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="37s" ActiveTime="1s" CountFrom="AI_START" />
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE" />
+      </EnemyNearbyHeuristic>
+      <ObjectOfTypeExistsHeuristic PassIfExists="false">
+        <ObjectFilter Relationship="SAME_PLAYER" Rule="ANY">
+          <IncludeThing>Red3AiEnhanceSovietMainFrontWallConstruction</IncludeThing>
+          <IncludeThing>Red3AiEnhanceSovietMainFrontWall</IncludeThing>
+          <IncludeThing>Red3AiEnhanceSovietMainFrontWallGap</IncludeThing>
+        </ObjectFilter>
+      </ObjectOfTypeExistsHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceSovietMainFrontWallConstruction" Heuristic="BUILD_TEST" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietExpansionFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="43s" ActiveTime="1s" CountFrom="AI_START" />
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE" />
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceSovietExpansionFrontWallConstruction" Heuristic="BUILD_TEST" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietWallRepairBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="200" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="23s" ActiveTime="2s" CountFrom="AI_START" />
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceSovietRepairSegmentWall" Heuristic="UPGRADE_TECH" />
+    <BuildEntry Upgrade="Red3AiEnhanceSovietRepairCornerWall" Heuristic="UPGRADE_TECH" />
+    <BuildEntry Upgrade="Red3AiEnhanceSovietRepairMainFrontWall" Heuristic="UPGRADE_TECH" />
+    <BuildEntry Upgrade="Red3AiEnhanceSovietRepairExpansionFrontWall" Heuristic="UPGRADE_TECH" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_AlliedMinePerimeterBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="600" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="19s" ActiveTime="2s" CountFrom="AI_START" />
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceAlliedBuildPerimeter" Heuristic="UPGRADE_TECH" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_AlliedMainFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="37s" ActiveTime="1s" CountFrom="AI_START" />
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE" />
+      </EnemyNearbyHeuristic>
+      <ObjectOfTypeExistsHeuristic PassIfExists="false">
+        <ObjectFilter Relationship="SAME_PLAYER" Rule="ANY">
+          <IncludeThing>Red3AiEnhanceAlliedMainFrontWallConstruction</IncludeThing>
+          <IncludeThing>Red3AiEnhanceAlliedMainFrontWall</IncludeThing>
+          <IncludeThing>Red3AiEnhanceAlliedMainFrontWallGap</IncludeThing>
+        </ObjectFilter>
+      </ObjectOfTypeExistsHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceAlliedMainFrontWallConstruction" Heuristic="BUILD_TEST" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_AlliedExpansionFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="43s" ActiveTime="1s" CountFrom="AI_START" />
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE" />
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceAlliedExpansionFrontWallConstruction" Heuristic="BUILD_TEST" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_AlliedWallRepairBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="200" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="23s" ActiveTime="2s" CountFrom="AI_START" />
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceAlliedRepairSegmentWall" Heuristic="UPGRADE_TECH" />
+    <BuildEntry Upgrade="Red3AiEnhanceAlliedRepairCornerWall" Heuristic="UPGRADE_TECH" />
+    <BuildEntry Upgrade="Red3AiEnhanceAlliedRepairMainFrontWall" Heuristic="UPGRADE_TECH" />
+    <BuildEntry Upgrade="Red3AiEnhanceAlliedRepairExpansionFrontWall" Heuristic="UPGRADE_TECH" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_JapanMinePerimeterBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="600" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="19s" ActiveTime="2s" CountFrom="AI_START" />
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceJapanBuildPerimeter" Heuristic="UPGRADE_TECH" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_JapanMainFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="37s" ActiveTime="1s" CountFrom="AI_START" />
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE" />
+      </EnemyNearbyHeuristic>
+      <ObjectOfTypeExistsHeuristic PassIfExists="false">
+        <ObjectFilter Relationship="SAME_PLAYER" Rule="ANY">
+          <IncludeThing>Red3AiEnhanceJapanMainFrontWallConstruction</IncludeThing>
+          <IncludeThing>Red3AiEnhanceJapanMainFrontWall</IncludeThing>
+          <IncludeThing>Red3AiEnhanceJapanMainFrontWallGap</IncludeThing>
+        </ObjectFilter>
+      </ObjectOfTypeExistsHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceJapanMainFrontWallConstruction" Heuristic="BUILD_TEST" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_JapanExpansionFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="43s" ActiveTime="1s" CountFrom="AI_START" />
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE" />
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceJapanExpansionFrontWallConstruction" Heuristic="BUILD_TEST" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_JapanWallRepairBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="200" Account="0" Above="true" />
+      <IntervalHeuristic IntervalTime="23s" ActiveTime="2s" CountFrom="AI_START" />
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceJapanRepairSegmentWall" Heuristic="UPGRADE_TECH" />
+    <BuildEntry Upgrade="Red3AiEnhanceJapanRepairCornerWall" Heuristic="UPGRADE_TECH" />
+    <BuildEntry Upgrade="Red3AiEnhanceJapanRepairMainFrontWall" Heuristic="UPGRADE_TECH" />
+    <BuildEntry Upgrade="Red3AiEnhanceJapanRepairExpansionFrontWall" Heuristic="UPGRADE_TECH" />
+  </AIBuildStateDefinition>
+</AssetDeclaration>

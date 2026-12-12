@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Tags></Tags>
+  <Includes></Includes>
+
+  <!-- Keep the standard MEDIUM/HARD build order and fund it from normal income. -->
+  <SkirmishOpeningMove id="Red3AiEnhance_SovietStandardFair" Side="PlayerTemplate:Soviet">
+    <xi:include href="DATA:SkirmishAI/OpeningMoves/SovietOpeningMoves.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:SkirmishOpeningMove[@id='SovietStandard']/e:Order[not(@Deposit)])" />
+  </SkirmishOpeningMove>
+
+  <!-- Production responses raise legal candidates while the local threat is present. -->
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietAirResponse">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="650.0" MinEnemyValue="900">
+        <EnemyFilter Rule="ALL" Relationship="ENEMIES" Include="AIRCRAFT CAN_ATTACK" Exclude="DRONE" />
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="SovietAntiAirShip_Ground" Heuristic="BEST_UNIT_EXPECTED" />
+    <BuildEntry Build="SovietAntiAirShip" Heuristic="BEST_UNIT_EXPECTED" />
+    <BuildEntry Build="SovietFighterAircraft" Heuristic="BEST_UNIT_EXPECTED" />
+    <BuildEntry Build="SovietAntiVehicleInfantry" Heuristic="BEST_UNIT_EXPECTED">
+      <BlockIfThingNearFactory Rule="ANY" Relationship="ENEMIES">
+        <IncludeThing>AlliedScoutInfantry</IncludeThing>
+        <IncludeThing>SovietScoutInfantry</IncludeThing>
+      </BlockIfThingNearFactory>
+    </BuildEntry>
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietArmorResponse">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="550.0" MinEnemyValue="1800">
+        <EnemyFilter Rule="ALL" Relationship="ENEMIES" Include="VEHICLE CAN_ATTACK" Exclude="AIRCRAFT SHIP HARVESTER" />
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="SovietAntiVehicleVehicleTech1" Heuristic="BEST_UNIT_EXPECTED">
+      <BlockIfThingNearFactory Rule="ANY" Relationship="ENEMIES">
+        <IncludeThing>SovietHeavyAntiVehicleInfantry</IncludeThing>
+      </BlockIfThingNearFactory>
+    </BuildEntry>
+    <BuildEntry Build="SovietScoutVehicle" Heuristic="BEST_UNIT_EXPECTED" />
+  </AIBuildStateDefinition>
+
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietInfantryResponse">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true" />
+      <EnemyNearbyHeuristic Distance="500.0" MinEnemyValue="1000">
+        <EnemyFilter Rule="ALL" Relationship="ENEMIES" Include="INFANTRY CAN_ATTACK" />
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="SovietAntiInfantryInfantry" Heuristic="BEST_UNIT_EXPECTED">
+      <BlockIfThingNearFactory Rule="ANY" Relationship="ENEMIES">
+        <IncludeThing>AlliedScoutInfantry</IncludeThing>
+        <IncludeThing>SovietScoutInfantry</IncludeThing>
+      </BlockIfThingNearFactory>
+    </BuildEntry>
+    <BuildEntry Build="SovietAntiInfantryVehicle" Heuristic="BEST_UNIT_EXPECTED">
+      <BlockIfThingNearFactory Rule="ANY" Relationship="ENEMIES">
+        <IncludeThing>SovietHeavyAntiVehicleInfantry</IncludeThing>
+      </BlockIfThingNearFactory>
+    </BuildEntry>
+  </AIBuildStateDefinition>
+</AssetDeclaration>
