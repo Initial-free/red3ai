@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$SdkRoot = 'F:\software\red\SDK\RA3 MODSDK-X',
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9_-]*$')]
@@ -104,7 +104,7 @@ if ($null -eq $personality -or $personality.PersonalityType -ne 'Red3AiEnhanceOl
     throw 'AI identity contract failed: use the unique Red3AiEnhanceOleg ID and UI label with the Oleg portrait and co-op/multiplayer personality base.'
 }
 $wallStates = [xml](Get-Content -LiteralPath (Join-Path $sourceRoot 'Data\States\Red3AiEnhanceWallStates.xml') -Raw)
-$wallPersonalities = [xml](Get-Content -LiteralPath (Join-Path $sourceRoot 'Data\Personalities\Red3AiEnhanceWallPersonalities.xml') -Raw)
+$wallPersonalities = [xml](Get-Content -LiteralPath (Join-Path $sourceRoot 'Data\Personalities\Red3AiEnhanceCommanderInterfaces.xml') -Raw)
 $wallCommands = [xml](Get-Content -LiteralPath $wallCommandsPath -Raw)
 $refineries = [xml](Get-Content -LiteralPath (Join-Path $sourceRoot 'Data\Structures\Red3AiEnhanceRefineries.xml') -Raw)
 foreach ($index in 0..2) {
@@ -121,8 +121,10 @@ foreach ($index in 0..2) {
         throw "Invalid $faction refinery perimeter or gate."
     }
     $commanders = @($wallPersonalities.SelectNodes("//*[local-name()='AIPersonalityDefinition'][@inheritFrom='${prefix}WallSkirmishBase']"))
-    if ($commanders.Count -ne 3) { throw "Expected three $faction commander overrides." }
+    $expectedClones = if ($faction -eq 'Soviet') { 2 } else { 3 }
+    if ($commanders.Count -ne $expectedClones) { throw "Expected $expectedClones $faction commander clones." }
     if ($faction -eq 'Soviet') { $commanders += $personality }
+    if ($commanders.Count -ne 3) { throw "Expected three enhanced $faction commanders including Oleg." }
     foreach ($name in @('MinePerimeter', 'MainFrontWall', 'ExpansionFrontWall', 'WallRepair')) {
         $state = "Red3AiEnhance_${faction}${name}BuildState"
         if ($null -eq $wallStates.SelectSingleNode("//*[local-name()='AIBuildStateDefinition'][@id='$state']/*[local-name()='BuildEntry']")) {
@@ -136,9 +138,40 @@ foreach ($index in 0..2) {
     }
 }
 $strings = [System.IO.File]::ReadAllLines($sourceStrings, [System.Text.UTF8Encoding]::new($false, $true))
-$label = [regex]::Escape($personality.PersonalityUIName)
-if (($strings -join "`n") -cnotmatch "(?m)^$label`n`"[^`"`n]+`"`nEND$") {
-    throw 'The enhanced Oleg UI label is missing from mod.str or has an invalid entry.'
+# Exact menu roster: eight clones plus independent Oleg, with unique localized labels.
+$expectedMenu = [ordered]@{
+    'Red3AiEnhanceOleg' = '欧列格增强'
+    'Red3AiEnhanceSovietShockSpecialist' = '莫斯克文增强'
+    'Red3AiEnhanceSovietAirMarshall' = '夏娜增强'
+    'Red3AiEnhanceAlliedBalanced' = '温伦增强'
+    'Red3AiEnhanceAlliedSquadronLeader' = '吉尔利斯增强'
+    'Red3AiEnhanceAlliedSpecialForces' = '利塞特增强'
+    'Red3AiEnhanceJapanBalanced' = '晋三增强'
+    'Red3AiEnhanceJapanMechaWarfare' = '贤治增强'
+    'Red3AiEnhanceJapanFleetCommand' = '直美增强'
+}
+$menuCommanders = @($wallPersonalities.SelectNodes("//*[local-name()='AIPersonalityDefinition']")) + @($personality)
+if ($menuCommanders.Count -ne 9) { throw 'Expected exactly nine enhanced menu personalities (eight clones plus Oleg).' }
+$menuLabels = @{}
+foreach ($commander in $menuCommanders) {
+    $id = [string]$commander.id
+    $key = "Personality:$id"
+    if (-not $expectedMenu.Contains($id) -or $commander.PersonalityType -cne $id -or
+        $commander.SkirmishPersonality -cne 'true' -or $commander.PersonalityUIName -cne $key -or
+        $menuLabels.ContainsKey($key)) {
+        throw "Invalid or duplicate enhanced menu personality: $id"
+    }
+    $menuLabels[$key] = $true
+    $label = [regex]::Escape($key)
+    $displayName = [regex]::Escape($expectedMenu[$id])
+    if (@($strings | Where-Object { $_ -ceq $key }).Count -ne 1 -or
+        ($strings -join "`n") -cnotmatch "(?m)^$label`n`"$displayName`"`nEND$") {
+        throw "Missing, duplicate or incorrect enhanced commander UI string: $key"
+    }
+}
+$originalPersonalities = [xml](Get-Content -LiteralPath (Join-Path $sourceRoot 'Data\Personalities\Red3AiEnhanceWallPersonalities.xml') -Raw)
+if ($null -eq $originalPersonalities.SelectSingleNode("//*[local-name()='AIPersonalityDefinition'][@id='1SovietBalanced'][@PersonalityUIName='Personality:Oleg']")) {
+    throw 'The original Oleg wall override must be preserved.'
 }
 $opening = $statesXml.SelectSingleNode('//*[local-name()="SkirmishOpeningMove"][@id="Red3AiEnhance_SovietBearRushOpening_BRUTAL"]')
 if ($null -eq $opening) {
@@ -220,7 +253,7 @@ if ($OlegOnlyDiagnostic) {
     Copy-Item -LiteralPath $sourceRoot -Destination $diagnosticMod -Recurse
     $diagnosticIncludes = Join-Path $diagnosticMod 'Data\SkirmishAIIncludes.xml'
     $stockPersonalityInclude = $includesXml.SelectSingleNode(
-        '//*[local-name()="Include"][@source="Personalities/Red3AiEnhanceWallPersonalities.xml"]')
+        '//*[local-name()="Include"][@source="Personalities/Red3AiEnhanceCommanderInterfaces.xml"]')
     if ($null -eq $stockPersonalityInclude) { throw 'Missing stock personality include for diagnostic build.' }
     $stockPersonalityInclude.ParentNode.RemoveChild($stockPersonalityInclude) | Out-Null
     $includesXml.Save($diagnosticIncludes)
@@ -377,6 +410,9 @@ $summary = [ordered]@{
     modAssetCount = $modAssetCount
     olegIncome = $olegIncome
     commanderIncome = $commanderIncome
+    enhancedCommanderCount = $menuCommanders.Count
+    enhancedCommanderNames = $expectedMenu
+    enhancedCommandersPerFaction = [ordered]@{ Soviet = 3; Allied = 3; Japan = 3 }
     olegOnlyDiagnostic = [bool]$OlegOnlyDiagnostic
     mapMetadataSource = $GameDataRoot
     mapMetadataArchives = $mapMetaSources

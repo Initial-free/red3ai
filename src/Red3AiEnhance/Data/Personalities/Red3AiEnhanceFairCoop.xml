@@ -28,7 +28,5 @@
     inheritFrom="Red3AiEnhanceSovietFairCoopBase" EmergencyManagerHandleConyardInDangerAtDifficulty="MEDIUM HARD BRUTAL">
     <xi:include href="DATA:SkirmishAI/Personalities/SovietCoopBaseSkirmishPersonality.xml"
       xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat or self::e:SpecificUnitCap[@Unit='SovietScoutInfantry'])])" />
-    <SpecificUnitCap Unit="SovietScoutInfantry" Cap="6" Difficulty="EASY MEDIUM HARD" />
-    <SpecificUnitCap Unit="SovietScoutInfantry" Cap="15" Difficulty="BRUTAL" />
   </AIPersonalityDefinition>
 </AssetDeclaration>

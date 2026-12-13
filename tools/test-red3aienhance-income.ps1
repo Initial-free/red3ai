@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$AssetDirectory,
     [Parameter(Mandatory)][string]$ManifestPath,
@@ -11,9 +11,9 @@ Set-StrictMode -Version Latest
 
 # Resolve names from BAB's compile log and require every instance in the actual Mod stream.
 $names = @(
-    '1SovietBalanced', '2SovietShockSpecialist', '3SovietAirMarshall',
-    '1AlliedBalanced', '2AlliedSquadronLeader', '3AlliedSpecialForces',
-    '1JapanBalanced', '2JapanMechaWarfare', '3JapanFleetCommand', 'Red3AiEnhanceOleg'
+    'Red3AiEnhanceSovietShockSpecialist', 'Red3AiEnhanceSovietAirMarshall',
+    'Red3AiEnhanceAlliedBalanced', 'Red3AiEnhanceAlliedSquadronLeader', 'Red3AiEnhanceAlliedSpecialForces',
+    'Red3AiEnhanceJapanBalanced', 'Red3AiEnhanceJapanMechaWarfare', 'Red3AiEnhanceJapanFleetCommand', 'Red3AiEnhanceOleg'
 )
 if ($OlegOnlyDiagnostic) { $names = @('Red3AiEnhanceOleg') }
 $personalityTypeId = [Convert]::ToUInt32('d6d4f18e', 16)

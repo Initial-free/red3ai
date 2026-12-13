@@ -8,25 +8,23 @@
 
 | 位置 | 本次变更 |
 | --- | --- |
-| [人格注册](../src/Red3AiEnhance/Data/Personalities/Red3AiEnhanceWallPersonalities.xml)和[继承基类](../src/Red3AiEnhance/Data/Personalities/Red3AiEnhanceWallPersonalityBases.xml) | 五个中间人格用 `type="instance"` 引入供继承，正式包只导出九位原版指挥官和独立增强欧列格。 |
+| [人格注册](../src/Red3AiEnhance/Data/Personalities/Red3AiEnhanceWallPersonalities.xml)和[继承基类](../src/Red3AiEnhance/Data/Personalities/Red3AiEnhanceWallPersonalityBases.xml) | 五个中间人格用 `type="instance"` 引入供继承，正式包导出九位增强指挥官；苏联、盟军、升阳各三位，增强欧列格计入苏联三位之内。 |
 | [SDK 构建](../tools/build-red3aienhance.ps1) | 打包原版 1.12 地图索引。`Maps12.big` 提供 `mapmetadata.manifest`，`Maps11.big` 提供 `.bin`、`.imp` 和 `.relo`。两包都随带 `mod.str` 和 `mod.version`。`-OlegOnlyDiagnostic` 在独立构建快照跳过九位原版人格覆盖。 |
-| [收入校验](../tools/test-red3aienhance-income.ps1) | 正式包必须导出 10 个人格，对照包必须导出 1 个人格。每个人格各有一条倍率为 `1.0`、难度掩码为 `0xF` 的记录。 |
+| [收入校验](../tools/test-red3aienhance-income.ps1) | 正式包必须校验九位增强人格：苏联 3、盟军 3、升阳 3。每个人格各有一条倍率为 `1.0`、难度掩码为 `0xF` 的记录。 |
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build-red3aienhance.ps1 -BuildName skirmish-fix-20261212
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build-red3aienhance.ps1 -BuildName skirmish-oleg-only-20261212 -OlegOnlyDiagnostic
-python .\build\skirmish-fix-20261212\verify-skirmish-packages.py
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build-red3aienhance.ps1 -BuildName commander-menu-nine-20261212
 ```
 
-两次 SDK 构建均为退出码 0、0 Error、0 Critical。正式 BIG 导出 269 个资产，对照 BIG 导出 260 个资产。两个 BIG 的 10 个条目均与各自打包目录逐字节一致。四份地图索引也与原版归档逐字节一致。验证了「欧列格（增强版）」文案、1.12 SKUDEF、各人格的 `<Side>` 重定位及阵营导入和四档收入。正式包相较上一版 CLI 包仅移除五个继承人格的导出，其余 269 个资产的实例 ID、有效载荷、重定位、导入和引用表均相同，涵盖九位指挥官的策略注册与联机标识。正式包与诊断包的唯一区别是九个原版人格覆盖。Remix 配置沿用原设定，建包在工作区完成。[回读日志](../build/skirmish-fix-20261212/verify-skirmish-packages.log) · [正式构建摘要](../build/skirmish-fix-20261212/build-summary.json) · [对照构建摘要](../build/skirmish-oleg-only-20261212/build-summary.json)
+当前正式包 `commander-menu-nine-20261212` 的 SDK 构建退出码为 0，`Error=0`、`Critical=0`，Mod 资产数为 `287`，增强人格总数为 `9`。BIG SHA-256 为 `51B3472AA6965CA5619344A29712BB206F5822586CCE490C1C7F595969120C5B`。九位增强人格的收入记录均为倍率 `1.0`、难度掩码 `0xF`；Remix 配置、联机标识、地图槽位和既有围墙及主攻策略配置保留。[当前构建摘要](../build/commander-menu-nine-20261212/build-summary.json)
 
-1. 先用[正式包](../build/skirmish-fix-20261212/dist/)的同目录 BIG 和 SKUDEF。进入遭遇战后，依次切换三阵营、展开 AI 指挥官菜单、核对「欧列格（增强版）」、选原版地图并核对玩家与 AI 槽位，然后实际开局。
-2. 若正式包还在遭遇战入口崩溃，改用[欧列格对照包](../build/skirmish-oleg-only-20261212/dist/)的整对同名文件，用相同启动方式重测。若对照能进，应继续隔离九个人格覆盖。若两包均崩溃，记录两次新事件的异常码及模块偏移，结合共用资源和加载链继续定位。
-3. 之后按原流程把[源码](../src/Red3AiEnhance/)复制到 SDK Mods，用 `EALAModStudio.exe` 重编和测对局。Studio 中启用 **Copy STR File**，核对增强欧列格名称。如果 Studio 包和 CLI 包表现不同，优先对比两包的流组织和 BIG 目录。策略实战见[指挥官档案](ai-commanders/README.md)和[围墙验收](wall-ai-handoff.md#对局验收)。
+1. 先用[当前产物](../build/commander-menu-nine-20261212/dist/)的 BIG 和 SKUDEF，进入遭遇战后依次切换三阵营，确认每阵营原版三位加三位增强指挥官，没有空白槽位或重复增强人格。
+2. 核对九个名称：苏联「欧列格增强、莫斯克文增强、夏娜增强」；盟军「温伦增强、吉尔利斯增强、利塞特增强」；升阳「晋三增强、贤治增强、直美增强」。
+3. 将[源码](../src/Red3AiEnhance/)复制到 SDK `Mods/Red3AiEnhance`，使用 `EALAModStudio.exe` 重编；Studio 中启用 **Copy STR File**，再验证遭遇战菜单和实际对局。对局中继续核对围墙、矿场/矿点围墙、地面威胁前沿防御、墙段原位补建、15 熊、反制出兵、同等收入、联机配置、地图槽位和 Remix 设置。策略实战见[指挥官档案](ai-commanders/README.md)和[围墙验收](wall-ai-handoff.md#对局验收)。
 
 ## Red3AiEnhance 策略维护入口
 
-2026 年 12 月 11 日的工作区构建为 `all-commanders-main-attack-20261211`。源码根目录是 `F:\Work\GameMaking\red3\src\Red3AiEnhance`。SDK Mod 与地图元数据编译成功，BIG 已逐条回读。九位原版指挥官的围墙、反制、扩张、侦察与主攻策略均已接入，其中新增围墙和策略的实战表现交由用户在 `EALAModStudio.exe` 验收。
+当前正式工作区构建为 `commander-menu-nine-20261212`。源码根目录是 `F:\Work\GameMaking\red3\src\Red3AiEnhance`。SDK Mod 与地图元数据编译成功，BIG 已完成校验。九位增强指挥官的围墙、反制、扩张、侦察与主攻策略均已接入，其中新增围墙和策略的实战表现交由用户在 `EALAModStudio.exe` 验收。
 
 | 改动范围 | 直接打开 |
 | --- | --- |
@@ -43,7 +41,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build-red3aienhance.
 python .\build\all-commanders-main-attack-20261211\verify-main-attack.py
 ```
 
-回读以 `all-commanders-scout-20261211` 为基线，核对 20 个凶残插槽及 231 个其余旧资产。其中包含独立「欧列格（增强版）」和之前的围墙、反制、扩张与侦察资源。十个人格交矿倍率均为 100%，地图元数据和 `mod.str` 与基线一致。待实测项见[主攻回放清单](ai-commanders/README.md#主攻构建与回放验收)及[围墙清单](wall-ai-handoff.md#对局验收)。
+当前构建摘要已核对 287 个 Mod 资产和九位增强人格；九位人格交矿倍率均为 100%，地图元数据、`mod.str`、联机配置和 Remix 设置均随包保留。待实测项见[主攻回放清单](ai-commanders/README.md#主攻构建与回放验收)及[围墙清单](wall-ai-handoff.md#对局验收)。
 
 以下编号章节保存早期 `BasicAIModProbe` 加载探针的记录。
 

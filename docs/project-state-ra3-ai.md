@@ -3,6 +3,7 @@
 报告日期：2026-12-09  
 阶段：只读调查与需求定义  
 对应决策记录：[decisions-ra3-ai.md](decisions-ra3-ai.md)
+三阵营指挥官档案与回放验收见 [AI 指挥官档案](ai-commanders/README.md)。
 
 ## 1. 执行摘要
 
@@ -52,6 +53,20 @@ red3/
 | `ra3advancedai12.zip` | 1,223,180 字节 | `A49C793D6F0824BDA2E92FD23DF9960A1F02A78C5D445988B0AB427175FEE6E2` | 2018-09-22 |
 
 ## 4. 模块与文件说明
+
+### 4.0 Red3AiEnhance 独立开发线（2026-12-11）
+
+- 新 Mod 源码位于 `src/Red3AiEnhance`，构建脚本为 `tools/build-red3aienhance.ps1`；与 Remix 和旧 `BasicAIModProbe` 输出分开。
+- 当前原型是 BRUTAL 苏联增强版 Oleg：陆地开局按正常生产账户排队 15 只熊并冲击敌方建筑，另外使用公平扩张、恐怖机器人骚扰、Sickle 骚扰和原版 GrowingAttacks 多目标进攻。人格使用 Mod 自有 `Red3AiEnhanceOleg` ID 和 `Personality:Red3AiEnhanceOleg` 显示名键，沿用原版头像。用户已实测「欧列格（增强版）」可用。新版通过自有继承链复用 SDK 苏联联机人格行为，并使编译产物只保留一条四档通用的 100% 收入倍率。增强人格的开局均无额外注资，凶残在开局结束后按近距空军、载具和步兵压力加入反制候选。中文名称由 EALAModStudio 第 8 步复制并打包。新版实战验收见[欧列格档案](ai-commanders/soviet/oleg.md)，决策见 D-044 至 D-045。
+- `SkirmishAIIncludes.xml` 加载 Red3AiEnhance 的人格、围墙、反制生产、扩张、开局后侦察以及主攻出击与撤退状态。官方 1.12 AI 库由 Mod 的 `global.xml` 引用提供，避免重新展开 SDK 库里的战役地图 AI 源文件。
+- 增强欧列格早期原型的构建结果为 BAB 和 MapMetaData 均 0 Error、0 Critical，BIG 为 72,860 字节，SHA-256 为 `B49690461A83ABB192C5F65822EFF10A42BAA61D8343BDCE280F48EAC7CA1369`。构建前增加了 AI 身份、公平资源、15 熊命令和微操管理器契约检查。
+- EALA Mod Studio 的 Hash Fix、Asset Resolver、LoD Stream Builder 错误不来自 AI XML：前者相对路径指向 SDK 上级目录下的 `BuiltMods\SageXml\Worldbuilder.manifest`；Asset Resolver 所需的 `F:\software\red\playtwo\Red Alert 3\Data\WBData_12.big` 当前不存在；LoD 工具预期输入 `F:\software\red\SDK\RA3 MODSDK-X\builtmods\mods\Red3AiEnhance\data\mod.manifest` 当前也不存在。EALA 日志仍报告 Build Completed，但这些辅助步骤不能算成功；项目自建 SDK 构建链则会生成自己的 BIG/skudef，不依赖这三个 GUI 辅助步骤。不要为消除日志而改动外部 SDK/游戏目录。
+- 这只证明 XML 能编译并生成独立 Mod 包。尚未通过 RA3BattleNet/游戏浏览器加载，也未验证游戏内 AI 是否按条件扩张。
+
+- 扩张构建 `all-commanders-expansion-20261211`。九位原版指挥官的凶残常规扩张门槛由 60 秒缩到 45 秒，并保留原战略槽位。SDK 命令行已编译并打包，二进制回读已确认扩张注册、十个人格公平收入和地图元数据。扩张与联机效果待对局验证，见[指挥官档案](ai-commanders/README.md#凶残常规扩张九位共用)。近距反制与围墙见[反制记录](ai-commanders/README.md#凶残近距反制九位共用)和[围墙交接](wall-ai-handoff.md)。
+
+- 侦察基线 `all-commanders-scout-20261211`。九位原版指挥官新增一份凶残开局后侦察，配置第 90–240 秒、开局完成、500 游戏距离内无已知敌军。三阵营分别用战熊、军犬、爆裂无人机。入口为 `Data/States/Red3AiEnhanceScoutStates.xml` 和 `Data/Personalities/Red3AiEnhanceWallPersonalities.xml`。SDK Mod 和地图元数据编译均为 0 Error、0 Critical，BIG 已打包。二进制核对通过，覆盖三条状态、九位指挥官注册、四个 SDK 引用、十个公平收入记录及 11 个 BIG 条目。实战触发、路线和队列仍待验收。[指挥官档案](ai-commanders/README.md#凶残开局后侦察九位共用) · [二进制回读](../build/all-commanders-scout-20261211/verify-scout.log)
+- 当前构建 `all-commanders-main-attack-20261211`。九位原版指挥官的 20 个凶残注册接入 15 个主攻状态与四个撤退微操管理器。构建退出 0，BIG 含 11 个已核对的条目，十个人格四档收入均为 100%。实战待核对集结、撤退、重新编队及海路退路。[主攻档案与源码入口](ai-commanders/README.md#凶残出击与撤退) · [二进制回读](../build/all-commanders-main-attack-20261211/verify-main-attack.log)
 
 ### 4.1 BasicAIModv1.1
 

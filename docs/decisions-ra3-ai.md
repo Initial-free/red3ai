@@ -205,6 +205,16 @@
 - 恢复：测试完成后已恢复原始 Remix 文件；BIG 哈希恢复为 `26BC2E301298586B8A3C59AB8D2E9365F477AE47A195F1CE58AEBB8AF003938C`，`skudef` 哈希恢复为 `9A6C39FDF8FE1FDA3996B72B912EA5FB7609D65A798A51572DA8E0AE18BDCD22`。
 - 后续约束：直接启动游戏不能替代平台启动测试。平台登记本地测试 Mod 的方式仍需设计，但已经不再阻碍 AI 逻辑实验。
 
+### D-039：Red3AiEnhance 首个 AI 探针只增强 BRUTAL 苏联安全扩张
+
+- 结论：首个自有 AI 行为探针只覆盖 BRUTAL 凶残难度的苏联扩张时机；EASY、MEDIUM、HARD 继续沿用继承的原版状态。自有状态要求开局完成、`IncomeAdvantageHeuristic` 达到 1.0、附近资源节点已满、600 距离内无已知敌人、未同时建设科技/工厂/超级武器，并满足 45 秒扩张间隔。
+- 目标行为：在资源条件和基地安全条件满足时，更快调度 Surveyor 争取下一处资源点，形成“扩张扩大经济—经济支持部队与科技”的优势；不提供额外资金、视野、生产速度或战斗加成。IncomeAdvantage 阈值沿用 SDK/原版 AI 可见定义，实际含义和游戏内效果仍待回放验证。
+- 测试 Personality/阵营：`Red3AiEnhanceSovietExpansion` / 苏联。
+- 测试地图和资源设置：待首次游戏测试前固定；原版基线与增强 Personality 必须使用同图、同难度、同资源、同对手条件。
+- 初轮指标：基线与增强各至少 5 局，保留回放；比较第二次扩张发起时间、Surveyor 数量、精炼厂数和胜负/结束时间，并记录单位组成、侦察时间、首次进攻时间及撤退次数。
+- 禁止行为：EASY/MEDIUM/HARD 行为被改动；收入条件未达或附近仍有空节点时由该探针触发扩张；在敌人进入 600 距离内时由该探针继续启动扩张；以胜率单独判定“像人类”。
+- 状态：BRUTAL 专用源码探针已实现；游戏内效果、难度一致性和基线差异尚未验证。之后扩张门槛调整为 1.0，见 D-041。地图与初始条件在正式回放前固定。
+
 ## 待定问题
 
 - 固定测试场景、行为指标和对局统计的具体验收阈值。
@@ -223,3 +233,45 @@
 - 第三方代码与资源的许可证、署名和再分发条件。
 - 最终发布范围：仅朋友间使用、公开发布源码、公开发布二进制，或完成授权审查后再决定。
 - 首个正式发布前必须完成的功能和非功能标准。
+
+### D-040：BRUTAL 苏联加入机会型恐怖机器人骚扰
+
+- 结论：在 D-039 的安全扩张探针之外，增加一个 Red3AiEnhance 自有、仅 BRUTAL 注册的骚扰状态。开局动作完成且 600 距离内无已知敌人时，只调度已经生产出的恐怖机器人，优先级依次为暴露的 Surveyor、矿车和其他载具；采用官方 `DefenseAvoidanceAttack` 与 `TerrorDroneMicroManager`。`MinPowerAdvantage="2.0"` 用于避免明显劣势时硬派单，不创建额外恐怖机器人。
+- 可观察预期：无人机不会只冲基地或随主力正面混战；有合适窗口时会分流去找敌方扩张车/矿车。基地附近出现敌人则该骚扰状态暂停，由原生防守状态响应。
+- 公平边界：不增加资源、视野、生产速度、单位或战斗属性。仅影响目标选择和既有单位任务分配。
+- 实现位置：`src/Red3AiEnhance/Data/States/Red3AiEnhanceSovietStates.xml` 与 `src/Red3AiEnhance/Data/Personalities/Red3AiEnhanceSovietExpansion.xml`。
+- 验证：SDK 原版 `SovietBaseStates.xml` 中已确认对应骚扰目标/微操定义；XML 解析和自有状态注册检查已通过。游戏内状态是否按预期启动、目标排序与撤退表现仍待回放验证。
+
+### D-041：BRUTAL 苏联 Oleg 使用无注资熊群开局与并行骚扰
+
+- 增强人格使用 Mod 自有 ID `Red3AiEnhanceOleg`，显示名仍使用 `Personality:Oleg`，头像沿用 SDK 原版 `Oleg`。这样避免与官方 `1SovietBalanced` 人格资产 ID 冲突，并使大厅可单独注册增强人格；这会新增一个可选 AI 人格，不代表覆盖或移除了官方 Oleg。
+- BRUTAL 陆地开局使用自有 OpeningMove 资产 `Red3AiEnhance_SovietBearRushOpening_BRUTAL`，排队 15 只 `SovietScoutInfantry`（SDK 定义为熊，单只成本 225，共 3375），再继续排队经济/战车工厂建筑；无 `Deposit` 或额外资源。岛屿地图继续选择原版 SovietIsland 开局。集齐 15 只且开局流程结束后，自有 StrategicState `Red3AiEnhance_SovietBearRush_BRUTAL` 以高优先级组成一队，攻击可达敌方建筑中风险较低的目标。
+- 并行战术：沿用原版 GrowingAttacks（陆军、海军各最多 2 个目标；陆军队伍使用 `GrowingAttacksMicroManager`）；BRUTAL 注册自有恐怖机器人经济骚扰，并启用原版 SickleHarrassment（Sickle 分队优先找 Surveyor/矿车）。这些状态不创建免费部队。策略定义不保证运行时能同时形成互不冲突的队伍，需游戏回放确认。
+- 资源公平约束：继承原版 `SovietCoopBaseSkirmishPersonality` 以保留联机协作人格契约，并计划将其 BRUTAL 200% 资源倍率改为 100%（最终方案见 D-044）；自定义开局没有 `Deposit` 或资金账户覆写，15 熊按正常开局生产账户支付。扩张启发式阈值从 1.5 调至 1.0，但这个条件值本身不能证明 AI 与玩家最终资金完全相同。是否有其他游戏难度层面的收入差异、15 熊能否按时完成，仍需在固定开局设置下实测。
+- 验证状态（2026-12-11，身份调整前的旧源码构建）：旧 BIG 为 72,860 字节，SHA-256 `B49690461A83ABB192C5F65822EFF10A42BAA61D8343BDCE280F48EAC7CA1369`；该产物不包含当前唯一人格 ID 的改动，不能用于验证本次修复。15 熊能否按时完成、骚扰队能否并行，以及最终经济公平仍待用户在游戏浏览器中验证。
+
+### D-042：增强人格使用独立注册 ID 并保留 Oleg 名称
+
+- 结论：增强人格使用唯一 `id`/`PersonalityType="Red3AiEnhanceOleg"`，保留 SDK 原版 `PersonalityUIName="Personality:Oleg"` 与 `CommanderPortrait="Oleg"`，并继承联机基类。
+- 理由：用户按当前源码重新 Build 后，联机房间的苏联 AI 选择列表仍缺少欧列格。原版 `1SovietBalanced` 已由 SDK 的人格库注册；Mod 再次定义相同 ID 虽能编译进 Mod manifest，却未能证明联机大厅会显示覆盖项。独立 ID 可避免该冲突并显式注册 Mod 人格。
+- 防回归：`build-red3aienhance.ps1` 在清理构建目录前验证唯一 ID、欧列格名称/头像、Coop Skirmish 基类、公平资源覆盖、15 熊且无 Deposit/Account、`FearlessMicroManager`。
+- 验证边界：BAB 能编译自有 ID 不等于大厅列表已验证；用户需重新 Build 并检查苏联 AI 选择列表。原版 Oleg 可能与增强人格同名显示，若同时出现，下一步需基于大厅截图和 Mod 加载结果处理原版入口，而非删除地图/房间槽位。遭遇战地图空位是独立问题。
+
+### D-043：增强 Oleg 恢复联机人格基类（历史方案）
+
+- 结论：增强人格 `Red3AiEnhanceOleg` 继承 SDK 原版 `SovietCoopBaseSkirmishPersonality`，避免用 Solo 基类替换联机/协作人格链；尝试追加 BRUTAL 100% 的 `ResourceMultiplierCheat`，编译后保留了继承的 200%。修正见 D-044。
+- 理由：用户复现的是 RA3BattleNet 联机房间选择 Oleg 难度时闪退，且所有难度都会触发，不是遭遇战房间的额外空位，也不是只在 BRUTAL 难度触发。SDK 原版 Oleg 继承 Coop Skirmish 基类，因此源码已恢复该基类。BRUTAL 资源倍率覆盖只影响收入公平，不能解释所有难度均闪退。
+- 防回归：构建契约检查必须验证增强人格的唯一 ID、Oleg 显示名/头像、Coop Skirmish 基类，以及 BRUTAL 100% 资源倍率覆盖。
+- 验证边界：源码和现有构建产物尚不能证明联机房间闪退已修复。现有 BIG 对应旧 Solo 配置；隔离 BAB 日志含 120 条警告（117 条 Unknown asset），不能作为完整构建通过的证据。下一次应先确认使用当前源码构建的 BIG，再在联机房间依次测试 Oleg 的不同难度；若全部仍闪退，应优先隔离所有难度共用的人格覆写/注册，而非只移除 BRUTAL 开局或倍率。遭遇战地图空位是独立问题。
+
+### D-044：增强欧列格按玩家经济规则配置
+
+- 旧包读回三条倍率记录，简单 100%、凶残 200% 与凶残 100%。`ResourceMultiplierCheat` 是无键列表，追加 100% 及尝试 `xai:joinAction="Replace"` 均保留了继承的 200%。
+- 自有继承链通过 XInclude 复用 SDK 苏联联机人格的行为，筛除该列表并只声明一条涵盖四档的 100%。保留增强人格 ID、中文显示名键和头像。自有中等与困难陆图开局过滤 `Deposit` 订单。凶残陆图继续保留 15 熊开局，由正常资金支付。同步将凶残熊上限设为 15。
+- `build-red3aienhance.ps1` 在打包前读回 BAB 人格片段，要求恰好一条记录、倍率 1.0、难度掩码 15。用此前的实际旧版片段复现拒绝。玩家同条件实收用固定开局资金和矿车交付对照。见[欧列格档案](ai-commanders/soviet/oleg.md)。
+
+### D-045：增强欧列格按附近兵种威胁调整生产
+
+- 凶残使用三条开局后的反制生产状态。空军 650/900，地面载具 550/1800，步兵 500/1000。前数为引擎距离，后数为最低敌军价值。反制候选交给标准兵种评分，保留常规生产、预算、科技与工厂要求。
+- 两份真人回放提供了排队时点。低门槛防空和由前期步兵或镰刀转铁锤的时间线帮助确定候选池。当前阈值由人工初设。以随后对局的可见性、首次补兵时间及产量校准规则。
+- 用户已验证此前的增强欧列格能用。新版 BIG 已核实新反制只挂凶残、原版专用防空只挂中等和困难。经济实收、战争迷雾和实战配比待用户按[欧列格档案](ai-commanders/soviet/oleg.md)的矩阵验证。

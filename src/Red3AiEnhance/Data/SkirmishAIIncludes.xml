@@ -6,7 +6,7 @@
     <Include type="all" source="States/Red3AiEnhanceExpansionStates.xml" />
     <Include type="all" source="States/Red3AiEnhanceScoutStates.xml" />
     <Include type="all" source="States/Red3AiEnhanceMainAttackStates.xml" />
-    <Include type="all" source="Personalities/Red3AiEnhanceWallPersonalities.xml" />
+    <Include type="all" source="Personalities/Red3AiEnhanceCommanderInterfaces.xml" />
     <Include type="all" source="States/Red3AiEnhanceSovietStates.xml" />
     <Include type="all" source="States/Red3AiEnhanceSovietProduction.xml" />
     <Include type="all" source="States/Red3AiEnhanceAlliedJapanProduction.xml" />

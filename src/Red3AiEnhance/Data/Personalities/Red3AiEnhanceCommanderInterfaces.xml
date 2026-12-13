@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Tags />
+  <Includes>
+    <Include type="instance" source="Red3AiEnhanceWallPersonalityBases.xml" />
+  </Includes>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceSovietShockSpecialist" PersonalityType="Red3AiEnhanceSovietShockSpecialist" inheritFrom="Red3AiEnhanceSovietWallSkirmishBase" SkirmishPersonality="true" PersonalityUIName="Personality:Red3AiEnhanceSovietShockSpecialist" CommanderPortrait="Moskvin">
+    <xi:include href="DATA:SkirmishAI/Personalities/SovietShockSpecialist.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='ShockSpecialist_HitAndRun_Land']])" />
+    <StrategicState id="ShockSpecialist_HitAndRun_Land" State="ShockSpecialist_HitAndRun_Land" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTAL" State="Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTAL" Difficulty="BRUTAL" />
+    <StrategicState id="ShockSpecialist_HitAndRun_Water" State="ShockSpecialist_HitAndRun_Water" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTAL" State="Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/SovietShockSpecialist.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='ShockSpecialist_HitAndRun_Water']])" />
+    <BuildState id="Red3AiEnhance_SovietMinePerimeterBuildState" State="Red3AiEnhance_SovietMinePerimeterBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_SovietMainFrontWallBuildState" State="Red3AiEnhance_SovietMainFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_SovietExpansionFrontWallBuildState" State="Red3AiEnhance_SovietExpansionFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_SovietWallRepairBuildState" State="Red3AiEnhance_SovietWallRepairBuildState" Difficulty="BRUTAL" />
+    <SpecificUnitCap Unit="Red3AiEnhanceSovietExpansionFrontWallConstruction" Cap="3" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceSovietAirMarshall" PersonalityType="Red3AiEnhanceSovietAirMarshall" inheritFrom="Red3AiEnhanceSovietWallSkirmishBase" SkirmishPersonality="true" PersonalityUIName="Personality:Red3AiEnhanceSovietAirMarshall" CommanderPortrait="Zhana">
+    <xi:include href="DATA:SkirmishAI/Personalities/SovietAirMarshall.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='AirMarshall_Attack_Land']])" />
+    <StrategicState id="AirMarshall_Attack_Land" State="AirMarshall_Attack_Land" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL" State="Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/SovietAirMarshall.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='AirMarshall_Attack_Land']][following-sibling::e:StrategicState[@id='AirMarshall_Attack_Water']])" />
+    <StrategicState id="AirMarshall_Attack_Water" State="AirMarshall_Attack_Water" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL" State="Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/SovietAirMarshall.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='AirMarshall_Attack_Water']])" />
+    <BuildState id="Red3AiEnhance_SovietMinePerimeterBuildState" State="Red3AiEnhance_SovietMinePerimeterBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_SovietMainFrontWallBuildState" State="Red3AiEnhance_SovietMainFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_SovietExpansionFrontWallBuildState" State="Red3AiEnhance_SovietExpansionFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_SovietWallRepairBuildState" State="Red3AiEnhance_SovietWallRepairBuildState" Difficulty="BRUTAL" />
+    <SpecificUnitCap Unit="Red3AiEnhanceSovietExpansionFrontWallConstruction" Cap="3" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceAlliedBalanced" PersonalityType="Red3AiEnhanceAlliedBalanced" inheritFrom="Red3AiEnhanceAlliedWallSkirmishBase" SkirmishPersonality="true" PersonalityUIName="Personality:Red3AiEnhanceAlliedBalanced" CommanderPortrait="Warren">
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedBalanced.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='BalancedAttackGround']])" />
+    <StrategicState id="BalancedAttackGround" State="BalancedAttackGround" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_BalancedAttackGround_BRUTAL" State="Red3AiEnhance_BalancedAttackGround_BRUTAL" Difficulty="BRUTAL" />
+    <StrategicState id="BalancedAttackWater" State="BalancedAttackWater" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_BalancedAttackWater_BRUTAL" State="Red3AiEnhance_BalancedAttackWater_BRUTAL" Difficulty="BRUTAL" />
+    <StrategicState id="BalancedAttackOverwhelm" State="BalancedAttackOverwhelm" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL" State="Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedBalanced.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='BalancedAttackOverwhelm']])" />
+    <BuildState id="Red3AiEnhance_AlliedMinePerimeterBuildState" State="Red3AiEnhance_AlliedMinePerimeterBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedMainFrontWallBuildState" State="Red3AiEnhance_AlliedMainFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedExpansionFrontWallBuildState" State="Red3AiEnhance_AlliedExpansionFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedWallRepairBuildState" State="Red3AiEnhance_AlliedWallRepairBuildState" Difficulty="BRUTAL" />
+    <SpecificUnitCap Unit="Red3AiEnhanceAlliedExpansionFrontWallConstruction" Cap="3" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceAlliedSquadronLeader" PersonalityType="Red3AiEnhanceAlliedSquadronLeader" inheritFrom="Red3AiEnhanceAlliedWallSkirmishBase" SkirmishPersonality="true" PersonalityUIName="Personality:Red3AiEnhanceAlliedSquadronLeader" CommanderPortrait="Giles">
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedSquadronLeader.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='SquardonLeader_Attack_Land']])" />
+    <StrategicState id="SquardonLeader_Attack_Land" State="SquardonLeader_Attack_Land" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_SquardonLeader_Attack_Land_BRUTAL" State="Red3AiEnhance_SquardonLeader_Attack_Land_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedSquadronLeader.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='SquardonLeader_Attack_Land']][following-sibling::e:StrategicState[@id='SquardonLeader_Attack_Water']])" />
+    <StrategicState id="SquardonLeader_Attack_Water" State="SquardonLeader_Attack_Water" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_SquardonLeader_Attack_Water_BRUTAL" State="Red3AiEnhance_SquardonLeader_Attack_Water_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedSquadronLeader.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='SquardonLeader_Attack_Water']])" />
+    <BuildState id="Red3AiEnhance_AlliedMinePerimeterBuildState" State="Red3AiEnhance_AlliedMinePerimeterBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedMainFrontWallBuildState" State="Red3AiEnhance_AlliedMainFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedExpansionFrontWallBuildState" State="Red3AiEnhance_AlliedExpansionFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedWallRepairBuildState" State="Red3AiEnhance_AlliedWallRepairBuildState" Difficulty="BRUTAL" />
+    <SpecificUnitCap Unit="Red3AiEnhanceAlliedExpansionFrontWallConstruction" Cap="3" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceAlliedSpecialForces" PersonalityType="Red3AiEnhanceAlliedSpecialForces" inheritFrom="Red3AiEnhanceAlliedWallSkirmishBase" SkirmishPersonality="true" PersonalityUIName="Personality:Red3AiEnhanceAlliedSpecialForces" CommanderPortrait="Lissette" BuildTechEfficiencyThreshold="0.75" BuildTechMinPowerAdvantage="1.0">
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedSpecialForces.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='SpecialForces_MainAttack']])" />
+    <StrategicState id="SpecialForces_MainAttack" State="SpecialForces_MainAttack" Difficulty="MEDIUM HARD" />
+    <StrategicState id="Red3AiEnhance_SpecialForces_MainAttack_BRUTAL" State="Red3AiEnhance_SpecialForces_MainAttack_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedSpecialForces.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='SpecialForces_MainAttack']][following-sibling::e:StrategicState[@id='SpecialForces_WaterPatrol']])" />
+    <StrategicState id="SpecialForces_WaterPatrol" State="SpecialForces_WaterPatrol" Difficulty="MEDIUM HARD" />
+    <StrategicState id="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL" State="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedSpecialForces.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='SpecialForces_WaterPatrol']])" />
+    <BuildState id="Red3AiEnhance_AlliedMinePerimeterBuildState" State="Red3AiEnhance_AlliedMinePerimeterBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedMainFrontWallBuildState" State="Red3AiEnhance_AlliedMainFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedExpansionFrontWallBuildState" State="Red3AiEnhance_AlliedExpansionFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedWallRepairBuildState" State="Red3AiEnhance_AlliedWallRepairBuildState" Difficulty="BRUTAL" />
+    <SpecificUnitCap Unit="Red3AiEnhanceAlliedExpansionFrontWallConstruction" Cap="3" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceJapanBalanced" PersonalityType="Red3AiEnhanceJapanBalanced" inheritFrom="Red3AiEnhanceJapanWallSkirmishBase" SkirmishPersonality="true" PersonalityUIName="Personality:Red3AiEnhanceJapanBalanced" CommanderPortrait="Shinzo">
+    <xi:include href="DATA:SkirmishAI/Personalities/JapanBalanced.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='BalancedAttackGround']])" />
+    <StrategicState id="BalancedAttackGround" State="BalancedAttackGround" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_BalancedAttackGround_BRUTAL" State="Red3AiEnhance_BalancedAttackGround_BRUTAL" Difficulty="BRUTAL" />
+    <StrategicState id="BalancedAttackWater" State="BalancedAttackWater" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_BalancedAttackWater_BRUTAL" State="Red3AiEnhance_BalancedAttackWater_BRUTAL" Difficulty="BRUTAL" />
+    <StrategicState id="BalancedAttackOverwhelm" State="BalancedAttackOverwhelm" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL" State="Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/JapanBalanced.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='BalancedAttackOverwhelm']])" />
+    <BuildState id="Red3AiEnhance_JapanMinePerimeterBuildState" State="Red3AiEnhance_JapanMinePerimeterBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_JapanMainFrontWallBuildState" State="Red3AiEnhance_JapanMainFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_JapanExpansionFrontWallBuildState" State="Red3AiEnhance_JapanExpansionFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_JapanWallRepairBuildState" State="Red3AiEnhance_JapanWallRepairBuildState" Difficulty="BRUTAL" />
+    <SpecificUnitCap Unit="Red3AiEnhanceJapanExpansionFrontWallConstruction" Cap="3" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceJapanMechaWarfare" PersonalityType="Red3AiEnhanceJapanMechaWarfare" inheritFrom="Red3AiEnhanceJapanWallSkirmishBase" SkirmishPersonality="true" PersonalityUIName="Personality:Red3AiEnhanceJapanMechaWarfare" CommanderPortrait="Kenji">
+    <xi:include href="DATA:SkirmishAI/Personalities/JapanMechaWarfare.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='GrowingAttacks_Land']])" />
+    <StrategicState id="GrowingAttacks_Land" State="GrowingAttacks_Land" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_GrowingAttacks_Land_BRUTAL" State="Red3AiEnhance_GrowingAttacks_Land_BRUTAL" Difficulty="BRUTAL" />
+    <StrategicState id="GrowingAttacks_Water" State="GrowingAttacks_Water" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_GrowingAttacks_Water_BRUTAL" State="Red3AiEnhance_GrowingAttacks_Water_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/JapanMechaWarfare.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='GrowingAttacks_Water']])" />
+    <BuildState id="Red3AiEnhance_JapanMinePerimeterBuildState" State="Red3AiEnhance_JapanMinePerimeterBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_JapanMainFrontWallBuildState" State="Red3AiEnhance_JapanMainFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_JapanExpansionFrontWallBuildState" State="Red3AiEnhance_JapanExpansionFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_JapanWallRepairBuildState" State="Red3AiEnhance_JapanWallRepairBuildState" Difficulty="BRUTAL" />
+    <SpecificUnitCap Unit="Red3AiEnhanceJapanExpansionFrontWallConstruction" Cap="3" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+
+  <AIPersonalityDefinition id="Red3AiEnhanceJapanFleetCommand" PersonalityType="Red3AiEnhanceJapanFleetCommand" inheritFrom="Red3AiEnhanceJapanWallSkirmishBase" SkirmishPersonality="true" PersonalityUIName="Personality:Red3AiEnhanceJapanFleetCommand" CommanderPortrait="Naomi">
+    <xi:include href="DATA:SkirmishAI/Personalities/JapanFleetCommand.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='FleetCommand_NavyAttack']])" />
+    <StrategicState id="FleetCommand_NavyAttack" State="FleetCommand_NavyAttack" Difficulty="MEDIUM HARD" />
+    <StrategicState id="Red3AiEnhance_FleetCommand_NavyAttack_BRUTAL" State="Red3AiEnhance_FleetCommand_NavyAttack_BRUTAL" Difficulty="BRUTAL" />
+    <StrategicState id="FleetCommand_LandAttack" State="FleetCommand_LandAttack" Difficulty="MEDIUM HARD" />
+    <StrategicState id="Red3AiEnhance_FleetCommand_LandAttack_BRUTAL" State="Red3AiEnhance_FleetCommand_LandAttack_BRUTAL" Difficulty="BRUTAL" />
+    <xi:include href="DATA:SkirmishAI/Personalities/JapanFleetCommand.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='FleetCommand_LandAttack']])" />
+    <BuildState id="Red3AiEnhance_JapanMinePerimeterBuildState" State="Red3AiEnhance_JapanMinePerimeterBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_JapanMainFrontWallBuildState" State="Red3AiEnhance_JapanMainFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_JapanExpansionFrontWallBuildState" State="Red3AiEnhance_JapanExpansionFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_JapanWallRepairBuildState" State="Red3AiEnhance_JapanWallRepairBuildState" Difficulty="BRUTAL" />
+    <SpecificUnitCap Unit="Red3AiEnhanceJapanExpansionFrontWallConstruction" Cap="3" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+</AssetDeclaration>
