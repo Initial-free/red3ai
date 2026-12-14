@@ -2,14 +2,58 @@
 <AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Tags></Tags>
   <Includes>
-    <Include type="all" source="States/Red3AiEnhanceWallStates.xml" />
-    <Include type="all" source="States/Red3AiEnhanceExpansionStates.xml" />
-    <Include type="all" source="States/Red3AiEnhanceScoutStates.xml" />
-    <Include type="all" source="States/Red3AiEnhanceMainAttackStates.xml" />
-    <Include type="all" source="Personalities/Red3AiEnhanceCommanderInterfaces.xml" />
-    <Include type="all" source="States/Red3AiEnhanceSovietStates.xml" />
-    <Include type="all" source="States/Red3AiEnhanceSovietProduction.xml" />
-    <Include type="all" source="States/Red3AiEnhanceAlliedJapanProduction.xml" />
-    <Include type="all" source="Personalities/Red3AiEnhanceSovietExpansion.xml" />
+    <!-- ===================================================== -->
+    <!-- Soviet faction states                                 -->
+    <!-- 苏联阵营状态定义                                       -->
+    <!-- ===================================================== -->
+    <Include type="all" source="States/Soviet/Red3AiEnhanceSovietProduction.xml" />
+    <Include type="all" source="States/Soviet/Red3AiEnhanceSovietStrategy.xml" />
+    <Include type="all" source="States/Soviet/Red3AiEnhanceSovietWallStates.xml" />
+
+    <!-- ===================================================== -->
+    <!-- Allied faction states                                 -->
+    <!-- 盟军阵营状态定义                                       -->
+    <!-- ===================================================== -->
+    <Include type="all" source="States/Allied/Red3AiEnhanceAlliedProduction.xml" />
+    <Include type="all" source="States/Allied/Red3AiEnhanceAlliedStrategy.xml" />
+    <Include type="all" source="States/Allied/Red3AiEnhanceAlliedWallStates.xml" />
+
+    <!-- ===================================================== -->
+    <!-- Japan faction states                                  -->
+    <!-- 升阳帝国阵营状态定义                                   -->
+    <!-- ===================================================== -->
+    <Include type="all" source="States/Japan/Red3AiEnhanceJapanProduction.xml" />
+    <Include type="all" source="States/Japan/Red3AiEnhanceJapanStrategy.xml" />
+    <Include type="all" source="States/Japan/Red3AiEnhanceJapanWallStates.xml" />
+
+    <!-- ===================================================== -->
+    <!-- Shared faction personality bases                      -->
+    <!-- 三阵营共用基础人格定义                                 -->
+    <!-- ===================================================== -->
+    <Include type="all" source="Personalities/Red3AiEnhanceFactionPersonalityBases.xml" />
+
+    <!-- ===================================================== -->
+    <!-- Nine independent commander personalities              -->
+    <!-- 九位指挥官独立人格                                     -->
+    <!-- ===================================================== -->
+
+    <!-- Soviet commanders -->
+    <!-- 苏联指挥官 -->
+    <Include type="all" source="Personalities/Commanders/Soviet/Red3AiEnhanceSovietOleg.xml" />
+    <Include type="all" source="Personalities/Commanders/Soviet/Red3AiEnhanceSovietMoskvin.xml" />
+    <Include type="all" source="Personalities/Commanders/Soviet/Red3AiEnhanceSovietZhana.xml" />
+
+    <!-- Allied commanders -->
+    <!-- 盟军指挥官 -->
+    <Include type="all" source="Personalities/Commanders/Allied/Red3AiEnhanceAlliedWarren.xml" />
+    <Include type="all" source="Personalities/Commanders/Allied/Red3AiEnhanceAlliedGiles.xml" />
+    <Include type="all" source="Personalities/Commanders/Allied/Red3AiEnhanceAlliedLissette.xml" />
+
+    <!-- Japan commanders -->
+    <!-- 升阳帝国指挥官 -->
+    <Include type="all" source="Personalities/Commanders/Japan/Red3AiEnhanceJapanShinzo.xml" />
+    <Include type="all" source="Personalities/Commanders/Japan/Red3AiEnhanceJapanKenji.xml" />
+    <Include type="all" source="Personalities/Commanders/Japan/Red3AiEnhanceJapanNaomi.xml" />
+
   </Includes>
 </AssetDeclaration>

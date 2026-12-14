@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Tags/>
+  <!-- Upgrade granted when the refinery is ready for perimeter construction. | 矿厂具备外围围墙建造条件时授予的升级。 -->
+  <UpgradeTemplate id="Red3AiEnhanceSovietRefineryReady" Type="OBJECT"/>
+  <!-- Internal upgrade used by the wall-piece placement flow. | 围墙段放置流程使用的内部升级。 -->
+  <UpgradeTemplate id="Red3AiEnhanceSovietPlaceWall" Type="OBJECT"/>
+  <!-- Upgrade that enables deployment of the front-wall wings. | 启用前线围墙两侧翼段部署的升级。 -->
+  <UpgradeTemplate id="Red3AiEnhanceSovietDeployWallWings" Type="OBJECT"/>
+  <!-- Refinery upgrade that starts construction of the mine perimeter. | 用于启动矿厂外围围墙建造的矿厂升级。 -->
+  <UpgradeTemplate id="Red3AiEnhanceSovietBuildPerimeter" Type="OBJECT" BuildCost="280" BuildTime="8s" DisplayName="Name:SovietWallPiece" IconImage="Button_SovietWall_small">
+    <GameDependency ForbiddenModelConditions="STRUCTURE_UNPACKING OVER_WATER">
+      <NeededUpgrade>Red3AiEnhanceSovietRefineryReady</NeededUpgrade>
+    </GameDependency>
+  </UpgradeTemplate>
+  <!-- Command that activates the refinery perimeter-building upgrade. | 激活矿厂外围围墙建造升级的命令。 -->
+  <LogicCommand id="Red3AiEnhanceSovietBuildPerimeterCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceSovietBuildPerimeter</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER"/>
+  </LogicCommand>
+  <!-- Refinery command set; retains the original game commands and adds perimeter construction. | 矿厂命令集；保留原版命令并加入外围围墙建造命令。 -->
+  <LogicCommandSet id="SovietRefineryCommandSet">
+    <xi:include href="DATA:GlobalData/LogicCommandSet.xml" xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:LogicCommandSet[@id='SovietRefineryCommandSet']/e:Cmd)"/>
+    <Cmd>Red3AiEnhanceSovietBuildPerimeterCommand</Cmd>
+  </LogicCommandSet>
+  <!-- Construction-yard command set with the faction front-wall construction commands. | 建造场命令集，加入本阵营前线围墙建造命令。 -->
+  <LogicCommandSet id="SovietConstructionYardCommandSet">
+    <xi:include href="DATA:GlobalData/LogicCommandSet.xml" xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:LogicCommandSet[@id='SovietConstructionYardCommandSet']/e:Cmd)"/>
+    <Cmd>Red3AiEnhanceSovietMainFrontWallCommand</Cmd>
+    <Cmd>Red3AiEnhanceSovietExpansionFrontWallCommand</Cmd>
+  </LogicCommandSet>
+  <!-- Crane command set with the faction front-wall construction commands. | 起重机命令集，加入本阵营前线围墙建造命令。 -->
+  <LogicCommandSet id="SovietCraneCommandSet">
+    <xi:include href="DATA:GlobalData/LogicCommandSet.xml" xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:LogicCommandSet[@id='SovietCraneCommandSet']/e:Cmd)"/>
+    <Cmd>Red3AiEnhanceSovietMainFrontWallCommand</Cmd>
+    <Cmd>Red3AiEnhanceSovietExpansionFrontWallCommand</Cmd>
+  </LogicCommandSet>
+  <!-- Repair upgrade for the corresponding wall piece. | 对应围墙部件的修复升级。 -->
+  <UpgradeTemplate id="Red3AiEnhanceSovietRepairSegmentWall" Type="OBJECT" BuildCost="10" BuildTime="8s" DisplayName="Name:SovietWallPiece" IconImage="Button_SovietWall_small"/>
+  <!-- Command that repairs the corresponding wall gap or wall piece. | 修复对应围墙缺口或围墙部件的命令。 -->
+  <LogicCommand id="Red3AiEnhanceSovietRepairSegmentWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceSovietRepairSegmentWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER"/>
+  </LogicCommand>
+  <!-- Command set shown on a damaged straight-wall gap. | 损坏的直线围墙缺口所使用的命令集。 -->
+  <LogicCommandSet id="Red3AiEnhanceSovietSegmentWallGapCommands">
+    <Cmd>Red3AiEnhanceSovietRepairSegmentWallCommand</Cmd>
+  </LogicCommandSet>
+  <!-- Repair upgrade for the corresponding wall piece. | 对应围墙部件的修复升级。 -->
+  <UpgradeTemplate id="Red3AiEnhanceSovietRepairCornerWall" Type="OBJECT" BuildCost="10" BuildTime="8s" DisplayName="Name:SovietWallPiece" IconImage="Button_SovietWall_small"/>
+  <!-- Command that repairs the corresponding wall gap or wall piece. | 修复对应围墙缺口或围墙部件的命令。 -->
+  <LogicCommand id="Red3AiEnhanceSovietRepairCornerWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceSovietRepairCornerWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER"/>
+  </LogicCommand>
+  <!-- Command set shown on a damaged corner-wall gap. | 损坏的转角围墙缺口所使用的命令集。 -->
+  <LogicCommandSet id="Red3AiEnhanceSovietCornerWallGapCommands">
+    <Cmd>Red3AiEnhanceSovietRepairCornerWallCommand</Cmd>
+  </LogicCommandSet>
+  <!-- Repair upgrade for the corresponding wall piece. | 对应围墙部件的修复升级。 -->
+  <UpgradeTemplate id="Red3AiEnhanceSovietRepairMainFrontWall" Type="OBJECT" BuildCost="10" BuildTime="8s" DisplayName="Name:SovietWallPiece" IconImage="Button_SovietWall_small"/>
+  <!-- Command that repairs the corresponding wall gap or wall piece. | 修复对应围墙缺口或围墙部件的命令。 -->
+  <LogicCommand id="Red3AiEnhanceSovietRepairMainFrontWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceSovietRepairMainFrontWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER"/>
+  </LogicCommand>
+  <!-- Command set shown on a damaged main-front-wall gap. | 损坏的主阵地前线围墙缺口所使用的命令集。 -->
+  <LogicCommandSet id="Red3AiEnhanceSovietMainFrontWallGapCommands">
+    <Cmd>Red3AiEnhanceSovietRepairMainFrontWallCommand</Cmd>
+  </LogicCommandSet>
+  <!-- Construction-yard command for the main-base front wall. | 建造场建造主基地前线围墙的命令。 -->
+  <LogicCommand id="Red3AiEnhanceSovietMainFrontWallCommand" Type="CONSTRUCTION_YARD_CONSTRUCT">
+    <Object>Red3AiEnhanceSovietMainFrontWallConstruction</Object>
+  </LogicCommand>
+  <!-- Repair upgrade for the corresponding wall piece. | 对应围墙部件的修复升级。 -->
+  <UpgradeTemplate id="Red3AiEnhanceSovietRepairExpansionFrontWall" Type="OBJECT" BuildCost="10" BuildTime="8s" DisplayName="Name:SovietWallPiece" IconImage="Button_SovietWall_small"/>
+  <!-- Command that repairs the corresponding wall gap or wall piece. | 修复对应围墙缺口或围墙部件的命令。 -->
+  <LogicCommand id="Red3AiEnhanceSovietRepairExpansionFrontWallCommand" Type="OBJECT_UPGRADE">
+    <Upgrade>Red3AiEnhanceSovietRepairExpansionFrontWall</Upgrade>
+    <AISpecialPowerInfo Heuristic="UPGRADE" Manager="BUILDER"/>
+  </LogicCommand>
+  <!-- Command set shown on a damaged expansion-front-wall gap. | 损坏的扩张前线围墙缺口所使用的命令集。 -->
+  <LogicCommandSet id="Red3AiEnhanceSovietExpansionFrontWallGapCommands">
+    <Cmd>Red3AiEnhanceSovietRepairExpansionFrontWallCommand</Cmd>
+  </LogicCommandSet>
+  <!-- Construction-yard command for the expansion-base front wall. | 建造场建造扩张基地前线围墙的命令。 -->
+  <LogicCommand id="Red3AiEnhanceSovietExpansionFrontWallCommand" Type="CONSTRUCTION_YARD_CONSTRUCT">
+    <Object>Red3AiEnhanceSovietExpansionFrontWallConstruction</Object>
+  </LogicCommand>
+</AssetDeclaration>

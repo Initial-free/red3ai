@@ -1,0 +1,524 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Tags/>
+  <Includes>
+    <Include type="all" source="DATA:GlobalData/GlobalDefines.xml"/>
+    <Include type="instance" source="DATA:BaseObjects/BaseStructure.xml"/>
+    <Include type="instance" source="DATA:Japan/Structures/JapanWallPiece.xml"/>
+    <Include type="instance" source="DATA:Japan/Structures/JapanWallSegmentPiece.xml"/>
+  </Includes>
+  <!-- +X faces the ore node. Two positions on the +Y edge form a 60-unit entrance. -->
+  <!-- Creates the refinery mine-perimeter wall placement markers. | 创建矿厂外围围墙的放置标记。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanMinePerimeterOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-90" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanCornerWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="210" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanCornerWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-60" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-30" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="0" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="30" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="60" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="90" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="120" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="150" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="180" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-90" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanCornerWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="210" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanCornerWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-60" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-30" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="0" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="30" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="120" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="150" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="180" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="90d">
+      <Offset x="-90" y="-45" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="90d">
+      <Offset x="-90" y="-15" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="90d">
+      <Offset x="-90" y="15" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="90d">
+      <Offset x="-90" y="45" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="90d">
+      <Offset x="210" y="-45" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="90d">
+      <Offset x="210" y="-15" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="90d">
+      <Offset x="210" y="15" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="90d">
+      <Offset x="210" y="45" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Creates the two front-wall wing segments. | 生成主阵地前线围墙的两侧翼段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanFrontWallWingsOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-60" y="0" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-30" y="0" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="30" y="0" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="60" y="0" z="0"/>
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Placement markers use the build assistant for terrain and occupied-position checks. -->
+  <!-- Base marker object used by wall placement and repair logic. | 围墙放置与修复逻辑使用的基础标记对象。 -->
+  <GameObject id="Red3AiEnhanceJapanWallMarker" inheritFrom="BaseStructure" Side="Japan" KindOf="STRUCTURE IMMOBILE NO_COLLIDE NOT_AUTOACQUIRABLE UNATTACKABLE IGNORE_FOR_VICTORY" CampnessValue="0" RadarPriority="NOT_ON_RADAR" RefundValue="0">
+    <Behaviors>
+      <DestroyDie id="ModuleTag_DestroyDie">
+        <DieMuxData DeathTypes="ALL"/>
+      </DestroyDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Straight wall segment object and its wall-builder behavior. | 直线围墙段对象及其围墙连接行为。 -->
+  <GameObject id="Red3AiEnhanceJapanSegmentWall" inheritFrom="JapanWallSegmentPiece" EditorName="Red3AiEnhanceJapanSegmentWall" RefundValue="0">
+    <Behaviors>
+      <WallBuilderBehavior id="ModuleTag_WallBuilder" xai:joinAction="Replace" MaxNumSegments="0" StartInSecondaryModel="true">
+        <ConnectingObjectFilter Rule="ANY" Relationship="SAME_PLAYER">
+          <IncludeThing>Red3AiEnhanceJapanWallMarker</IncludeThing>
+        </ConnectingObjectFilter>
+      </WallBuilderBehavior>
+      <CreateObjectDie id="ModuleTag_RecordWallGap" CreationList="Red3AiEnhanceJapanSegmentWallGapOCL">
+        <DieMuxData DeathTypes="ALL" DeathTypesForbidden="SUICIDED PRODUCTION_CANCELLED" ExemptStatus="SOLD UNDER_CONSTRUCTION"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Creates a temporary marker at a detected wall gap. | 在检测到围墙缺口的位置生成临时标记。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanSegmentWallGapOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanSegmentWallGap</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanSegmentWallPlacementOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacement</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Temporary gap object that can initiate wall repair. | 可触发围墙修复的临时缺口对象。 -->
+  <GameObject id="Red3AiEnhanceJapanSegmentWallGap" inheritFrom="Red3AiEnhanceJapanWallMarker" CommandSet="Red3AiEnhanceJapanSegmentWallGapCommands">
+    <Behaviors>
+      <ProductionUpdate id="ModuleTag_ProductionUpdate" Type="OTHER_STRUCTURE" MaxQueueEntries="1"/>
+      <LifetimeUpdate id="ModuleTag_GapExpiry" MinLifetime="180s" MaxLifetime="180s"/>
+      <ObjectCreationUpgrade id="ModuleTag_TryRepair" UpgradeObject="Red3AiEnhanceJapanSegmentWallPlacementOCL">
+        <TriggeredBy>Red3AiEnhanceJapanRepairSegmentWall</TriggeredBy>
+      </ObjectCreationUpgrade>
+    </Behaviors>
+  </GameObject>
+  <!-- Temporary marker that attempts to place the corresponding wall piece. | 尝试放置对应围墙段的临时标记对象。 -->
+  <GameObject id="Red3AiEnhanceJapanSegmentWallPlacement" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanSegmentWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceJapanSegmentWallPlacementRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Intermediate placement retry marker. | 中间阶段的放置重试标记。 -->
+  <GameObject id="Red3AiEnhanceJapanSegmentWallPlacementRetry" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanSegmentWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceJapanSegmentWallPlacementLastRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanSegmentWallPlacementRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacementRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Final placement retry marker before the placement flow ends. | 放置流程结束前的最后一次重试标记。 -->
+  <GameObject id="Red3AiEnhanceJapanSegmentWallPlacementLastRetry" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanSegmentWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+    </Behaviors>
+  </GameObject>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanSegmentWallPlacementLastRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanSegmentWallPlacementLastRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Corner wall piece and its wall-builder behavior. | 转角围墙段对象及其围墙连接行为。 -->
+  <GameObject id="Red3AiEnhanceJapanCornerWall" inheritFrom="JapanWallPiece" EditorName="Red3AiEnhanceJapanCornerWall" RefundValue="0">
+    <Behaviors>
+      <WallBuilderBehavior id="ModuleTag_WallBuilder" xai:joinAction="Remove"/>
+      <CreateObjectDie id="ModuleTag_RecordWallGap" CreationList="Red3AiEnhanceJapanCornerWallGapOCL">
+        <DieMuxData DeathTypes="ALL" DeathTypesForbidden="SUICIDED PRODUCTION_CANCELLED" ExemptStatus="SOLD UNDER_CONSTRUCTION"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Creates a temporary marker at a detected wall gap. | 在检测到围墙缺口的位置生成临时标记。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanCornerWallGapOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanCornerWallGap</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanCornerWallPlacementOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanCornerWallPlacement</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Temporary gap object that can initiate wall repair. | 可触发围墙修复的临时缺口对象。 -->
+  <GameObject id="Red3AiEnhanceJapanCornerWallGap" inheritFrom="Red3AiEnhanceJapanWallMarker" CommandSet="Red3AiEnhanceJapanCornerWallGapCommands">
+    <Behaviors>
+      <ProductionUpdate id="ModuleTag_ProductionUpdate" Type="OTHER_STRUCTURE" MaxQueueEntries="1"/>
+      <LifetimeUpdate id="ModuleTag_GapExpiry" MinLifetime="180s" MaxLifetime="180s"/>
+      <ObjectCreationUpgrade id="ModuleTag_TryRepair" UpgradeObject="Red3AiEnhanceJapanCornerWallPlacementOCL">
+        <TriggeredBy>Red3AiEnhanceJapanRepairCornerWall</TriggeredBy>
+      </ObjectCreationUpgrade>
+    </Behaviors>
+  </GameObject>
+  <!-- Temporary marker that attempts to place the corresponding wall piece. | 尝试放置对应围墙段的临时标记对象。 -->
+  <GameObject id="Red3AiEnhanceJapanCornerWallPlacement" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanCornerWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceJapanCornerWallPlacementRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Intermediate placement retry marker. | 中间阶段的放置重试标记。 -->
+  <GameObject id="Red3AiEnhanceJapanCornerWallPlacementRetry" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanCornerWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceJapanCornerWallPlacementLastRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanCornerWallPlacementRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanCornerWallPlacementRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Final placement retry marker before the placement flow ends. | 放置流程结束前的最后一次重试标记。 -->
+  <GameObject id="Red3AiEnhanceJapanCornerWallPlacementLastRetry" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanCornerWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+    </Behaviors>
+  </GameObject>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanCornerWallPlacementLastRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanCornerWallPlacementLastRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Main-base front-wall object and its placement flow. | 主基地前线围墙对象及其放置流程。 -->
+  <GameObject id="Red3AiEnhanceJapanMainFrontWall" inheritFrom="JapanWallSegmentPiece" EditorName="Red3AiEnhanceJapanMainFrontWall" RefundValue="0">
+    <Behaviors>
+      <WallBuilderBehavior id="ModuleTag_WallBuilder" xai:joinAction="Replace" MaxNumSegments="0" StartInSecondaryModel="true">
+        <ConnectingObjectFilter Rule="ANY" Relationship="SAME_PLAYER">
+          <IncludeThing>Red3AiEnhanceJapanWallMarker</IncludeThing>
+        </ConnectingObjectFilter>
+      </WallBuilderBehavior>
+      <CreateObjectDie id="ModuleTag_RecordWallGap" CreationList="Red3AiEnhanceJapanMainFrontWallGapOCL">
+        <DieMuxData DeathTypes="ALL" DeathTypesForbidden="SUICIDED PRODUCTION_CANCELLED" ExemptStatus="SOLD UNDER_CONSTRUCTION"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Creates a temporary marker at a detected wall gap. | 在检测到围墙缺口的位置生成临时标记。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanMainFrontWallGapOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanMainFrontWallGap</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanMainFrontWallPlacementOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanMainFrontWallPlacement</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Temporary gap object that can initiate wall repair. | 可触发围墙修复的临时缺口对象。 -->
+  <GameObject id="Red3AiEnhanceJapanMainFrontWallGap" inheritFrom="Red3AiEnhanceJapanWallMarker" CommandSet="Red3AiEnhanceJapanMainFrontWallGapCommands">
+    <Behaviors>
+      <ProductionUpdate id="ModuleTag_ProductionUpdate" Type="OTHER_STRUCTURE" MaxQueueEntries="1"/>
+      <LifetimeUpdate id="ModuleTag_GapExpiry" MinLifetime="180s" MaxLifetime="180s"/>
+      <ObjectCreationUpgrade id="ModuleTag_TryRepair" UpgradeObject="Red3AiEnhanceJapanMainFrontWallPlacementOCL">
+        <TriggeredBy>Red3AiEnhanceJapanRepairMainFrontWall</TriggeredBy>
+      </ObjectCreationUpgrade>
+    </Behaviors>
+  </GameObject>
+  <!-- Temporary marker that attempts to place the corresponding wall piece. | 尝试放置对应围墙段的临时标记对象。 -->
+  <GameObject id="Red3AiEnhanceJapanMainFrontWallPlacement" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanMainFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceJapanMainFrontWallPlacementRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Intermediate placement retry marker. | 中间阶段的放置重试标记。 -->
+  <GameObject id="Red3AiEnhanceJapanMainFrontWallPlacementRetry" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanMainFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceJapanMainFrontWallPlacementLastRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanMainFrontWallPlacementRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanMainFrontWallPlacementRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Final placement retry marker before the placement flow ends. | 放置流程结束前的最后一次重试标记。 -->
+  <GameObject id="Red3AiEnhanceJapanMainFrontWallPlacementLastRetry" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanMainFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+    </Behaviors>
+  </GameObject>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanMainFrontWallPlacementLastRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanMainFrontWallPlacementLastRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Construction-stage object for the corresponding front wall. | 对应前线围墙的施工阶段对象。 -->
+  <GameObject id="Red3AiEnhanceJapanMainFrontWallConstruction" inheritFrom="Red3AiEnhanceJapanMainFrontWall" EditorName="Red3AiEnhanceJapanMainFrontWallConstruction">
+    <ObjectResourceInfo xai:joinAction="Replace">
+      <BuildCost Account="=$ACCOUNT_ORE" Amount="50"/>
+    </ObjectResourceInfo>
+    <SkirmishAIInformation BaseBuildingLocation="FRONT" BaseBuildingMaxNudges="2" AdditionalRotation="90d">
+      <ConstructionBaseSelectionCriteria RequiredBaseTypes="MAIN_BASE LAND_CENTERED ENEMIES_IN_BASE" ExcludedBaseTypes="NO_BUILD_RADIUS" PreferredBaseTypes="UNDER_ATTACK" SortOrder="PREFER_MOST_RECENTLY_ATTACKED"/>
+    </SkirmishAIInformation>
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_WallWingsReady" UpgradeToGrant="Red3AiEnhanceJapanDeployWallWings" GiveOnBuildComplete="true"/>
+      <ObjectCreationUpgrade id="ModuleTag_DeployWallWings" UpgradeObject="Red3AiEnhanceJapanFrontWallWingsOCL">
+        <TriggeredBy>Red3AiEnhanceJapanDeployWallWings</TriggeredBy>
+      </ObjectCreationUpgrade>
+    </Behaviors>
+  </GameObject>
+  <!-- Expansion-base front-wall object and its placement flow. | 扩张基地前线围墙对象及其放置流程。 -->
+  <GameObject id="Red3AiEnhanceJapanExpansionFrontWall" inheritFrom="JapanWallSegmentPiece" EditorName="Red3AiEnhanceJapanExpansionFrontWall" RefundValue="0">
+    <Behaviors>
+      <WallBuilderBehavior id="ModuleTag_WallBuilder" xai:joinAction="Replace" MaxNumSegments="0" StartInSecondaryModel="true">
+        <ConnectingObjectFilter Rule="ANY" Relationship="SAME_PLAYER">
+          <IncludeThing>Red3AiEnhanceJapanWallMarker</IncludeThing>
+        </ConnectingObjectFilter>
+      </WallBuilderBehavior>
+      <CreateObjectDie id="ModuleTag_RecordWallGap" CreationList="Red3AiEnhanceJapanExpansionFrontWallGapOCL">
+        <DieMuxData DeathTypes="ALL" DeathTypesForbidden="SUICIDED PRODUCTION_CANCELLED" ExemptStatus="SOLD UNDER_CONSTRUCTION"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Creates a temporary marker at a detected wall gap. | 在检测到围墙缺口的位置生成临时标记。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanExpansionFrontWallGapOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanExpansionFrontWallGap</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanExpansionFrontWallPlacementOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanExpansionFrontWallPlacement</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Temporary gap object that can initiate wall repair. | 可触发围墙修复的临时缺口对象。 -->
+  <GameObject id="Red3AiEnhanceJapanExpansionFrontWallGap" inheritFrom="Red3AiEnhanceJapanWallMarker" CommandSet="Red3AiEnhanceJapanExpansionFrontWallGapCommands">
+    <Behaviors>
+      <ProductionUpdate id="ModuleTag_ProductionUpdate" Type="OTHER_STRUCTURE" MaxQueueEntries="1"/>
+      <LifetimeUpdate id="ModuleTag_GapExpiry" MinLifetime="180s" MaxLifetime="180s"/>
+      <ObjectCreationUpgrade id="ModuleTag_TryRepair" UpgradeObject="Red3AiEnhanceJapanExpansionFrontWallPlacementOCL">
+        <TriggeredBy>Red3AiEnhanceJapanRepairExpansionFrontWall</TriggeredBy>
+      </ObjectCreationUpgrade>
+    </Behaviors>
+  </GameObject>
+  <!-- Temporary marker that attempts to place the corresponding wall piece. | 尝试放置对应围墙段的临时标记对象。 -->
+  <GameObject id="Red3AiEnhanceJapanExpansionFrontWallPlacement" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanExpansionFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceJapanExpansionFrontWallPlacementRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Intermediate placement retry marker. | 中间阶段的放置重试标记。 -->
+  <GameObject id="Red3AiEnhanceJapanExpansionFrontWallPlacementRetry" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanExpansionFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceJapanExpansionFrontWallPlacementLastRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+    </Behaviors>
+  </GameObject>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanExpansionFrontWallPlacementRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanExpansionFrontWallPlacementRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Final placement retry marker before the placement flow ends. | 放置流程结束前的最后一次重试标记。 -->
+  <GameObject id="Red3AiEnhanceJapanExpansionFrontWallPlacementLastRetry" inheritFrom="Red3AiEnhanceJapanWallMarker">
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceJapanPlaceWall"/>
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceJapanPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceJapanExpansionFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+    </Behaviors>
+  </GameObject>
+  <!-- Starts or retries placement of the corresponding wall segment. | 开始或重试放置对应的围墙段。 -->
+  <ObjectCreationList id="Red3AiEnhanceJapanExpansionFrontWallPlacementLastRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceJapanExpansionFrontWallPlacementLastRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+  <!-- Construction-stage object for the corresponding front wall. | 对应前线围墙的施工阶段对象。 -->
+  <GameObject id="Red3AiEnhanceJapanExpansionFrontWallConstruction" inheritFrom="Red3AiEnhanceJapanExpansionFrontWall" EditorName="Red3AiEnhanceJapanExpansionFrontWallConstruction" MaxSimultaneousOfType="3">
+    <ObjectResourceInfo xai:joinAction="Replace">
+      <BuildCost Account="=$ACCOUNT_ORE" Amount="50"/>
+    </ObjectResourceInfo>
+    <SkirmishAIInformation BaseBuildingLocation="FRONT" BaseBuildingMaxNudges="2" AdditionalRotation="90d">
+      <ConstructionBaseSelectionCriteria RequiredBaseTypes="EXPANSION LAND_CENTERED ENEMIES_IN_BASE" ExcludedBaseTypes="NO_BUILD_RADIUS" PreferredBaseTypes="UNDER_ATTACK" SortOrder="PREFER_MOST_RECENTLY_ATTACKED"/>
+    </SkirmishAIInformation>
+    <Behaviors>
+      <GrantUpgradeCreate id="ModuleTag_WallWingsReady" UpgradeToGrant="Red3AiEnhanceJapanDeployWallWings" GiveOnBuildComplete="true"/>
+      <ObjectCreationUpgrade id="ModuleTag_DeployWallWings" UpgradeObject="Red3AiEnhanceJapanFrontWallWingsOCL">
+        <TriggeredBy>Red3AiEnhanceJapanDeployWallWings</TriggeredBy>
+      </ObjectCreationUpgrade>
+    </Behaviors>
+  </GameObject>
+</AssetDeclaration>

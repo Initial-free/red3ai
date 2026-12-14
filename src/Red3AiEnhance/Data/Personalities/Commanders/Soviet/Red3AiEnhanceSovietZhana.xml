@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset"
+                  xmlns:xai="uri:ea.com:eala:asset:instance"
+                  xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Tags />
+  <Includes>
+  <!-- Import the faction personality base instances used by this commander. -->
+  <!-- 引入本指挥官继承所需的阵营基础人格实例。 -->
+  <Include type="instance" source="../../Red3AiEnhanceFactionPersonalityBases.xml" />
+ </Includes>
+  <AIPersonalityDefinition
+      id="Red3AiEnhanceSovietAirMarshall"
+      PersonalityType="Red3AiEnhanceSovietAirMarshall"
+      inheritFrom="Red3AiEnhanceSovietWallSkirmishBase"
+      SkirmishPersonality="true"
+      PersonalityUIName="Personality:Red3AiEnhanceSovietAirMarshall"
+      CommanderPortrait="Zhana">
+
+    <xi:include href="DATA:SkirmishAI/Personalities/SovietAirMarshall.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='AirMarshall_Attack_Land']])" />
+
+    <StrategicState id="AirMarshall_Attack_Land" State="AirMarshall_Attack_Land" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL" State="Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL" Difficulty="BRUTAL" />
+
+    <xi:include href="DATA:SkirmishAI/Personalities/SovietAirMarshall.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='AirMarshall_Attack_Land']][following-sibling::e:StrategicState[@id='AirMarshall_Attack_Water']])" />
+
+    <StrategicState id="AirMarshall_Attack_Water" State="AirMarshall_Attack_Water" Difficulty="HARD" />
+    <StrategicState id="Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL" State="Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL" Difficulty="BRUTAL" />
+
+    <xi:include href="DATA:SkirmishAI/Personalities/SovietAirMarshall.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='AirMarshall_Attack_Water']])" />
+
+    <BuildState id="Red3AiEnhance_SovietMinePerimeterBuildState" State="Red3AiEnhance_SovietMinePerimeterBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_SovietMainFrontWallBuildState" State="Red3AiEnhance_SovietMainFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_SovietExpansionFrontWallBuildState" State="Red3AiEnhance_SovietExpansionFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_SovietWallRepairBuildState" State="Red3AiEnhance_SovietWallRepairBuildState" Difficulty="BRUTAL" />
+
+    <SpecificUnitCap Unit="Red3AiEnhanceSovietExpansionFrontWallConstruction" Cap="3" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+</AssetDeclaration>

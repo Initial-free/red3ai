@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+  <Tags/>
+  <!-- ALLIED STRATEGY STATES -->
+  <!-- 盟军战略状态 -->
+  <!-- Faction-local micro managers used by Allied BRUTAL attack states. -->
+  <!-- 盟军 BRUTAL 攻击状态使用的阵营专属微操管理器。 -->
+  <!-- Definition: Red3AiEnhanceAlliedMainAttackMicroManager -->
+  <!-- 定义：Red3AiEnhanceAlliedMainAttackMicroManager -->
+  <AIMicroManagerData id="Red3AiEnhanceAlliedMainAttackMicroManager" UpdateTime="0.5s" MaxTeamIdleTime="15s" MaxTeamIdleDistanceChange="50.0" MaxUnitIdleTime="10s" MaxUnitIdleDistanceChange="30.0" EnemySearchDistanceVisionMultiplier="1.8" MinTimeToKeepTempVisionRangeBonus="10s" SiegeWeaponBuffer="1.5" DodgeThreatsReactionTimeMin="0.5s" DodgeThreatsReactionTimeMax="0.5s" GatherTempVisionRangeBonus="1.5" RetreatTempVisionRangeBonus="1.5" MaxSecondaryDamageFraction="1.3" EngageHostileTargets="true" EngagePassiveTargets="true" EngageTacticalTarget="true" RetreatPowerAdvantage="0.65" RetreatMinDistanceFromBase="650.0" RetreatMinDistanceToFallback="350.0" AlphaStrikeTargetHealthPct="0.5" AlphaStrikeTargetTimeToKill="4.0" Crush="true" EnterGarrisons="true" EnterGarrisonableStructureDistance="150" EnterBaseDefensesWhenIdle="false" PullbackInjured="true" PullbackInjuredHealthPct="0.35" ReverseMove="true" DodgeThreats="true" UseSpecialPowers="true">
+    <RetreatBaseCriteria PreferredNotBaseTypes="CAPTURED" SortOrder="PREFER_CLOSEST"/>
+    <IgnoreTargets Rule="ANY" Include="TIME_BOMB"/>
+  </AIMicroManagerData>
+  <!-- Definition: Red3AiEnhanceAlliedSpecialForcesAttackMicroManager -->
+  <!-- 定义：Red3AiEnhanceAlliedSpecialForcesAttackMicroManager -->
+  <AIMicroManagerData id="Red3AiEnhanceAlliedSpecialForcesAttackMicroManager" UpdateTime="0.5s" MaxTeamIdleTime="15s" MaxTeamIdleDistanceChange="50.0" MaxUnitIdleTime="10s" MaxUnitIdleDistanceChange="30.0" EnemySearchDistanceVisionMultiplier="2.5" MinTimeToKeepTempVisionRangeBonus="10s" SiegeWeaponBuffer="1.5" DodgeThreatsReactionTimeMin="0.5s" DodgeThreatsReactionTimeMax="0.5s" GatherTempVisionRangeBonus="1.5" RetreatTempVisionRangeBonus="1.5" MaxSecondaryDamageFraction="1.3" EngageHostileTargets="true" EngagePassiveTargets="true" EngageTacticalTarget="true" RetreatPowerAdvantage="0.65" RetreatMinDistanceFromBase="650.0" RetreatMinDistanceToFallback="350.0" AlphaStrikeTargetHealthPct="0.5" AlphaStrikeTargetTimeToKill="4.0" Crush="true" EnterGarrisons="true" EnterGarrisonableStructureDistance="150" EnterBaseDefensesWhenIdle="false" PullbackInjured="true" PullbackInjuredHealthPct="0.35" ReverseMove="true" DodgeThreats="true" UseSpecialPowers="true" CrushPreference="0.25">
+    <RetreatBaseCriteria PreferredNotBaseTypes="CAPTURED" SortOrder="PREFER_CLOSEST"/>
+    <IgnoreTargets Rule="ANY" Include="TIME_BOMB"/>
+  </AIMicroManagerData>
+  <!-- Allied BRUTAL expansion state. -->
+  <!-- 盟军 BRUTAL 扩张状态。 -->
+  <!-- Definition: Red3AiEnhance_AlliedSkirmishExpansion_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_AlliedSkirmishExpansion_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_AlliedSkirmishExpansion_BRUTAL" MaxRunningCopies="1">
+    <Heuristic>
+      <!-- Expansion is allowed only after the opening move is complete. -->
+      <!-- 只有开局行动完成后才允许扩张。 -->
+      <OpeningMoveHeuristic Complete="true"/>
+      <!-- Wait at least 45 seconds since the previous expansion attempt. -->
+      <!-- 距离上一次扩张至少等待 45 秒。 -->
+      <TimeSinceLastExpansionHeuristic Time="45s"/>
+      <!-- Do not expand while technology, factory or superweapon construction is active. -->
+      <!-- 当科技建筑、工厂或超级武器正在建造时，不启动扩张。 -->
+      <IsBuildingHeuristic KindOf="FS_TECHNOLOGY FS_FACTORY SUPER_WEAPON" PassIfBuilding="false"/>
+      <!-- Require no enemy within 600.0 of the relevant area. -->
+      <!-- 要求相关区域 600.0 距离范围内没有敌方单位。 -->
+      <EnemyNearbyHeuristic Distance="600.0" EnemyNearby="false"/>
+      <!-- Require all nearby resource nodes to be occupied before seeking farther expansion. -->
+      <!-- 要求附近矿点均已占用后，才继续寻找更远的扩张位置。 -->
+      <AllNearbyNodesFullHeuristic/>
+    </Heuristic>
+    <!-- Select an expansion location using the stock expansion heuristic. -->
+    <!-- 使用原版扩张启发式选择扩张位置。 -->
+    <TargetHeuristic TargetHeuristic="ExpansionHeuristic"/>
+    <!-- Use SimpleExpansion with a search distance of 200. -->
+    <!-- 使用 SimpleExpansion，扩张搜索距离为 200。 -->
+    <Tactic id="Expand" Tactic="SimpleExpansion" Distance="200">
+      <!-- Recruit combat protection for the expansion team and create one Allied Miner. -->
+      <!-- 为扩张小队招募作战保护单位，并创建一辆盟军矿车。 -->
+      <TeamTemplate MinUnits="1" MaxUnits="8" MinPowerAdvantage="1.0" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="AIRCRAFT SIEGE_WEAPON IGNORES_SELECT_ALL HARVESTER" Priority="STANDARD" ReleaseType="NEVER_RELEASE" AlwaysRecruit="false" MicroManager="ExpansionMicroManager">
+        <CreateUnits UnitName="AlliedMiner" MinUnits="1" MaxUnits="1"/>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Allied Attack Dog and Peacekeeper scouting run as separate independent states. -->
+  <!-- 盟军攻击犬与维和步兵侦察使用两个独立状态，可同时运行。 -->
+  <!-- Definition: Red3AiEnhance_AlliedSkirmishScout_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_AlliedSkirmishScout_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_AlliedSkirmishScout_BRUTAL" MaxTargets="1" MaxRunningCopies="1" CannotAttackTargetReaction="Ignore">
+    <Heuristic>
+      <TimerHeuristic StartTime="90s" EndTime="240s"/>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="500.0" EnemyNearby="false"/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestStructureHeuristic"/>
+    <Tactic id="Scout" Tactic="DefenseAvoidanceAttack" EndBehavior="DISBAND" UseAestheticsManager="false">
+      <TeamTemplate MinUnits="1" MaxUnits="1" RegisteredObjectSet="UNITS" AllowedLocomotorTypes="AMPHIBIOUS" Priority="LOW" ReleaseType="NEVER_RELEASE" AlwaysRecruit="false" SortByDistance="false" MicroManager="ScoutMicroManager">
+        <CreateUnits UnitName="AlliedScoutInfantry" MinUnits="1" MaxUnits="1"/>
+        <ObjectFilter Rule="NONE">
+          <IncludeThing>AlliedScoutInfantry</IncludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_AlliedPeacekeeperScout_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_AlliedPeacekeeperScout_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_AlliedPeacekeeperScout_BRUTAL" MaxTargets="1" MaxRunningCopies="1" CannotAttackTargetReaction="Ignore">
+    <Heuristic>
+      <TimerHeuristic StartTime="90s" EndTime="240s"/>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="500.0" EnemyNearby="false"/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestStructureHeuristic"/>
+    <Tactic id="Scout" Tactic="DefenseAvoidanceAttack" EndBehavior="DISBAND" UseAestheticsManager="false">
+      <TeamTemplate MinUnits="1" MaxUnits="1" RegisteredObjectSet="UNITS" AllowedLocomotorTypes="LAND" Priority="LOW" ReleaseType="NEVER_RELEASE" AlwaysRecruit="false" SortByDistance="false" MicroManager="ScoutMicroManager">
+        <CreateUnits UnitName="AlliedAntiInfantryInfantry" MinUnits="1" MaxUnits="1"/>
+        <ObjectFilter Rule="NONE">
+          <IncludeThing>AlliedAntiInfantryInfantry</IncludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Warren, Giles, and Lissette commander attack states. -->
+  <!-- 温伦、吉尔利斯与利塞特的指挥官攻击状态。 -->
+  <!-- Definition: Red3AiEnhance_BalancedAttackGround_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_BalancedAttackGround_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_BalancedAttackGround_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <ConstantHeuristic/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundHarvesterHeuristic" Priority="10"/>
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic" Priority="10"/>
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="20" MinPowerAdvantage="1.15" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS AIR" Priority="STANDARD" ReleaseType="RELEASE_TO_PRIORITY" AlwaysRecruit="false" SortByDistance="false" MicroManager="Red3AiEnhanceAlliedMainAttackMicroManager">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_BalancedAttackWater_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_BalancedAttackWater_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_BalancedAttackWater_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <ConstantHeuristic/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToWaterHarvesterHeuristic" Priority="10"/>
+    <TargetHeuristic TargetHeuristic="SafestToWaterStructureHeuristic" Priority="10"/>
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="5" MaxUnits="20" MinPowerAdvantage="1.15" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="WATER AMPHIBIOUS AIR" Priority="STANDARD" ReleaseType="RELEASE_TO_PRIORITY" AlwaysRecruit="false" SortByDistance="false" MicroManager="Red3AiEnhanceAlliedMainAttackMicroManager">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL" MaxTargets="2">
+    <Heuristic>
+      <ConstantHeuristic/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ClosestStructureHeuristic"/>
+    <Tactic id="Attack" Tactic="SimpleAttack" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="20" MaxUnits="30" MinPowerAdvantage="1.15" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS AIR" Priority="STANDARD" ReleaseType="RELEASE_TO_PRIORITY" AlwaysRecruit="false" SortByDistance="false" MicroManager="Red3AiEnhanceAlliedMainAttackMicroManager">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_SquardonLeader_Attack_Land_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_SquardonLeader_Attack_Land_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_SquardonLeader_Attack_Land_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true"/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic" Priority="20"/>
+    <TargetHeuristic TargetHeuristic="ClosestGroundStructureHeuristic_NonUnique" Priority="10"/>
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="14" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS AIR" Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceAlliedMainAttackMicroManager" MinPowerAdvantage="1.15">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_SquardonLeader_Attack_Water_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_SquardonLeader_Attack_Water_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_SquardonLeader_Attack_Water_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true"/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToWaterStructureHeuristic" Priority="20"/>
+    <TargetHeuristic TargetHeuristic="ClosestWaterStructureHeuristic_NonUnique" Priority="10"/>
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="14" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="WATER AMPHIBIOUS AIR" Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceAlliedMainAttackMicroManager" MinPowerAdvantage="1.15">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_SpecialForces_MainAttack_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_SpecialForces_MainAttack_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_SpecialForces_MainAttack_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <ConstantHeuristic/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic"/>
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="12" MaxUnits="24" MinPowerAdvantage="1.15" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS" Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceAlliedSpecialForcesAttackMicroManager"/>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <ConstantHeuristic/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToWaterUnitHeuristic" Priority="20"/>
+    <TargetHeuristic TargetHeuristic="SafestToWaterStructureHeuristic" Priority="10"/>
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" EndBehavior="DISBAND" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="20" MinPowerAdvantage="1.15" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="AMPHIBIOUS WATER" Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceAlliedSpecialForcesAttackMicroManager"/>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Localized names for the custom Allied attack states. -->
+  <!-- 盟军自定义攻击状态的本地化名称。 -->
+  <!-- Definition: Red3AiEnhance_BalancedAttackGround_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_BalancedAttackGround_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_BalancedAttackGround_BRUTALName" State="Red3AiEnhance_BalancedAttackGround_BRUTAL" Name="Red3AiEnhance_BalancedAttackGround_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_BalancedAttackWater_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_BalancedAttackWater_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_BalancedAttackWater_BRUTALName" State="Red3AiEnhance_BalancedAttackWater_BRUTAL" Name="Red3AiEnhance_BalancedAttackWater_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_BalancedAttackOverwhelm_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_BalancedAttackOverwhelm_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_BalancedAttackOverwhelm_BRUTALName" State="Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL" Name="Red3AiEnhance_BalancedAttackOverwhelm_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_SquardonLeader_Attack_Land_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_SquardonLeader_Attack_Land_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_SquardonLeader_Attack_Land_BRUTALName" State="Red3AiEnhance_SquardonLeader_Attack_Land_BRUTAL" Name="Red3AiEnhance_SquardonLeader_Attack_Land_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_SquardonLeader_Attack_Water_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_SquardonLeader_Attack_Water_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_SquardonLeader_Attack_Water_BRUTALName" State="Red3AiEnhance_SquardonLeader_Attack_Water_BRUTAL" Name="Red3AiEnhance_SquardonLeader_Attack_Water_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_SpecialForces_MainAttack_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_SpecialForces_MainAttack_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_SpecialForces_MainAttack_BRUTALName" State="Red3AiEnhance_SpecialForces_MainAttack_BRUTAL" Name="Red3AiEnhance_SpecialForces_MainAttack_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_SpecialForces_WaterPatrol_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_SpecialForces_WaterPatrol_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTALName" State="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL" Name="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL"/>
+</AssetDeclaration>

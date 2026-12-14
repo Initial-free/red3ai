@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+  <Tags/>
+  <!-- ALLIED WALL BUILD AND REPAIR STATES -->
+  <!-- 盟军围墙建造与维修状态 -->
+  <!-- Mine perimeter, main-front wall, expansion-front wall, and wall repair. Original IDs, thresholds, timers, and build commands are preserved. -->
+  <!-- 矿区外围墙、主阵地围墙、扩张前线围墙与围墙维修。保留原有 ID、资金阈值、计时器和建造命令。 -->
+  <!-- Definition: Red3AiEnhance_AlliedMinePerimeterBuildState -->
+  <!-- 定义：Red3AiEnhance_AlliedMinePerimeterBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_AlliedMinePerimeterBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="600" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="19s" ActiveTime="2s" CountFrom="AI_START"/>
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceAlliedBuildPerimeter" Heuristic="UPGRADE_TECH"/>
+  </AIBuildStateDefinition>
+  <!-- Definition: Red3AiEnhance_AlliedMainFrontWallBuildState -->
+  <!-- 定义：Red3AiEnhance_AlliedMainFrontWallBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_AlliedMainFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="37s" ActiveTime="1s" CountFrom="AI_START"/>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE"/>
+      </EnemyNearbyHeuristic>
+      <ObjectOfTypeExistsHeuristic PassIfExists="false">
+        <ObjectFilter Relationship="SAME_PLAYER" Rule="ANY">
+          <IncludeThing>Red3AiEnhanceAlliedMainFrontWallConstruction</IncludeThing>
+          <IncludeThing>Red3AiEnhanceAlliedMainFrontWall</IncludeThing>
+          <IncludeThing>Red3AiEnhanceAlliedMainFrontWallGap</IncludeThing>
+        </ObjectFilter>
+      </ObjectOfTypeExistsHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceAlliedMainFrontWallConstruction" Heuristic="BUILD_TEST"/>
+  </AIBuildStateDefinition>
+  <!-- Definition: Red3AiEnhance_AlliedExpansionFrontWallBuildState -->
+  <!-- 定义：Red3AiEnhance_AlliedExpansionFrontWallBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_AlliedExpansionFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="43s" ActiveTime="1s" CountFrom="AI_START"/>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE"/>
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceAlliedExpansionFrontWallConstruction" Heuristic="BUILD_TEST"/>
+  </AIBuildStateDefinition>
+  <!-- Definition: Red3AiEnhance_AlliedWallRepairBuildState -->
+  <!-- 定义：Red3AiEnhance_AlliedWallRepairBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_AlliedWallRepairBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="200" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="23s" ActiveTime="2s" CountFrom="AI_START"/>
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceAlliedRepairSegmentWall" Heuristic="UPGRADE_TECH"/>
+    <BuildEntry Upgrade="Red3AiEnhanceAlliedRepairCornerWall" Heuristic="UPGRADE_TECH"/>
+    <BuildEntry Upgrade="Red3AiEnhanceAlliedRepairMainFrontWall" Heuristic="UPGRADE_TECH"/>
+    <BuildEntry Upgrade="Red3AiEnhanceAlliedRepairExpansionFrontWall" Heuristic="UPGRADE_TECH"/>
+  </AIBuildStateDefinition>
+</AssetDeclaration>

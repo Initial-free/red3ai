@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+  <Tags/>
+  <!-- EMPIRE OF THE RISING SUN STRATEGY STATES -->
+  <!-- 升阳帝国战略状态 -->
+  <!-- Faction-local micro manager used by the Fleet Command attack states. -->
+  <!-- 舰队司令攻击状态使用的升阳专属微操管理器。 -->
+  <!-- Definition: Red3AiEnhanceJapanFleetAttackMicroManager -->
+  <!-- 定义：Red3AiEnhanceJapanFleetAttackMicroManager -->
+  <AIMicroManagerData id="Red3AiEnhanceJapanFleetAttackMicroManager" UpdateTime="0.5s" MaxTeamIdleTime="15s" MaxTeamIdleDistanceChange="50.0" MaxUnitIdleTime="10s" MaxUnitIdleDistanceChange="30.0" EnemySearchDistanceVisionMultiplier="1.8" MinTimeToKeepTempVisionRangeBonus="10s" SiegeWeaponBuffer="1.5" DodgeThreatsReactionTimeMin="0.5s" DodgeThreatsReactionTimeMax="0.5s" GatherTempVisionRangeBonus="1.5" RetreatTempVisionRangeBonus="1.5" MaxSecondaryDamageFraction="1.3" EngageHostileTargets="true" EngagePassiveTargets="true" EngageTacticalTarget="true" RetreatPowerAdvantage="0.65" RetreatMinDistanceFromBase="650.0" RetreatMinDistanceToFallback="350.0" AlphaStrikeTargetHealthPct="0.5" AlphaStrikeTargetTimeToKill="4.0" Crush="true" EnterGarrisons="false" EnterGarrisonableStructureDistance="150" EnterBaseDefensesWhenIdle="false" PullbackInjured="false" PullbackInjuredHealthPct="0.35" ReverseMove="false" DodgeThreats="true" UseSpecialPowers="true" CrushPreference="2.0">
+    <RetreatBaseCriteria PreferredNotBaseTypes="CAPTURED" SortOrder="PREFER_CLOSEST"/>
+    <IgnoreTargets Rule="ANY" Include="TIME_BOMB"/>
+  </AIMicroManagerData>
+  <!-- Empire of the Rising Sun BRUTAL expansion state. -->
+  <!-- 升阳帝国 BRUTAL 扩张状态。 -->
+  <!-- Definition: Red3AiEnhance_JapanSkirmishExpansion_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_JapanSkirmishExpansion_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_JapanSkirmishExpansion_BRUTAL" MaxRunningCopies="1">
+    <Heuristic>
+      <!-- Expansion is allowed only after the opening move is complete. -->
+      <!-- 只有开局行动完成后才允许扩张。 -->
+      <OpeningMoveHeuristic Complete="true"/>
+      <!-- Do not start this expansion state before 200 seconds. -->
+      <!-- 在对局开始后的 200 秒之前不启动该扩张状态。 -->
+      <TimerHeuristic StartTime="200s" EndTime="-1s"/>
+      <!-- Wait at least 45 seconds since the previous expansion attempt. -->
+      <!-- 距离上一次扩张至少等待 45 秒。 -->
+      <TimeSinceLastExpansionHeuristic Time="45s"/>
+      <!-- Do not expand while technology, factory or superweapon construction is active. -->
+      <!-- 当科技建筑、工厂或超级武器正在建造时，不启动扩张。 -->
+      <IsBuildingHeuristic KindOf="FS_TECHNOLOGY FS_FACTORY SUPER_WEAPON" PassIfBuilding="false"/>
+      <!-- Require no enemy within 600.0 of the relevant area. -->
+      <!-- 要求相关区域 600.0 距离范围内没有敌方单位。 -->
+      <EnemyNearbyHeuristic Distance="600.0" EnemyNearby="false"/>
+      <!-- Require all nearby resource nodes to be occupied. -->
+      <!-- 要求附近矿点均已占用。 -->
+      <AllNearbyNodesFullHeuristic/>
+      <!-- Require an open resource node at least 400.0 away from the enemy. -->
+      <!-- 要求存在一个距离敌方至少 400.0 的空闲矿点。 -->
+      <OpenNodeHeuristic Exists="true" MinDistanceFromEnemy="400.0"/>
+    </Heuristic>
+    <!-- Select the refinery placement location. -->
+    <!-- 使用矿厂放置启发式选择精炼厂位置。 -->
+    <TargetHeuristic TargetHeuristic="RefineryPlacementHeuristic"/>
+    <!-- Use ExactExpansion for precise refinery placement. -->
+    <!-- 使用 ExactExpansion 执行精确矿厂扩张。 -->
+    <Tactic id="Expand" Tactic="ExactExpansion">
+      <!-- Recruit combat protection for the expansion team and create one Refinery Egg. -->
+      <!-- 为扩张小队招募作战保护单位，并创建一个矿厂核心。 -->
+      <TeamTemplate MinUnits="1" MaxUnits="8" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="SIEGE_WEAPON IGNORES_SELECT_ALL HARVESTER" Priority="STANDARD" ReleaseType="NEVER_RELEASE" AlwaysRecruit="false" MicroManager="ExpansionMicroManager">
+        <CreateUnits UnitName="JapanRefineryEgg" MinUnits="1" MaxUnits="1"/>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Burst Drone scouting; the original 1.12 TeamTemplate selection parameters are retained. -->
+  <!-- 爆裂机械人侦察；保留原版 1.12 TeamTemplate 选择参数。 -->
+  <!-- Definition: Red3AiEnhance_JapanSkirmishScout_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_JapanSkirmishScout_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_JapanSkirmishScout_BRUTAL" MaxTargets="1" MaxRunningCopies="1" CannotAttackTargetReaction="Ignore">
+    <Heuristic>
+      <TimerHeuristic StartTime="90s" EndTime="240s"/>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="500.0" EnemyNearby="false"/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToSurfaceHarvesterHeuristic" Priority="20"/>
+    <TargetHeuristic TargetHeuristic="SafestStructureHeuristic" Priority="10"/>
+    <Tactic id="Scout" Tactic="DefenseAvoidanceAttack" EndBehavior="DISBAND" UseAestheticsManager="false">
+      <TeamTemplate MinUnits="1" MaxUnits="1" RegisteredObjectSet="UNITS" AllowedLocomotorTypes="AIR" Priority="LOW" ReleaseType="NEVER_RELEASE" AlwaysRecruit="false" SortByDistance="false" MicroManager="BurstDroneHarassmentMicroManager">
+        <CreateUnits UnitName="JapanScoutInfantry" MinUnits="1" MaxUnits="1"/>
+        <ObjectFilter Rule="NONE">
+          <IncludeThing>JapanScoutInfantry</IncludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Naomi Fleet Command attack states. Kenji uses the shared Growing Attacks states defined in the Soviet strategy file. -->
+  <!-- 直美舰队司令攻击状态。贤治使用苏联战略文件中定义的共用 Growing Attacks 状态。 -->
+  <!-- Definition: Red3AiEnhance_FleetCommand_NavyAttack_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_FleetCommand_NavyAttack_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_FleetCommand_NavyAttack_BRUTAL" MaxTargets="3">
+    <Heuristic>
+      <ConstantHeuristic/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ClosestWaterStructureHeuristic" Priority="20"/>
+    <TargetHeuristic TargetHeuristic="CloseToShoreStructureHeuristic" Priority="10"/>
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="8" MaxUnits="24" IncludeKindOf="CAN_ATTACK VEHICLE" ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="WATER AMPHIBIOUS" Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceJapanFleetAttackMicroManager" MinPowerAdvantage="1.15"/>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_FleetCommand_LandAttack_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_FleetCommand_LandAttack_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_FleetCommand_LandAttack_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <ConstantHeuristic/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ClosestGroundStructureHeuristic"/>
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="16" MaxUnits="22" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS AIR" Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceJapanFleetAttackMicroManager" MinPowerAdvantage="1.15"/>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Localized names for the custom Japan attack states. -->
+  <!-- 升阳自定义攻击状态的本地化名称。 -->
+  <!-- Definition: Red3AiEnhance_FleetCommand_NavyAttack_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_FleetCommand_NavyAttack_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_FleetCommand_NavyAttack_BRUTALName" State="Red3AiEnhance_FleetCommand_NavyAttack_BRUTAL" Name="Red3AiEnhance_FleetCommand_NavyAttack_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_FleetCommand_LandAttack_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_FleetCommand_LandAttack_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_FleetCommand_LandAttack_BRUTALName" State="Red3AiEnhance_FleetCommand_LandAttack_BRUTAL" Name="Red3AiEnhance_FleetCommand_LandAttack_BRUTAL"/>
+</AssetDeclaration>

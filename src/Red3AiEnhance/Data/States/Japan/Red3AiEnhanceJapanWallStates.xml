@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+  <Tags/>
+  <!-- JAPAN WALL BUILD AND REPAIR STATES -->
+  <!-- 升阳帝国围墙建造与维修状态 -->
+  <!-- Mine perimeter, main-front wall, expansion-front wall, and wall repair. Original IDs, thresholds, timers, and build commands are preserved. -->
+  <!-- 矿区外围墙、主阵地围墙、扩张前线围墙与围墙维修。保留原有 ID、资金阈值、计时器和建造命令。 -->
+  <!-- Definition: Red3AiEnhance_JapanMinePerimeterBuildState -->
+  <!-- 定义：Red3AiEnhance_JapanMinePerimeterBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_JapanMinePerimeterBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="600" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="19s" ActiveTime="2s" CountFrom="AI_START"/>
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceJapanBuildPerimeter" Heuristic="UPGRADE_TECH"/>
+  </AIBuildStateDefinition>
+  <!-- Definition: Red3AiEnhance_JapanMainFrontWallBuildState -->
+  <!-- 定义：Red3AiEnhance_JapanMainFrontWallBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_JapanMainFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="37s" ActiveTime="1s" CountFrom="AI_START"/>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE"/>
+      </EnemyNearbyHeuristic>
+      <ObjectOfTypeExistsHeuristic PassIfExists="false">
+        <ObjectFilter Relationship="SAME_PLAYER" Rule="ANY">
+          <IncludeThing>Red3AiEnhanceJapanMainFrontWallConstruction</IncludeThing>
+          <IncludeThing>Red3AiEnhanceJapanMainFrontWall</IncludeThing>
+          <IncludeThing>Red3AiEnhanceJapanMainFrontWallGap</IncludeThing>
+        </ObjectFilter>
+      </ObjectOfTypeExistsHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceJapanMainFrontWallConstruction" Heuristic="BUILD_TEST"/>
+  </AIBuildStateDefinition>
+  <!-- Definition: Red3AiEnhance_JapanExpansionFrontWallBuildState -->
+  <!-- 定义：Red3AiEnhance_JapanExpansionFrontWallBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_JapanExpansionFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="43s" ActiveTime="1s" CountFrom="AI_START"/>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE"/>
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceJapanExpansionFrontWallConstruction" Heuristic="BUILD_TEST"/>
+  </AIBuildStateDefinition>
+  <!-- Definition: Red3AiEnhance_JapanWallRepairBuildState -->
+  <!-- 定义：Red3AiEnhance_JapanWallRepairBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_JapanWallRepairBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="200" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="23s" ActiveTime="2s" CountFrom="AI_START"/>
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceJapanRepairSegmentWall" Heuristic="UPGRADE_TECH"/>
+    <BuildEntry Upgrade="Red3AiEnhanceJapanRepairCornerWall" Heuristic="UPGRADE_TECH"/>
+    <BuildEntry Upgrade="Red3AiEnhanceJapanRepairMainFrontWall" Heuristic="UPGRADE_TECH"/>
+    <BuildEntry Upgrade="Red3AiEnhanceJapanRepairExpansionFrontWall" Heuristic="UPGRADE_TECH"/>
+  </AIBuildStateDefinition>
+</AssetDeclaration>

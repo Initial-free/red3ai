@@ -1,49 +1,14 @@
-# ==============================
-# Generated SDK probe inputs and intermediates
-# ==============================
-/build/sdk-probe/work/
-/build/sdk-probe/out/
-/build/sdk-probe/cache/
-/build/sdk-probe/package/
-/build/sdk-probe/out-project/
-/build/sdk-probe/merge-*/
-/build/sdk-probe/out-mapmeta/
-/build/sdk-probe/vendor/
-/build/sdk-probe/BasicAIModProbe.babproj
-/build/sdk-probe/MapMetaData.babproj
-/build/sdk-probe/*.log
-/build/sdk-probe/build-summary.json
 
 # ==============================
-# General build outputs
+# 仅将 src 目录上传到 GitHub
 # ==============================
-/build/
 
-# ==============================
-# Archives
-# ==============================
-*.zip
-*.7z
-*.rar
+# 默认忽略根目录下的所有文件和目录
+/*
 
-# ==============================
-# Temporary files
-# ==============================
-*.tmp
-*.bak
-*.log
+# 保留 src 目录及其全部内容
+!/src/
+!/src/**
 
-# ==============================
-# Windows
-# ==============================
-Thumbs.db
-Desktop.ini
-
-# Node.js
-node_modules/
-npm-debug.log*
-
-
-#other
-/RA3ReplayParser/
-/handoff/
+# 保留 Git 忽略配置
+!/.gitignore

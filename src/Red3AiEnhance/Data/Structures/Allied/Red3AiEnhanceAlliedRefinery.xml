@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Tags/>
+  <Includes>
+    <Include type="all" source="DATA:GlobalData/GlobalDefines.xml"/>
+    <Include type="instance" source="DATA:BaseObjects/BaseStructure.xml"/>
+  </Includes>
+  <Defines>
+    <!-- ALLIED_REFINERY_LOCAL_UNPACK_TIME controls the original allied refinery unpack timing. | 盟军矿厂原有的展开时间定义。 -->
+    <Define name="ALLIED_REFINERY_LOCAL_UNPACK_TIME" value="4s"/>
+  </Defines>
+  <!-- Allied refinery object. The original SDK fields and XInclude fragments are preserved; only the wall-system modules are added. | 盟军矿厂对象。保留原版 SDK 字段与 XInclude 片段，仅加入围墙系统模块。 -->
+  <GameObject id="AlliedRefinery" inheritFrom="BaseStructure" SelectPortrait="Portrait_AlliedRefinery" ButtonImage="Button_AlliedRefinery_on" Side="Allies" EditorSorting="STRUCTURE" BuildTime="20" RefundValue="500" CommandSet="AlliedRefineryCommandSet" KindOf="+SUPPLY_GATHERING_CENTER +FS_MONEY_STORAGE +REFINERY +AUTO_RALLYPOINT +SKIRMISH_AI_CAN_BUILD_DURING_EMERGENCY_NO_INCOME" RadarPriority="STRUCTURE" PlacementViewAngle="315d" EnergyProduction="-50" ProductionQueueType="MAIN_STRUCTURE" BuildPlacementTypeFlag="MAIN_STRUCTURE" IsTrainable="false" EditorName="AlliedRefinery" Description="Desc:AlliedRefinery" TypeDescription="Type:AlliedRefinery">
+    <!-- Imports the original refinery fields located after its Behaviors block. Source: DATA:Allied/Structures/AlliedRefinery.xml | 导入原版矿厂 Behaviors 节点之后的字段。 来源：DATA:Allied/Structures/AlliedRefinery.xml -->
+    <xi:include href="DATA:Allied/Structures/AlliedRefinery.xml" xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:GameObject[@id='AlliedRefinery']/*[following-sibling::e:Behaviors])"/>
+    <Behaviors>
+      <!-- Imports the original refinery Behaviors from the game data. Source: DATA:Allied/Structures/AlliedRefinery.xml | 从游戏原始数据导入矿厂原有 Behaviors。 来源：DATA:Allied/Structures/AlliedRefinery.xml -->
+      <xi:include href="DATA:Allied/Structures/AlliedRefinery.xml" xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:GameObject[@id='AlliedRefinery']/e:Behaviors/*)"/>
+      <!-- Grants the refinery-ready upgrade after construction completes. | 矿厂建造完成后授予“矿厂就绪”升级。 -->
+      <GrantUpgradeCreate id="ModuleTag_WallRefineryReady" UpgradeToGrant="Red3AiEnhanceAlliedRefineryReady" GiveOnBuildComplete="true"/>
+      <!-- Creates the faction mine-perimeter wall when the perimeter upgrade is activated. | 激活外围围墙升级后，创建本阵营矿区外围围墙。 -->
+      <ObjectCreationUpgrade id="ModuleTag_MinePerimeter" UpgradeObject="Red3AiEnhanceAlliedMinePerimeterOCL">
+        <TriggeredBy>Red3AiEnhanceAlliedBuildPerimeter</TriggeredBy>
+      </ObjectCreationUpgrade>
+    </Behaviors>
+    <!-- Imports the original refinery fields located before its Behaviors block. Source: DATA:Allied/Structures/AlliedRefinery.xml | 导入原版矿厂 Behaviors 节点之前的字段。 来源：DATA:Allied/Structures/AlliedRefinery.xml -->
+    <xi:include href="DATA:Allied/Structures/AlliedRefinery.xml" xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:GameObject[@id='AlliedRefinery']/*[preceding-sibling::e:Behaviors])"/>
+  </GameObject>
+</AssetDeclaration>

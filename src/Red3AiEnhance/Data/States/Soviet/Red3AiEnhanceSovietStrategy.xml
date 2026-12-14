@@ -1,0 +1,260 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+  <Tags/>
+  <!-- SOVIET STRATEGY STATES -->
+  <!-- 苏联战略状态 -->
+  <!-- Faction-local micro managers used by this faction's BRUTAL attack states. -->
+  <!-- 本阵营 BRUTAL 攻击状态使用的阵营专属微操管理器。 -->
+  <!-- Definition: Red3AiEnhanceSovietMainAttackMicroManager -->
+  <!-- 定义：Red3AiEnhanceSovietMainAttackMicroManager -->
+  <AIMicroManagerData id="Red3AiEnhanceSovietMainAttackMicroManager" UpdateTime="0.5s" MaxTeamIdleTime="15s" MaxTeamIdleDistanceChange="50.0" MaxUnitIdleTime="10s" MaxUnitIdleDistanceChange="30.0" EnemySearchDistanceVisionMultiplier="1.8" MinTimeToKeepTempVisionRangeBonus="10s" SiegeWeaponBuffer="1.5" DodgeThreatsReactionTimeMin="0.5s" DodgeThreatsReactionTimeMax="0.5s" GatherTempVisionRangeBonus="1.5" RetreatTempVisionRangeBonus="1.5" MaxSecondaryDamageFraction="1.3" EngageHostileTargets="true" EngagePassiveTargets="true" EngageTacticalTarget="true" RetreatPowerAdvantage="0.65" RetreatMinDistanceFromBase="650.0" RetreatMinDistanceToFallback="350.0" AlphaStrikeTargetHealthPct="0.5" AlphaStrikeTargetTimeToKill="4.0" Crush="true" EnterGarrisons="true" EnterGarrisonableStructureDistance="150" EnterBaseDefensesWhenIdle="false" PullbackInjured="true" PullbackInjuredHealthPct="0.35" ReverseMove="true" DodgeThreats="true" UseSpecialPowers="true">
+    <RetreatBaseCriteria PreferredNotBaseTypes="CAPTURED" SortOrder="PREFER_CLOSEST"/>
+    <IgnoreTargets Rule="ANY" Include="TIME_BOMB"/>
+  </AIMicroManagerData>
+  <!-- Definition: Red3AiEnhanceSovietShockAttackMicroManager -->
+  <!-- 定义：Red3AiEnhanceSovietShockAttackMicroManager -->
+  <AIMicroManagerData id="Red3AiEnhanceSovietShockAttackMicroManager" UpdateTime="0.5s" MaxTeamIdleTime="15s" MaxTeamIdleDistanceChange="50.0" MaxUnitIdleTime="10s" MaxUnitIdleDistanceChange="30.0" EnemySearchDistanceVisionMultiplier="1.8" MinTimeToKeepTempVisionRangeBonus="10s" SiegeWeaponBuffer="1.5" DodgeThreatsReactionTimeMin="0.5s" DodgeThreatsReactionTimeMax="0.5s" GatherTempVisionRangeBonus="1.5" RetreatTempVisionRangeBonus="1.5" MaxSecondaryDamageFraction="1.3" EngageHostileTargets="true" EngagePassiveTargets="true" EngageTacticalTarget="true" RetreatPowerAdvantage="1.0" RetreatMinDistanceFromBase="650.0" RetreatMinDistanceToFallback="350.0" AlphaStrikeTargetHealthPct="0.75" AlphaStrikeTargetTimeToKill="10" Crush="true" EnterGarrisons="true" EnterGarrisonableStructureDistance="150" EnterBaseDefensesWhenIdle="false" PullbackInjured="true" PullbackInjuredHealthPct="0.35" ReverseMove="true" DodgeThreats="true" UseSpecialPowers="true" CrushPreference="0.25">
+    <RetreatBaseCriteria PreferredNotBaseTypes="CAPTURED" SortOrder="PREFER_CLOSEST"/>
+    <IgnoreTargets Rule="ANY" Include="TIME_BOMB"/>
+  </AIMicroManagerData>
+  <!-- BRUTAL expansion state; the Surveyor/Allied Miner/Refinery Egg and placement logic remain faction-specific. -->
+  <!-- BRUTAL 扩张状态；勘测车、盟军矿车、升阳矿厂核心及选址逻辑均按阵营保留。 -->
+  <!-- Definition: Red3AiEnhance_SovietSkirmishExpansion_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_SovietSkirmishExpansion_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_SovietSkirmishExpansion_BRUTAL" MaxRunningCopies="1">
+    <Heuristic>
+      <!-- Expansion is allowed only after the opening move is complete. -->
+      <!-- 只有开局行动完成后才允许扩张。 -->
+      <OpeningMoveHeuristic Complete="true"/>
+      <!-- Wait at least 45 seconds since the previous expansion attempt. -->
+      <!-- 距离上一次扩张至少等待 45 秒。 -->
+      <TimeSinceLastExpansionHeuristic Time="45s"/>
+      <!-- Do not expand while technology, factory or superweapon construction is active. -->
+      <!-- 当科技建筑、工厂或超级武器正在建造时，不启动扩张。 -->
+      <IsBuildingHeuristic KindOf="FS_TECHNOLOGY FS_FACTORY SUPER_WEAPON" PassIfBuilding="false"/>
+      <!-- Require no enemy within 600.0 of the relevant area. -->
+      <!-- 要求相关区域 600.0 距离范围内没有敌方单位。 -->
+      <EnemyNearbyHeuristic Distance="600.0" EnemyNearby="false"/>
+      <!-- Require all nearby resource nodes to be occupied before seeking farther expansion. -->
+      <!-- 要求附近矿点均已占用后，才继续寻找更远的扩张位置。 -->
+      <AllNearbyNodesFullHeuristic/>
+    </Heuristic>
+    <!-- Select an expansion location using the stock expansion heuristic. -->
+    <!-- 使用原版扩张启发式选择扩张位置。 -->
+    <TargetHeuristic TargetHeuristic="ExpansionHeuristic"/>
+    <!-- Use SimpleExpansion with a search distance of 140. -->
+    <!-- 使用 SimpleExpansion，扩张搜索距离为 140。 -->
+    <Tactic id="Expand" Tactic="SimpleExpansion" Distance="140">
+      <!-- Recruit combat protection for the expansion team and create one Surveyor. -->
+      <!-- 为扩张小队招募作战保护单位，并创建一辆苏联勘测车。 -->
+      <TeamTemplate MinUnits="1" MaxUnits="8" MinPowerAdvantage="1.0" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="AIRCRAFT SIEGE_WEAPON IGNORES_SELECT_ALL HARVESTER" Priority="STANDARD" ReleaseType="NEVER_RELEASE" AlwaysRecruit="false" MicroManager="ExpansionMicroManager">
+        <CreateUnits UnitName="SovietSurveyor" MinUnits="1" MaxUnits="1"/>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Soviet War Bear scouting. -->
+  <!-- 苏联战熊侦察。 -->
+  <!-- Definition: Red3AiEnhance_SovietSkirmishScout_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_SovietSkirmishScout_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_SovietSkirmishScout_BRUTAL" MaxTargets="1" MaxRunningCopies="1" CannotAttackTargetReaction="Ignore">
+    <Heuristic>
+      <TimerHeuristic StartTime="90s" EndTime="240s"/>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="500.0" EnemyNearby="false"/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestStructureHeuristic"/>
+    <Tactic id="Scout" Tactic="DefenseAvoidanceAttack" EndBehavior="DISBAND" UseAestheticsManager="false">
+      <TeamTemplate MinUnits="1" MaxUnits="1" RegisteredObjectSet="UNITS" AllowedLocomotorTypes="AMPHIBIOUS" Priority="LOW" ReleaseType="NEVER_RELEASE" AlwaysRecruit="false" SortByDistance="false" MicroManager="ScoutMicroManager">
+        <CreateUnits UnitName="SovietScoutInfantry" MinUnits="1" MaxUnits="1"/>
+        <ObjectFilter Rule="NONE">
+          <IncludeThing>SovietScoutInfantry</IncludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Soviet-only harassment and Bear Rush attack states. -->
+  <!-- 苏联专属骚扰与战熊快攻状态。 -->
+  <!-- Definition: Red3AiEnhance_SovietTerrorDroneHarassment_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_SovietTerrorDroneHarassment_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_SovietTerrorDroneHarassment_BRUTAL" MaxTargets="2">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="600.0" EnemyNearby="false"/>
+      <ObjectOfTypeExistsHeuristic PassIfExists="true">
+        <ObjectFilter Relationship="SAME_PLAYER" Rule="ANY">
+          <IncludeThing>SovietScoutVehicle</IncludeThing>
+        </ObjectFilter>
+      </ObjectOfTypeExistsHeuristic>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToSurfaceSurveyorHeuristic" Priority="30"/>
+    <TargetHeuristic TargetHeuristic="SafestToSurfaceHarvesterHeuristic" Priority="20"/>
+    <TargetHeuristic TargetHeuristic="SafestToSurfaceVehicleHeuristic" Priority="10"/>
+    <Tactic id="Harass" Tactic="DefenseAvoidanceAttack" EndBehavior="DISBAND" DisbandAfterRetreatTeamSize="999" UseAestheticsManager="false">
+      <TeamTemplate MinUnits="1" MaxUnits="1" MinPowerAdvantage="2.0" RegisteredObjectSet="INFANTRY" Priority="HIGH" ReleaseType="RELEASE_TO_PRIORITY" AlwaysRecruit="false" MicroManager="TerrorDroneMicroManager">
+        <ObjectFilter Rule="ANY">
+          <IncludeThing>SovietScoutVehicle</IncludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_SovietBearRush_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_SovietBearRush_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_SovietBearRush_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true"/>
+      <PathToTargetHeuristic PathExists="true" ObjectTypeToUseForTest="SovietScoutInfantry" LocomotorConditionToUseForTest="NORMAL"/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic" Priority="20"/>
+    <TargetHeuristic TargetHeuristic="ClosestGroundStructureHeuristic" Priority="10"/>
+    <Tactic id="BearRush" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="3">
+      <TeamTemplate MinUnits="15" MaxUnits="15" RegisteredObjectSet="INFANTRY" IncludeKindOf="CAN_ATTACK INFANTRY" ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS" Priority="HIGH" ReleaseType="NEVER_RELEASE" AlwaysRecruit="false" SortByDistance="true" MicroManager="FearlessMicroManager">
+        <ObjectFilter Rule="ANY">
+          <IncludeThing>SovietScoutInfantry</IncludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_SovietExpansion_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_SovietExpansion_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_SovietExpansion_BRUTAL" MaxRunningCopies="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true"/>
+      <TimeSinceLastExpansionHeuristic Time="45s"/>
+      <IncomeAdvantageHeuristic Value="1.0" Above="true"/>
+      <IsBuildingHeuristic KindOf="FS_TECHNOLOGY FS_FACTORY SUPER_WEAPON" PassIfBuilding="false"/>
+      <EnemyNearbyHeuristic Distance="600.0" EnemyNearby="false"/>
+      <AllNearbyNodesFullHeuristic/>
+      <ResourceNodeShareHeuristic PercentOfFairShare="100%" Above="false"/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ExpansionHeuristic"/>
+    <Tactic id="Expand" Tactic="SimpleExpansion" Distance="140">
+      <TeamTemplate MinUnits="1" MaxUnits="8" MinPowerAdvantage="1.0" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="AIRCRAFT SIEGE_WEAPON IGNORES_SELECT_ALL HARVESTER" Priority="STANDARD" ReleaseType="NEVER_RELEASE" AlwaysRecruit="false" MicroManager="ExpansionMicroManager">
+        <CreateUnits UnitName="SovietSurveyor" MinUnits="1" MaxUnits="1"/>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Commander attack states. Growing Attacks is shared by Oleg and Kenji; the Shock Specialist and Air Marshall states remain Soviet-specific. -->
+  <!-- 指挥官攻击状态。Growing Attacks 由欧列格和贤治共用；震撼专家与空军元帅状态仍为苏联专属。 -->
+  <!-- Definition: Red3AiEnhance_GrowingAttacks_Land_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_GrowingAttacks_Land_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_GrowingAttacks_Land_BRUTAL" MaxTargets="2">
+    <Heuristic>
+      <ConstantHeuristic/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ClosestLandSurfaceUnitHeuristic" Priority="20"/>
+    <TargetHeuristic TargetHeuristic="ClosestGroundStructureHeuristic" Priority="10"/>
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="14" MaxUnits="24" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS AIR" Priority="STANDARD" AlwaysRecruit="true" SortByDistance="false" MinPowerAdvantage="1.15" MicroManager="Red3AiEnhanceSovietMainAttackMicroManager">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_GrowingAttacks_Water_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_GrowingAttacks_Water_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_GrowingAttacks_Water_BRUTAL" MaxTargets="2">
+    <Heuristic>
+      <ConstantHeuristic/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="ClosestWaterSurfaceUnitHeuristic" Priority="20"/>
+    <TargetHeuristic TargetHeuristic="ClosestWaterStructureHeuristic" Priority="10"/>
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="8" MaxUnits="16" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="WATER AMPHIBIOUS AIR" Priority="STANDARD" AlwaysRecruit="true" SortByDistance="false" MinPowerAdvantage="1.15" MicroManager="Red3AiEnhanceSovietMainAttackMicroManager">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTAL" MaxTargets="5">
+    <Heuristic>
+      <ConstantHeuristic/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic" Priority="10"/>
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" EndBehavior="RAMPAGE" UseAestheticsManager="false" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="4" MaxUnits="8" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS" Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceSovietShockAttackMicroManager" MinPowerAdvantage="1.05"/>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTAL" MaxTargets="5">
+    <Heuristic>
+      <ConstantHeuristic/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToWaterStructureHeuristic" Priority="10"/>
+    <Tactic id="Attack" Tactic="DefenseAvoidanceAttack" EndBehavior="RAMPAGE" UseAestheticsManager="false" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="4" MaxUnits="8" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="AIRCRAFT IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="WATER AMPHIBIOUS" Priority="STANDARD" AlwaysRecruit="false" MicroManager="Red3AiEnhanceSovietShockAttackMicroManager" MinPowerAdvantage="1.05"/>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true"/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToGroundStructureHeuristic" Priority="20"/>
+    <TargetHeuristic TargetHeuristic="ClosestGroundStructureHeuristic_NonUnique" Priority="10"/>
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="14" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="LAND AMPHIBIOUS AIR" Priority="LOW" AlwaysRecruit="false" MicroManager="Red3AiEnhanceSovietMainAttackMicroManager" MinPowerAdvantage="1.15">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Definition: Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL -->
+  <!-- 定义：Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL -->
+  <AIStrategicStateDefinition id="Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL" MaxTargets="1">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true"/>
+    </Heuristic>
+    <TargetHeuristic TargetHeuristic="SafestToWaterStructureHeuristic" Priority="20"/>
+    <TargetHeuristic TargetHeuristic="ClosestWaterStructureHeuristic_NonUnique" Priority="10"/>
+    <Tactic id="Attack" Tactic="SimpleAttack" EndBehavior="RAMPAGE" DisbandAfterRetreatTeamSize="999">
+      <TeamTemplate MinUnits="10" MaxUnits="14" RegisteredObjectSet="SKIRMISH_AI_NORMAL_COMBAT_UNITS" IncludeKindOf="CAN_ATTACK" ExcludeKindOf="IGNORES_SELECT_ALL HARVESTER" AllowedLocomotorTypes="WATER AMPHIBIOUS AIR" Priority="LOW" AlwaysRecruit="false" MicroManager="Red3AiEnhanceSovietMainAttackMicroManager" MinPowerAdvantage="1.15">
+        <ObjectFilter Rule="ALL">
+          <ExcludeThing>AlliedFighterAircraft</ExcludeThing>
+          <ExcludeThing>AlliedAntiGroundAircraft</ExcludeThing>
+          <ExcludeThing>AlliedBomberAircraft</ExcludeThing>
+          <ExcludeThing>SovietFighterAircraft</ExcludeThing>
+          <ExcludeThing>SovietBomberAircraft</ExcludeThing>
+        </ObjectFilter>
+      </TeamTemplate>
+    </Tactic>
+  </AIStrategicStateDefinition>
+  <!-- Localized names for the custom Soviet attack states. -->
+  <!-- 苏联自定义攻击状态的本地化名称。 -->
+  <!-- Definition: Red3AiEnhance_GrowingAttacks_Land_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_GrowingAttacks_Land_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_GrowingAttacks_Land_BRUTALName" State="Red3AiEnhance_GrowingAttacks_Land_BRUTAL" Name="Red3AiEnhance_GrowingAttacks_Land_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_GrowingAttacks_Water_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_GrowingAttacks_Water_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_GrowingAttacks_Water_BRUTALName" State="Red3AiEnhance_GrowingAttacks_Water_BRUTAL" Name="Red3AiEnhance_GrowingAttacks_Water_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTALName" State="Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTAL" Name="Red3AiEnhance_ShockSpecialist_HitAndRun_Land_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTALName" State="Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTAL" Name="Red3AiEnhance_ShockSpecialist_HitAndRun_Water_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_AirMarshall_Attack_Land_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_AirMarshall_Attack_Land_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_AirMarshall_Attack_Land_BRUTALName" State="Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL" Name="Red3AiEnhance_AirMarshall_Attack_Land_BRUTAL"/>
+  <!-- Definition: Red3AiEnhance_AirMarshall_Attack_Water_BRUTALName -->
+  <!-- 定义：Red3AiEnhance_AirMarshall_Attack_Water_BRUTALName -->
+  <AIStrategicStateName id="Red3AiEnhance_AirMarshall_Attack_Water_BRUTALName" State="Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL" Name="Red3AiEnhance_AirMarshall_Attack_Water_BRUTAL"/>
+</AssetDeclaration>

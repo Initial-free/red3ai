@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset"
+                  xmlns:xai="uri:ea.com:eala:asset:instance"
+                  xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Tags />
+  <Includes>
+  <!-- Import the faction personality base instances used by this commander. -->
+  <!-- 引入本指挥官继承所需的阵营基础人格实例。 -->
+  <Include type="instance" source="../../Red3AiEnhanceFactionPersonalityBases.xml" />
+  </Includes>
+  <AIPersonalityDefinition
+      id="Red3AiEnhanceAlliedSpecialForces"
+      PersonalityType="Red3AiEnhanceAlliedSpecialForces"
+      inheritFrom="Red3AiEnhanceAlliedWallSkirmishBase"
+      SkirmishPersonality="true"
+      PersonalityUIName="Personality:Red3AiEnhanceAlliedSpecialForces"
+      CommanderPortrait="Lissette"
+      BuildTechEfficiencyThreshold="0.75"
+      BuildTechMinPowerAdvantage="1.0">
+
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedSpecialForces.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][following-sibling::e:StrategicState[@id='SpecialForces_MainAttack']])" />
+
+    <StrategicState id="SpecialForces_MainAttack" State="SpecialForces_MainAttack" Difficulty="MEDIUM HARD" />
+    <StrategicState id="Red3AiEnhance_SpecialForces_MainAttack_BRUTAL" State="Red3AiEnhance_SpecialForces_MainAttack_BRUTAL" Difficulty="BRUTAL" />
+
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedSpecialForces.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='SpecialForces_MainAttack']][following-sibling::e:StrategicState[@id='SpecialForces_WaterPatrol']])" />
+
+    <StrategicState id="SpecialForces_WaterPatrol" State="SpecialForces_WaterPatrol" Difficulty="MEDIUM HARD" />
+    <StrategicState id="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL" State="Red3AiEnhance_SpecialForces_WaterPatrol_BRUTAL" Difficulty="BRUTAL" />
+
+    <xi:include href="DATA:SkirmishAI/Personalities/AlliedSpecialForces.xml"
+      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)][preceding-sibling::e:StrategicState[@id='SpecialForces_WaterPatrol']])" />
+
+    <BuildState id="Red3AiEnhance_AlliedMinePerimeterBuildState" State="Red3AiEnhance_AlliedMinePerimeterBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedMainFrontWallBuildState" State="Red3AiEnhance_AlliedMainFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedExpansionFrontWallBuildState" State="Red3AiEnhance_AlliedExpansionFrontWallBuildState" Difficulty="BRUTAL" />
+    <BuildState id="Red3AiEnhance_AlliedWallRepairBuildState" State="Red3AiEnhance_AlliedWallRepairBuildState" Difficulty="BRUTAL" />
+
+    <SpecificUnitCap Unit="Red3AiEnhanceAlliedExpansionFrontWallConstruction" Cap="3" Difficulty="BRUTAL" />
+  </AIPersonalityDefinition>
+</AssetDeclaration>

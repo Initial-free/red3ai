@@ -1,32 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xi="http://www.w3.org/2001/XInclude">
+<AssetDeclaration xmlns="uri:ea.com:eala:asset"
+                  xmlns:xi="http://www.w3.org/2001/XInclude">
   <Tags></Tags>
+
   <Includes>
-    <Include type="instance" source="DATA:SkirmishAI/Personalities/BasePersonality.xml" />
+    <Include type="instance"
+             source="DATA:SkirmishAI/Personalities/BasePersonality.xml" />
   </Includes>
 
-  <!-- Import the SDK co-op behavior except the unkeyed resource multiplier list. -->
-  <AIPersonalityDefinition id="Red3AiEnhanceFairCoopBase" PersonalityType="Red3AiEnhanceFairCoopBase"
-    inheritFrom="BasePersonality" CoopPersonality="true"
-    AssaultBeaconRadius="250.0" HoldObjectBeaconRadius="250.0" HoldPositionBeaconRadius="250.0"
-    EmergencyManagerHandleNoIncomeAtDifficulty="EASY MEDIUM HARD BRUTAL"
-    EmergencyManagerHandleNoConyardAtDifficulty="EASY MEDIUM HARD BRUTAL"
-    EmergencyManagerHandleUnderAttackAtDifficulty="EASY MEDIUM HARD BRUTAL"
-    SkirmishTimeTillGreeting="1.5s">
-    <ResourceMultiplierCheat Percentage="100%" Difficulty="EASY MEDIUM HARD BRUTAL" />
-    <xi:include href="DATA:SkirmishAI/Personalities/CoopBasePersonality.xml"
-      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)])" />
-  </AIPersonalityDefinition>
+  <!-- 通用 FairCoop 基础人格 -->
+  <AIPersonalityDefinition
+      id="Red3AiEnhanceFairCoopBase"
+      PersonalityType="Red3AiEnhanceFairCoopBase"
+      inheritFrom="BasePersonality"
+      CoopPersonality="true"
+      AssaultBeaconRadius="250.0"
+      HoldObjectBeaconRadius="250.0"
+      HoldPositionBeaconRadius="250.0"
+      EmergencyManagerHandleNoIncomeAtDifficulty="EASY MEDIUM HARD BRUTAL"
+      EmergencyManagerHandleNoConyardAtDifficulty="EASY MEDIUM HARD BRUTAL"
+      EmergencyManagerHandleUnderAttackAtDifficulty="EASY MEDIUM HARD BRUTAL"
+      SkirmishTimeTillGreeting="1.5s">
 
-  <AIPersonalityDefinition id="Red3AiEnhanceSovietFairCoopBase" PersonalityType="Red3AiEnhanceSovietFairCoopBase"
-    inheritFrom="Red3AiEnhanceFairCoopBase">
-    <xi:include href="DATA:SkirmishAI/Personalities/SovietCoopBasePersonality.xml"
-      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)])" />
-  </AIPersonalityDefinition>
+    <ResourceMultiplierCheat
+        Percentage="100%"
+        Difficulty="EASY MEDIUM HARD BRUTAL" />
 
-  <AIPersonalityDefinition id="Red3AiEnhanceSovietFairCoopSkirmish" PersonalityType="Red3AiEnhanceSovietFairCoopSkirmish"
-    inheritFrom="Red3AiEnhanceSovietFairCoopBase" EmergencyManagerHandleConyardInDangerAtDifficulty="MEDIUM HARD BRUTAL">
-    <xi:include href="DATA:SkirmishAI/Personalities/SovietCoopBaseSkirmishPersonality.xml"
-      xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat or self::e:SpecificUnitCap[@Unit='SovietScoutInfantry'])])" />
+    <xi:include
+        href="DATA:SkirmishAI/Personalities/CoopBasePersonality.xml"
+        xpointer="xmlns(e=uri:ea.com:eala:asset) xpointer(/e:AssetDeclaration/e:AIPersonalityDefinition/*[not(self::e:ResourceMultiplierCheat)])" />
+
   </AIPersonalityDefinition>
 </AssetDeclaration>

@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+  <Tags/>
+  <!-- SOVIET WALL BUILD AND REPAIR STATES -->
+  <!-- 苏联围墙建造与维修状态 -->
+  <!-- Mine perimeter, main-front wall, expansion-front wall, and wall repair. Original IDs, thresholds, timers, and build commands are preserved. -->
+  <!-- 矿区外围墙、主阵地围墙、扩张前线围墙与围墙维修。保留原有 ID、资金阈值、计时器和建造命令。 -->
+  <!-- Definition: Red3AiEnhance_SovietMinePerimeterBuildState -->
+  <!-- 定义：Red3AiEnhance_SovietMinePerimeterBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietMinePerimeterBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="600" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="19s" ActiveTime="2s" CountFrom="AI_START"/>
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceSovietBuildPerimeter" Heuristic="UPGRADE_TECH"/>
+  </AIBuildStateDefinition>
+  <!-- Definition: Red3AiEnhance_SovietMainFrontWallBuildState -->
+  <!-- 定义：Red3AiEnhance_SovietMainFrontWallBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietMainFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="37s" ActiveTime="1s" CountFrom="AI_START"/>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE"/>
+      </EnemyNearbyHeuristic>
+      <ObjectOfTypeExistsHeuristic PassIfExists="false">
+        <ObjectFilter Relationship="SAME_PLAYER" Rule="ANY">
+          <IncludeThing>Red3AiEnhanceSovietMainFrontWallConstruction</IncludeThing>
+          <IncludeThing>Red3AiEnhanceSovietMainFrontWall</IncludeThing>
+          <IncludeThing>Red3AiEnhanceSovietMainFrontWallGap</IncludeThing>
+        </ObjectFilter>
+      </ObjectOfTypeExistsHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceSovietMainFrontWallConstruction" Heuristic="BUILD_TEST"/>
+  </AIBuildStateDefinition>
+  <!-- Definition: Red3AiEnhance_SovietExpansionFrontWallBuildState -->
+  <!-- 定义：Red3AiEnhance_SovietExpansionFrontWallBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietExpansionFrontWallBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="400" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="43s" ActiveTime="1s" CountFrom="AI_START"/>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="420" EnemyNearby="true" MinEnemyValue="600">
+        <EnemyFilter Relationship="ENEMIES" Rule="ALL" Include="CAN_ATTACK" Exclude="AIRCRAFT SHIP STRUCTURE"/>
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="Red3AiEnhanceSovietExpansionFrontWallConstruction" Heuristic="BUILD_TEST"/>
+  </AIBuildStateDefinition>
+  <!-- Definition: Red3AiEnhance_SovietWallRepairBuildState -->
+  <!-- 定义：Red3AiEnhance_SovietWallRepairBuildState -->
+  <AIBuildStateDefinition id="Red3AiEnhance_SovietWallRepairBuildState">
+    <Heuristic>
+      <MoneyHeuristic Money="200" Account="0" Above="true"/>
+      <IntervalHeuristic IntervalTime="23s" ActiveTime="2s" CountFrom="AI_START"/>
+    </Heuristic>
+    <BuildEntry Upgrade="Red3AiEnhanceSovietRepairSegmentWall" Heuristic="UPGRADE_TECH"/>
+    <BuildEntry Upgrade="Red3AiEnhanceSovietRepairCornerWall" Heuristic="UPGRADE_TECH"/>
+    <BuildEntry Upgrade="Red3AiEnhanceSovietRepairMainFrontWall" Heuristic="UPGRADE_TECH"/>
+    <BuildEntry Upgrade="Red3AiEnhanceSovietRepairExpansionFrontWall" Heuristic="UPGRADE_TECH"/>
+  </AIBuildStateDefinition>
+</AssetDeclaration>

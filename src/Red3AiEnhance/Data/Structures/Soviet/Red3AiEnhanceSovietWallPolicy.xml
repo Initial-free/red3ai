@@ -1,0 +1,1059 @@
+
+<?xml version='1.0' encoding='UTF-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xai="uri:ea.com:eala:asset:instance" xmlns:xi="http://www.w3.org/2001/XInclude">
+
+  <Tags/>
+
+  <!-- ===================================================== -->
+  <!-- 文件依赖                                               -->
+  <!-- ===================================================== -->
+  <Includes>
+    <!-- 加载游戏全局定义 -->
+    <Include type="all" source="DATA:GlobalData/GlobalDefines.xml"/>
+
+    <!-- 加载基础建筑对象 -->
+    <Include type="instance" source="DATA:BaseObjects/BaseStructure.xml"/>
+
+    <!-- 加载苏联原版转角围墙对象 -->
+    <Include type="instance" source="DATA:Soviet/Structures/SovietWallPiece.xml"/>
+
+    <!-- 加载苏联原版直线围墙段对象 -->
+    <Include type="instance" source="DATA:Soviet/Structures/SovietWallSegmentPiece.xml"/>
+  </Includes>
+
+  <!-- ===================================================== -->
+  <!-- 苏联矿厂外围围墙布局                                   -->
+  <!-- ===================================================== -->
+
+  <!--
+    矿厂外围围墙的布局说明：
+
+    1. +X 方向朝向矿点。
+    2. 通过多个坐标生成矿厂外围围墙放置标记。
+    3. 使用独立的转角墙标记处理四个角落。
+    4. 使用直线墙段标记处理外围边缘。
+    5. 通过不同的 OrientationOffset 控制墙段方向。
+
+    注意：
+    当前坐标及方向参数保持原始设置，不在本次注释整理中修改。
+  -->
+
+  <ObjectCreationList id="Red3AiEnhanceSovietMinePerimeterOCL">
+
+    <!-- 左上角转角墙 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-90" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietCornerWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 右上角转角墙 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="210" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietCornerWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- ================= 上侧横向围墙 ================= -->
+
+    <!-- 上侧第一段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-60" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 上侧第二段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-30" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 上侧第三段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="0" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 上侧第四段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="30" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 上侧第五段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="60" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 上侧第六段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="90" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 上侧第七段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="120" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 上侧第八段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="150" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 上侧第九段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="180" y="-75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- ================= 下侧横向围墙 ================= -->
+
+    <!-- 右下角转角墙 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="210" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietCornerWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 左下角转角墙 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-90" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietCornerWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 下侧第一段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-60" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 下侧第二段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-30" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 下侧第三段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="0" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 下侧第四段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="30" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 下侧第五段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="120" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 下侧第六段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="150" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 下侧第七段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="180" y="75" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- ================= 左侧纵向围墙 ================= -->
+
+    <!-- 左侧第一段：修改前为 90d，现在为 0d -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-90" y="-45" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 左侧第二段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-90" y="-15" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 左侧第三段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-90" y="15" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 左侧第四段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-90" y="45" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- ================= 右侧纵向围墙 ================= -->
+
+    <!-- 右侧第一段：修改前为 90d，现在为 0d -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="210" y="-45" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 右侧第二段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="210" y="-15" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 右侧第三段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="210" y="15" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 右侧第四段 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="210" y="45" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 主基地前线围墙两侧翼段布局                             -->
+  <!-- ===================================================== -->
+
+  <!--
+    主基地前线围墙施工完成后，使用此 OCL 生成两侧翼段。
+    四个位置分别位于主墙中心左右两侧。
+  -->
+
+  <ObjectCreationList id="Red3AiEnhanceSovietFrontWallWingsOCL">
+
+    <!-- 左侧第一段翼墙 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-60" y="0" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 左侧第二段翼墙 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="-30" y="0" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 右侧第一段翼墙 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="30" y="0" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+    <!-- 右侧第二段翼墙 -->
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER OFFSET_IN_LOCAL_SPACE" OrientationOffset="0d">
+      <Offset x="60" y="0" z="0"/>
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 围墙基础标记对象                                       -->
+  <!-- ===================================================== -->
+
+  <!--
+    所有临时围墙标记对象的基础模板。
+
+    该对象本身不是实际围墙。
+    它主要用于提供统一的建筑属性和死亡处理行为。
+    缺口标记、放置标记和重试标记均继承此对象。
+  -->
+
+  <GameObject id="Red3AiEnhanceSovietWallMarker" inheritFrom="BaseStructure" Side="Soviet" KindOf="STRUCTURE IMMOBILE NO_COLLIDE NOT_AUTOACQUIRABLE UNATTACKABLE IGNORE_FOR_VICTORY" CampnessValue="0" RadarPriority="NOT_ON_RADAR" RefundValue="0">
+
+    <Behaviors>
+
+      <!-- 标记对象被销毁时执行普通死亡处理 -->
+      <DestroyDie id="ModuleTag_DestroyDie">
+        <DieMuxData DeathTypes="ALL"/>
+      </DestroyDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 苏联直线围墙实体                                       -->
+  <!-- ===================================================== -->
+
+  <!--
+    实际的直线围墙段。
+
+    继承原版苏联直线围墙对象。
+    使用 WallBuilderBehavior 处理墙体连接。
+    墙体死亡且符合条件时生成缺口标记。
+  -->
+
+  <GameObject id="Red3AiEnhanceSovietSegmentWall" inheritFrom="SovietWallSegmentPiece" EditorName="Red3AiEnhanceSovietSegmentWall" RefundValue="0">
+
+    <Behaviors>
+
+      <!-- 处理直线围墙与其他墙体标记的连接 -->
+      <WallBuilderBehavior id="ModuleTag_WallBuilder" xai:joinAction="Replace" MaxNumSegments="0" StartInSecondaryModel="true">
+
+        <!-- 只筛选同一玩家拥有的指定围墙标记 -->
+        <ConnectingObjectFilter Rule="ANY" Relationship="SAME_PLAYER">
+          <IncludeThing>Red3AiEnhanceSovietWallMarker</IncludeThing>
+        </ConnectingObjectFilter>
+
+      </WallBuilderBehavior>
+
+      <!-- 墙体死亡后生成缺口标记 -->
+      <CreateObjectDie id="ModuleTag_RecordWallGap" CreationList="Red3AiEnhanceSovietSegmentWallGapOCL">
+        <DieMuxData DeathTypes="ALL" DeathTypesForbidden="SUICIDED PRODUCTION_CANCELLED" ExemptStatus="SOLD UNDER_CONSTRUCTION"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 直线围墙缺口标记生成                                   -->
+  <!-- ===================================================== -->
+
+  <!-- 在直线围墙缺失的位置生成临时缺口对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietSegmentWallGapOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietSegmentWallGap</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 直线围墙放置标记生成                                   -->
+  <!-- ===================================================== -->
+
+  <!-- 生成尝试放置直线围墙的临时对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietSegmentWallPlacementOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacement</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 直线围墙缺口对象                                       -->
+  <!-- ===================================================== -->
+
+  <!--
+    直线围墙被破坏后生成的临时缺口对象。
+
+    1. 使用生产更新模块提供队列能力。
+    2. 存活时间为 180 秒。
+    3. 收到修复升级后，触发直线围墙放置 OCL。
+  -->
+
+  <GameObject id="Red3AiEnhanceSovietSegmentWallGap" inheritFrom="Red3AiEnhanceSovietWallMarker" CommandSet="Red3AiEnhanceSovietSegmentWallGapCommands">
+
+    <Behaviors>
+
+      <!-- 缺口对象的生产更新模块，最大队列数量为 1 -->
+      <ProductionUpdate id="ModuleTag_ProductionUpdate" Type="OTHER_STRUCTURE" MaxQueueEntries="1"/>
+
+      <!-- 缺口对象存活 180 秒后自动消失 -->
+      <LifetimeUpdate id="ModuleTag_GapExpiry" MinLifetime="180s" MaxLifetime="180s"/>
+
+      <!-- 收到直线围墙修复升级后，重新生成放置标记 -->
+      <ObjectCreationUpgrade id="ModuleTag_TryRepair" UpgradeObject="Red3AiEnhanceSovietSegmentWallPlacementOCL">
+        <TriggeredBy>Red3AiEnhanceSovietRepairSegmentWall</TriggeredBy>
+      </ObjectCreationUpgrade>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 直线围墙第一次放置                                     -->
+  <!-- ===================================================== -->
+
+  <!--
+    直线围墙的临时放置对象。
+
+    获得放置升级后，尝试将自身替换成实际直线围墙。
+    如果 20 秒后仍然淡出，则生成第一次重试对象。
+  -->
+
+  <GameObject id="Red3AiEnhanceSovietSegmentWallPlacement" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 授予尝试放置围墙所需的升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 通过建造辅助检查后，将临时对象替换为实际直线围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietSegmentWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 临时放置对象存活 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+      <!-- 第一次放置失败或淡出后，生成第一次重试对象 -->
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceSovietSegmentWallPlacementRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 直线围墙第一次重试对象                                 -->
+  <!-- ===================================================== -->
+
+  <!-- 第一次放置尝试结束后生成的中间重试对象 -->
+  <GameObject id="Red3AiEnhanceSovietSegmentWallPlacementRetry" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 再次授予围墙放置升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 再次尝试将临时对象替换为实际直线围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietSegmentWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 第二次尝试等待 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+      <!-- 第二次尝试结束后，生成最后一次重试对象 -->
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceSovietSegmentWallPlacementLastRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- 生成直线围墙第一次重试对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietSegmentWallPlacementRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacementRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 直线围墙最后一次重试对象                               -->
+  <!-- ===================================================== -->
+
+  <!--
+    直线围墙的最后一次重试对象。
+
+    再次尝试将自身替换成实际墙段。
+    此对象不再创建下一轮重试对象。
+  -->
+
+  <GameObject id="Red3AiEnhanceSovietSegmentWallPlacementLastRetry" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 授予最后一次围墙放置升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 最后一次尝试放置实际直线围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietSegmentWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 最后一次重试对象存活 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- 生成直线围墙最后一次重试对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietSegmentWallPlacementLastRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietSegmentWallPlacementLastRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 苏联转角围墙实体                                       -->
+  <!-- ===================================================== -->
+
+  <!--
+    实际的苏联转角围墙。
+
+    继承原版苏联转角围墙对象。
+    使用 WallBuilderBehavior 处理转角墙的连接。
+    墙体死亡后生成转角墙缺口标记。
+  -->
+
+  <GameObject id="Red3AiEnhanceSovietCornerWall" inheritFrom="SovietWallPiece" EditorName="Red3AiEnhanceSovietCornerWall" RefundValue="0">
+
+    <Behaviors>
+
+      <!-- 转角围墙的连接行为 -->
+      <WallBuilderBehavior id="ModuleTag_WallBuilder" xai:joinAction="Remove"/>
+
+      <!-- 转角围墙死亡后生成缺口标记 -->
+      <CreateObjectDie id="ModuleTag_RecordWallGap" CreationList="Red3AiEnhanceSovietCornerWallGapOCL">
+        <DieMuxData DeathTypes="ALL" DeathTypesForbidden="SUICIDED PRODUCTION_CANCELLED" ExemptStatus="SOLD UNDER_CONSTRUCTION"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 转角围墙缺口标记生成                                   -->
+  <!-- ===================================================== -->
+
+  <!-- 在转角围墙缺失的位置生成临时缺口对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietCornerWallGapOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietCornerWallGap</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- 生成转角围墙放置标记 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietCornerWallPlacementOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietCornerWallPlacement</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 转角围墙缺口对象                                       -->
+  <!-- ===================================================== -->
+
+  <!--
+    转角围墙被破坏后生成的临时缺口对象。
+
+    收到转角围墙修复升级后，触发转角围墙放置流程。
+  -->
+
+  <GameObject id="Red3AiEnhanceSovietCornerWallGap" inheritFrom="Red3AiEnhanceSovietWallMarker" CommandSet="Red3AiEnhanceSovietCornerWallGapCommands">
+
+    <Behaviors>
+
+      <!-- 缺口对象的生产更新模块 -->
+      <ProductionUpdate id="ModuleTag_ProductionUpdate" Type="OTHER_STRUCTURE" MaxQueueEntries="1"/>
+
+      <!-- 缺口对象存活 180 秒 -->
+      <LifetimeUpdate id="ModuleTag_GapExpiry" MinLifetime="180s" MaxLifetime="180s"/>
+
+      <!-- 收到转角围墙修复升级后，生成放置标记 -->
+      <ObjectCreationUpgrade id="ModuleTag_TryRepair" UpgradeObject="Red3AiEnhanceSovietCornerWallPlacementOCL">
+        <TriggeredBy>Red3AiEnhanceSovietRepairCornerWall</TriggeredBy>
+      </ObjectCreationUpgrade>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 转角围墙第一次放置                                     -->
+  <!-- ===================================================== -->
+
+  <!-- 转角围墙的临时放置对象 -->
+  <GameObject id="Red3AiEnhanceSovietCornerWallPlacement" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 授予转角围墙放置升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 尝试将临时对象替换为实际转角围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietCornerWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 第一次放置等待 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+      <!-- 第一次放置结束后，生成第一次重试对象 -->
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceSovietCornerWallPlacementRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 转角围墙第一次重试                                     -->
+  <!-- ===================================================== -->
+
+  <GameObject id="Red3AiEnhanceSovietCornerWallPlacementRetry" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 再次授予转角围墙放置升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 再次尝试放置转角围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietCornerWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 第二次尝试等待 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+      <!-- 第二次尝试结束后，生成最后一次重试对象 -->
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceSovietCornerWallPlacementLastRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- 生成转角围墙第一次重试对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietCornerWallPlacementRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietCornerWallPlacementRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 转角围墙最后一次重试                                   -->
+  <!-- ===================================================== -->
+
+  <GameObject id="Red3AiEnhanceSovietCornerWallPlacementLastRetry" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 授予最后一次转角围墙放置升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 最后一次尝试放置转角围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietCornerWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 最后一次重试对象存活 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- 生成转角围墙最后一次重试对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietCornerWallPlacementLastRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietCornerWallPlacementLastRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 苏联主基地前线围墙                                     -->
+  <!-- ===================================================== -->
+
+  <!--
+    主基地前线实际围墙对象。
+
+    继承原版苏联直线围墙段。
+    使用与普通直线墙类似的连接方式。
+    被摧毁后会生成独立的主基地前线缺口标记。
+  -->
+
+  <GameObject id="Red3AiEnhanceSovietMainFrontWall" inheritFrom="SovietWallSegmentPiece" EditorName="Red3AiEnhanceSovietMainFrontWall" RefundValue="0">
+
+    <Behaviors>
+
+      <!-- 主基地前线围墙的连接行为 -->
+      <WallBuilderBehavior id="ModuleTag_WallBuilder" xai:joinAction="Replace" MaxNumSegments="0" StartInSecondaryModel="true">
+
+        <!-- 允许与同一玩家的基础围墙标记连接 -->
+        <ConnectingObjectFilter Rule="ANY" Relationship="SAME_PLAYER">
+          <IncludeThing>Red3AiEnhanceSovietWallMarker</IncludeThing>
+        </ConnectingObjectFilter>
+
+      </WallBuilderBehavior>
+
+      <!-- 主基地前线围墙死亡后生成缺口标记 -->
+      <CreateObjectDie id="ModuleTag_RecordWallGap" CreationList="Red3AiEnhanceSovietMainFrontWallGapOCL">
+        <DieMuxData DeathTypes="ALL" DeathTypesForbidden="SUICIDED PRODUCTION_CANCELLED" ExemptStatus="SOLD UNDER_CONSTRUCTION"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 主基地前线围墙缺口标记                                 -->
+  <!-- ===================================================== -->
+
+  <!-- 在主基地前线围墙缺失的位置生成缺口对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietMainFrontWallGapOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietMainFrontWallGap</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- 生成主基地前线围墙放置标记 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietMainFrontWallPlacementOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietMainFrontWallPlacement</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 主基地前线围墙缺口对象                                 -->
+  <!-- ===================================================== -->
+
+  <!-- 主基地前线围墙被破坏后生成的临时缺口对象 -->
+  <GameObject id="Red3AiEnhanceSovietMainFrontWallGap" inheritFrom="Red3AiEnhanceSovietWallMarker" CommandSet="Red3AiEnhanceSovietMainFrontWallGapCommands">
+
+    <Behaviors>
+
+      <!-- 缺口对象的生产更新模块 -->
+      <ProductionUpdate id="ModuleTag_ProductionUpdate" Type="OTHER_STRUCTURE" MaxQueueEntries="1"/>
+
+      <!-- 缺口对象存活 180 秒 -->
+      <LifetimeUpdate id="ModuleTag_GapExpiry" MinLifetime="180s" MaxLifetime="180s"/>
+
+      <!-- 收到主基地前线围墙修复升级后，生成放置标记 -->
+      <ObjectCreationUpgrade id="ModuleTag_TryRepair" UpgradeObject="Red3AiEnhanceSovietMainFrontWallPlacementOCL">
+        <TriggeredBy>Red3AiEnhanceSovietRepairMainFrontWall</TriggeredBy>
+      </ObjectCreationUpgrade>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 主基地前线围墙第一次放置                               -->
+  <!-- ===================================================== -->
+
+  <GameObject id="Red3AiEnhanceSovietMainFrontWallPlacement" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 授予主基地前线围墙放置升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 尝试将临时对象替换为主基地前线围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietMainFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 第一次放置等待 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+      <!-- 第一次放置结束后生成重试对象 -->
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceSovietMainFrontWallPlacementRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 主基地前线围墙第一次重试                               -->
+  <!-- ===================================================== -->
+
+  <GameObject id="Red3AiEnhanceSovietMainFrontWallPlacementRetry" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 再次授予围墙放置升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 再次尝试放置主基地前线围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietMainFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 第二次尝试等待 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+      <!-- 第二次尝试结束后生成最后一次重试对象 -->
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceSovietMainFrontWallPlacementLastRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- 生成主基地前线围墙第一次重试对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietMainFrontWallPlacementRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietMainFrontWallPlacementRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 主基地前线围墙最后一次重试                             -->
+  <!-- ===================================================== -->
+
+  <GameObject id="Red3AiEnhanceSovietMainFrontWallPlacementLastRetry" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 授予最后一次围墙放置升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 最后一次尝试放置主基地前线围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietMainFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 最后一次重试对象存活 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- 生成主基地前线围墙最后一次重试对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietMainFrontWallPlacementLastRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietMainFrontWallPlacementLastRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 主基地前线围墙施工对象                                 -->
+  <!-- ===================================================== -->
+
+  <!--
+    主基地前线围墙的施工阶段对象。
+
+    建造费用：50 矿石。
+    建造位置：基地前线。
+    允许位置调整次数：2。
+    附加旋转角度：90 度。
+
+    施工完成后：
+    1. 授予部署两侧翼段的升级。
+    2. 触发 FrontWallWingsOCL。
+    3. 在主墙两侧生成四个直线围墙放置标记。
+  -->
+
+  <GameObject id="Red3AiEnhanceSovietMainFrontWallConstruction" inheritFrom="Red3AiEnhanceSovietMainFrontWall" EditorName="Red3AiEnhanceSovietMainFrontWallConstruction">
+
+    <!-- 主基地前线围墙建造费用 -->
+    <ObjectResourceInfo xai:joinAction="Replace">
+      <BuildCost Account="=$ACCOUNT_ORE" Amount="50"/>
+    </ObjectResourceInfo>
+
+    <!-- 主基地前线围墙的 AI 建造位置选择规则 -->
+    <SkirmishAIInformation BaseBuildingLocation="FRONT" BaseBuildingMaxNudges="2" AdditionalRotation="90d">
+
+      <!-- 选择符合主基地、陆地中心和敌人进入基地条件的建造位置 -->
+      <ConstructionBaseSelectionCriteria RequiredBaseTypes="MAIN_BASE LAND_CENTERED ENEMIES_IN_BASE" ExcludedBaseTypes="NO_BUILD_RADIUS" PreferredBaseTypes="UNDER_ATTACK" SortOrder="PREFER_MOST_RECENTLY_ATTACKED"/>
+
+    </SkirmishAIInformation>
+
+    <Behaviors>
+
+      <!-- 主基地前线围墙施工完成后，授予两侧翼段部署升级 -->
+      <GrantUpgradeCreate id="ModuleTag_WallWingsReady" UpgradeToGrant="Red3AiEnhanceSovietDeployWallWings" GiveOnBuildComplete="true"/>
+
+      <!-- 收到部署升级后，生成两侧翼段的放置标记 -->
+      <ObjectCreationUpgrade id="ModuleTag_DeployWallWings" UpgradeObject="Red3AiEnhanceSovietFrontWallWingsOCL">
+        <TriggeredBy>Red3AiEnhanceSovietDeployWallWings</TriggeredBy>
+      </ObjectCreationUpgrade>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 苏联扩张基地前线围墙                                   -->
+  <!-- ===================================================== -->
+
+  <!--
+    扩张基地使用独立的前线围墙对象。
+
+    它与主基地前线围墙具有独立的对象 ID、
+    独立的缺口检测对象和独立的修复流程。
+  -->
+
+  <GameObject id="Red3AiEnhanceSovietExpansionFrontWall" inheritFrom="SovietWallSegmentPiece" EditorName="Red3AiEnhanceSovietExpansionFrontWall" RefundValue="0">
+
+    <Behaviors>
+
+      <!-- 扩张基地前线围墙的连接行为 -->
+      <WallBuilderBehavior id="ModuleTag_WallBuilder" xai:joinAction="Replace" MaxNumSegments="0" StartInSecondaryModel="true">
+
+        <!-- 允许与同一玩家的基础围墙标记连接 -->
+        <ConnectingObjectFilter Rule="ANY" Relationship="SAME_PLAYER">
+          <IncludeThing>Red3AiEnhanceSovietWallMarker</IncludeThing>
+        </ConnectingObjectFilter>
+
+      </WallBuilderBehavior>
+
+      <!-- 扩张基地前线围墙死亡后生成缺口标记 -->
+      <CreateObjectDie id="ModuleTag_RecordWallGap" CreationList="Red3AiEnhanceSovietExpansionFrontWallGapOCL">
+        <DieMuxData DeathTypes="ALL" DeathTypesForbidden="SUICIDED PRODUCTION_CANCELLED" ExemptStatus="SOLD UNDER_CONSTRUCTION"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 扩张基地前线围墙缺口标记                               -->
+  <!-- ===================================================== -->
+
+  <!-- 在扩张基地前线围墙缺失的位置生成缺口对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietExpansionFrontWallGapOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietExpansionFrontWallGap</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- 生成扩张基地前线围墙放置标记 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietExpansionFrontWallPlacementOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietExpansionFrontWallPlacement</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 扩张基地前线围墙缺口对象                               -->
+  <!-- ===================================================== -->
+
+  <GameObject id="Red3AiEnhanceSovietExpansionFrontWallGap" inheritFrom="Red3AiEnhanceSovietWallMarker" CommandSet="Red3AiEnhanceSovietExpansionFrontWallGapCommands">
+
+    <Behaviors>
+
+      <!-- 缺口对象的生产更新模块 -->
+      <ProductionUpdate id="ModuleTag_ProductionUpdate" Type="OTHER_STRUCTURE" MaxQueueEntries="1"/>
+
+      <!-- 缺口对象存活 180 秒 -->
+      <LifetimeUpdate id="ModuleTag_GapExpiry" MinLifetime="180s" MaxLifetime="180s"/>
+
+      <!-- 收到扩张基地围墙修复升级后，生成放置标记 -->
+      <ObjectCreationUpgrade id="ModuleTag_TryRepair" UpgradeObject="Red3AiEnhanceSovietExpansionFrontWallPlacementOCL">
+        <TriggeredBy>Red3AiEnhanceSovietRepairExpansionFrontWall</TriggeredBy>
+      </ObjectCreationUpgrade>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 扩张基地前线围墙第一次放置                             -->
+  <!-- ===================================================== -->
+
+  <GameObject id="Red3AiEnhanceSovietExpansionFrontWallPlacement" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 授予扩张基地前线围墙放置升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 尝试将临时对象替换为扩张基地前线围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietExpansionFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 第一次放置等待 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+      <!-- 第一次放置结束后生成第一次重试对象 -->
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceSovietExpansionFrontWallPlacementRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- ===================================================== -->
+  <!-- 扩张基地前线围墙第一次重试                             -->
+  <!-- ===================================================== -->
+
+  <GameObject id="Red3AiEnhanceSovietExpansionFrontWallPlacementRetry" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 再次授予围墙放置升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 再次尝试放置扩张基地前线围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietExpansionFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 第二次尝试等待 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+      <!-- 第二次尝试结束后生成最后一次重试对象 -->
+      <CreateObjectDie id="ModuleTag_RetryPlacement" CreationList="Red3AiEnhanceSovietExpansionFrontWallPlacementLastRetryOCL">
+        <DieMuxData DeathTypes="FADED"/>
+      </CreateObjectDie>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- 生成扩张基地前线围墙第一次重试对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietExpansionFrontWallPlacementRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietExpansionFrontWallPlacementRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 扩张基地前线围墙最后一次重试                           -->
+  <!-- ===================================================== -->
+
+  <GameObject id="Red3AiEnhanceSovietExpansionFrontWallPlacementLastRetry" inheritFrom="Red3AiEnhanceSovietWallMarker">
+
+    <Behaviors>
+
+      <!-- 授予最后一次围墙放置升级 -->
+      <GrantUpgradeCreate id="ModuleTag_TryPlacement" UpgradeToGrant="Red3AiEnhanceSovietPlaceWall"/>
+
+      <!-- 最后一次尝试放置扩张基地前线围墙 -->
+      <ReplaceSelfUpgrade id="ModuleTag_PlaceWall" Options="CHECK_BUILD_ASSISTANT">
+        <TriggeredBy>Red3AiEnhanceSovietPlaceWall</TriggeredBy>
+        <ReplacementTemplate>Red3AiEnhanceSovietExpansionFrontWall</ReplacementTemplate>
+      </ReplaceSelfUpgrade>
+
+      <!-- 最后一次重试对象存活 20 秒 -->
+      <LifetimeUpdate id="ModuleTag_PlacementExpiry" MinLifetime="20s" MaxLifetime="20s" DeathType="FADED"/>
+
+    </Behaviors>
+  </GameObject>
+
+  <!-- 生成扩张基地前线围墙最后一次重试对象 -->
+  <ObjectCreationList id="Red3AiEnhanceSovietExpansionFrontWallPlacementLastRetryOCL">
+    <CreateObject Disposition="CLAMP_TO_GROUND" Options="ORIENT_IN_PRIMARY_DIRECTION REQUIRES_LIVE_PLAYER" OrientationOffset="0d">
+      <CreateObject>Red3AiEnhanceSovietExpansionFrontWallPlacementLastRetry</CreateObject>
+    </CreateObject>
+  </ObjectCreationList>
+
+  <!-- ===================================================== -->
+  <!-- 扩张基地前线围墙施工对象                               -->
+  <!-- ===================================================== -->
+
+  <!--
+    扩张基地前线围墙的施工阶段对象。
+
+    建造费用：50 矿石。
+    建造位置：基地前线。
+    允许位置调整次数：2。
+    附加旋转角度：90 度。
+    同时存在数量限制：3。
+
+    与主基地版本不同：
+    此对象没有配置施工完成后自动生成两侧翼段的行为。
+  -->
+
+  <GameObject id="Red3AiEnhanceSovietExpansionFrontWallConstruction" inheritFrom="Red3AiEnhanceSovietExpansionFrontWall" EditorName="Red3AiEnhanceSovietExpansionFrontWallConstruction" MaxSimultaneousOfType="3">
+
+    <!-- 扩张基地前线围墙建造费用 -->
+    <ObjectResourceInfo xai:joinAction="Replace">
+      <BuildCost Account="=$ACCOUNT_ORE" Amount="50"/>
+    </ObjectResourceInfo>
+
+    <!-- 扩张基地前线围墙的 AI 建造位置选择规则 -->
+    <SkirmishAIInformation BaseBuildingLocation="FRONT" BaseBuildingMaxNudges="2" AdditionalRotation="90d">
+
+      <!-- 选择符合扩张基地、陆地中心和敌人进入基地条件的建造位置 -->
+      <ConstructionBaseSelectionCriteria RequiredBaseTypes="EXPANSION LAND_CENTERED ENEMIES_IN_BASE" ExcludedBaseTypes="NO_BUILD_RADIUS" PreferredBaseTypes="UNDER_ATTACK" SortOrder="PREFER_MOST_RECENTLY_ATTACKED"/>
+
+    </SkirmishAIInformation>
+
+    <!-- 扩张基地施工对象没有额外的翼段部署行为 -->
+
+  </GameObject>
+
+</AssetDeclaration>

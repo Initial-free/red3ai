@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+  <Tags/>
+  <!-- ALLIED COUNTER-PRODUCTION STATES -->
+  <!-- 盟军反制生产状态 -->
+  <!-- The inherited Allied faction personality continues to supply the stock opening/build-order logic. This file adds the Mod BRUTAL response states only. -->
+  <!-- 盟军阵营基础人格继续提供原版开局与建造流程；本文件只增加 Mod 的 BRUTAL 反制生产状态。 -->
+  <!-- Definition: Red3AiEnhance_AlliedAirResponse -->
+  <!-- 定义：Red3AiEnhance_AlliedAirResponse -->
+  <AIBuildStateDefinition id="Red3AiEnhance_AlliedAirResponse">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="650.0" MinEnemyValue="900">
+        <EnemyFilter Rule="ALL" Relationship="ENEMIES" Include="AIRCRAFT CAN_ATTACK" Exclude="DRONE"/>
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="AlliedAntiAirVehicleTech1" Heuristic="BEST_UNIT_EXPECTED"/>
+    <BuildEntry Build="AlliedFighterAircraft" Heuristic="BEST_UNIT_EXPECTED"/>
+    <BuildEntry Build="AlliedAntiAirShip" Heuristic="BEST_UNIT_EXPECTED"/>
+  </AIBuildStateDefinition>
+  <!-- Definition: Red3AiEnhance_AlliedArmorResponse -->
+  <!-- 定义：Red3AiEnhance_AlliedArmorResponse -->
+  <AIBuildStateDefinition id="Red3AiEnhance_AlliedArmorResponse">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="550.0" MinEnemyValue="1800">
+        <EnemyFilter Rule="ALL" Relationship="ENEMIES" Include="VEHICLE CAN_ATTACK" Exclude="AIRCRAFT SHIP HARVESTER"/>
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="AlliedAntiVehicleInfantry" Heuristic="BEST_UNIT_EXPECTED">
+      <BlockIfThingNearFactory Rule="ANY" Relationship="ENEMIES">
+        <IncludeThing>AlliedScoutInfantry</IncludeThing>
+        <IncludeThing>SovietScoutInfantry</IncludeThing>
+      </BlockIfThingNearFactory>
+    </BuildEntry>
+    <BuildEntry Build="AlliedAntiVehicleVehicleTech1" Heuristic="BEST_UNIT_EXPECTED">
+      <BlockIfThingNearFactory Rule="ANY" Relationship="ENEMIES">
+        <IncludeThing>SovietHeavyAntiVehicleInfantry</IncludeThing>
+      </BlockIfThingNearFactory>
+    </BuildEntry>
+  </AIBuildStateDefinition>
+  <!-- Definition: Red3AiEnhance_AlliedInfantryResponse -->
+  <!-- 定义：Red3AiEnhance_AlliedInfantryResponse -->
+  <AIBuildStateDefinition id="Red3AiEnhance_AlliedInfantryResponse">
+    <Heuristic>
+      <OpeningMoveHeuristic Complete="true"/>
+      <EnemyNearbyHeuristic Distance="500.0" MinEnemyValue="1000">
+        <EnemyFilter Rule="ALL" Relationship="ENEMIES" Include="INFANTRY CAN_ATTACK"/>
+      </EnemyNearbyHeuristic>
+    </Heuristic>
+    <BuildEntry Build="AlliedAntiInfantryInfantry" Heuristic="BEST_UNIT_EXPECTED">
+      <BlockIfThingNearFactory Rule="ANY" Relationship="ENEMIES">
+        <IncludeThing>AlliedScoutInfantry</IncludeThing>
+        <IncludeThing>SovietScoutInfantry</IncludeThing>
+      </BlockIfThingNearFactory>
+    </BuildEntry>
+    <BuildEntry Build="AlliedAntiInfantryVehicle_Ground" Heuristic="BEST_UNIT_EXPECTED">
+      <BlockIfThingNearFactory Rule="ANY" Relationship="ENEMIES">
+        <IncludeThing>SovietHeavyAntiVehicleInfantry</IncludeThing>
+      </BlockIfThingNearFactory>
+    </BuildEntry>
+  </AIBuildStateDefinition>
+  <!-- Air, armor, and infantry response states are kept separate so each threat class can be evaluated independently. -->
+  <!-- 空军、装甲和步兵反制状态彼此独立，使 AI 能分别判断不同类型的威胁。 -->
+</AssetDeclaration>
